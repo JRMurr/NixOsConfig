@@ -155,3 +155,4 @@ relay, that pref will make Firefox scroll ~50x too slowly.
 - Frametop `hands/camcheck.py` reports "only 1 of 4 tracking cameras running" after XRService restarts a single camera (camerasToUse: 1000); all four are actually running.
 - rex: `capture -b ""` / `block call -b ""` silently target the caller's pane; `block close ""` errors. Inconsistent.
 - rex-show: remote images dropped to alt text.
+- rex kitty Unicode placeholders: image ID needs 24-bit fg (`38;2`), `38;5` draws nothing; source crop (`x,y,w,h`) on `U=1` placements is ignored. Relevant if rex-show ever renders Markdown as terminal text with inline images (tkmp-style).

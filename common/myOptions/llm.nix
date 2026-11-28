@@ -8,6 +8,7 @@ let
     "i-have-adhd"
     "rex"
     "rex-show"
+    "tuicr"
   ];
 in
 {

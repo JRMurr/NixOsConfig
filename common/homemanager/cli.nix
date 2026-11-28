@@ -16,6 +16,7 @@
     ./nushell
     ./programs.nix
     ./starship.nix
+    ./tuicr.nix
     ./waypipe.nix
   ];
 

@@ -21,6 +21,25 @@ in
   # Prebuilt, unfree; the rex flake allows it in its own nixpkgs instance.
   inherit (inputs.rex.packages.${final.stdenv.hostPlatform.system}) rex;
 
+  # 0.30 adds the Rex wrapper to the bundled agent skill.
+  # TODO: drop once nixpkgs reaches 0.30.
+  tuicr = prev.tuicr.overrideAttrs (finalAttrs: old: {
+    version = "0.30.0";
+    src = old.src.override {
+      tag = "v${finalAttrs.version}";
+      hash = "sha256-NmQGLpZrwaI0jEz6Nj7y7E5bLfM6cXVS2ASM+p3Iusw=";
+    };
+    cargoHash = "sha256-bAHBnC0AmlETp262/Wx9INBv9QX7WUw6c3tXQ3K8x5s=";
+    # A clipboard-timeout test runs `ps`.
+    nativeCheckInputs = (old.nativeCheckInputs or [ ]) ++ [ final.procps ];
+    # 0.30 links the system oniguruma and libgit2.
+    nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.pkg-config ];
+    buildInputs = (old.buildInputs or [ ]) ++ [
+      final.oniguruma
+      final.libgit2
+    ];
+  });
+
   # TODO: pr to nix-pkgs
   mopidy-iris = prev.mopidy-iris.overrideAttrs (old: rec {
     pname = "Mopidy-Iris";

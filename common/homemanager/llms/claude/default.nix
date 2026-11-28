@@ -43,6 +43,8 @@ let
     i-have-adhd = "${pkgs.i-have-adhd-skill}/skills/i-have-adhd";
     rex = "${rexSkill}";
     rex-show = "${pkgs.rex-show}/share/rex-show/skill";
+    # Its wrappers need tuicr (common/homemanager/tuicr.nix), rex and jq.
+    tuicr = "${pkgs.tuicr.src}/skills/tuicr";
   };
 
   skillFiles = lib.mapAttrs' (name: source: {
