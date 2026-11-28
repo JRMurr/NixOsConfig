@@ -37,6 +37,18 @@ let
     ];
   };
 
+  # Rex sets only REX_BLOCK, and takes a block ID wherever a session goes.
+  # TODO: upstream to agavra/tuicr.
+  tuicrSkill = pkgs.runCommand "tuicr-skill" { } ''
+    cp -r ${pkgs.tuicr.src}/skills/tuicr $out
+    chmod -R u+w $out
+    substituteInPlace $out/tuicr-wrapper-rex.sh \
+      --replace-fail '[[ -n "''${REX_SESSION:-}" && -n "''${REX_BLOCK:-}" ]]' '[[ -n "''${REX_BLOCK:-}" ]]' \
+      --replace-fail '-s "$REX_SESSION"' '-s "''${REX_SESSION:-$REX_BLOCK}"'
+    substituteInPlace $out/SKILL.md \
+      --replace-fail '`$REX_SESSION` and `$REX_BLOCK` are set' '`$REX_BLOCK` is set'
+  '';
+
   skillSources = {
     agent-browser = "${pkgs.llm-agents.agent-browser.src}/skills/agent-browser";
     hegel = "${pkgs.hegel-skill}/skills/hegel";
@@ -44,7 +56,7 @@ let
     rex = "${rexSkill}";
     rex-show = "${pkgs.rex-show}/share/rex-show/skill";
     # Its wrappers need tuicr (common/homemanager/tuicr.nix), rex and jq.
-    tuicr = "${pkgs.tuicr.src}/skills/tuicr";
+    tuicr = "${tuicrSkill}";
   };
 
   skillFiles = lib.mapAttrs' (name: source: {
