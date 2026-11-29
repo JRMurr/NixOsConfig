@@ -160,3 +160,4 @@ relay, that pref will make Firefox scroll ~50x too slowly.
 - ghostty-web-rex: Rex client actions (`pane.split`, `pane.close`) unimplemented, so their keybindings do nothing in the page.
 - nix-secrets still holds the unused `ttyd-password.age`.
 - ghostty-web-rex: `check-tabs` (scrollback assertion) and `check-stream` (`rex capture -b` block not found) fail on main before any change; both leave their sessions behind on failure.
+- ghostty-web-rex: restore ignores `terminal.format`'s `id` (more output via `blob_read`), so a large screen+scrollback may be cut short.

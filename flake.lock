@@ -380,11 +380,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795982342,
-        "narHash": "sha256-iVLXhv/sSkO4rZ5Fk02zB0SWGJuXvc7UkKiOr+D4FXc=",
+        "lastModified": 1795984232,
+        "narHash": "sha256-Nfp6IUsiq1ZMBsgJJF9x6b5Ya6fcNjy6iKPj225GmFQ=",
         "owner": "JRMurr",
         "repo": "ghostty-web-rex",
-        "rev": "669bb25f0d2f6567a99a9a557d5bd051dda87e0c",
+        "rev": "bbccea40645031b82ba1df4f7e1440102d84a414",
         "type": "github"
       },
       "original": {
