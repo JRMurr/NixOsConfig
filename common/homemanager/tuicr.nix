@@ -12,5 +12,7 @@ in
 
     # Staged = reviewed: mark staged and unstaged lines in `tuicr -w`.
     staged_markers = true;
+
+    wrap = true;
   };
 }
