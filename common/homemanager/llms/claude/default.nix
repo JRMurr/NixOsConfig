@@ -49,6 +49,22 @@ let
       --replace-fail '`$REX_SESSION` and `$REX_BLOCK` are set' '`$REX_BLOCK` is set'
   '';
 
+  # Opens a live tuicr review beside the agent after its first edit in a repo.
+  tuicrHook = {
+    matcher = "Edit|Write|NotebookEdit";
+    hooks = [
+      {
+        type = "command";
+        command = lib.getExe (pkgs.writeShellApplication {
+          name = "tuicr-review-hook";
+          runtimeInputs = with pkgs; [ coreutils git jj jq rex tuicr ];
+          text = builtins.readFile ./tuicr-review-hook.sh;
+        });
+        timeout = 10;
+      }
+    ];
+  };
+
   skillSources = {
     agent-browser = "${pkgs.llm-agents.agent-browser.src}/skills/agent-browser";
     hegel = "${pkgs.hegel-skill}/skills/hegel";
@@ -78,6 +94,7 @@ in
     # belong here, not in the file. Everything else is Claude's to manage.
     mutableSettings = true;
     settings.hooks.SessionStart = lib.optional rexEnabled rexHook;
+    settings.hooks.PostToolUse = lib.optional (rexEnabled && builtins.elem "tuicr" skills) tuicrHook;
 
     mcpServers = {
       # nixos = {
