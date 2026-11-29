@@ -380,16 +380,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795979816,
-        "narHash": "sha256-v75Kdvq2j85BpOvrEuLdEMl/MPQqYVYByvUbfG3nAdg=",
+        "lastModified": 1795982342,
+        "narHash": "sha256-iVLXhv/sSkO4rZ5Fk02zB0SWGJuXvc7UkKiOr+D4FXc=",
         "owner": "JRMurr",
         "repo": "ghostty-web-rex",
-        "rev": "cba9544df7ccf58f5cf277b74ecf5e444bdb3120",
+        "rev": "669bb25f0d2f6567a99a9a557d5bd051dda87e0c",
         "type": "github"
       },
       "original": {
         "owner": "JRMurr",
-        "ref": "theme-option",
+        "ref": "panes",
         "repo": "ghostty-web-rex",
         "type": "github"
       }

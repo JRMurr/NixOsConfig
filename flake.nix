@@ -108,8 +108,8 @@
     };
 
     ghostty-web-rex = {
-      # TODO: back to github:HoldenLucas/ghostty-web-rex once PR #1 (theme option) merges.
-      url = "github:JRMurr/ghostty-web-rex/theme-option";
+      # TODO: back to github:HoldenLucas/ghostty-web-rex once the panes branch merges.
+      url = "github:JRMurr/ghostty-web-rex/panes";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

@@ -156,6 +156,7 @@ relay, that pref will make Firefox scroll ~50x too slowly.
 - rex: `capture -b ""` / `block call -b ""` silently target the caller's pane; `block close ""` errors. Inconsistent.
 - rex-show: remote images dropped to alt text.
 - rex kitty Unicode placeholders: image ID needs 24-bit fg (`38;2`), `38;5` draws nothing; source crop (`x,y,w,h`) on `U=1` placements is ignored. Relevant if rex-show ever renders Markdown as terminal text with inline images (tkmp-style).
-- ghostty-web-rex: a pane owned by another client (e.g. the Windows Rex app) ignores the page's size, so the page draws it misaligned. Upstream fix candidate: letterbox to the owner's size, or take ownership.
-- ghostty-web-rex: no pane support; shows only the window's focused block.
+- ghostty-web-rex: page and Rex app both claim blocks they show; last to claim sets the size, the other draws misaligned. Letterboxing to the owner's size would soften it.
+- ghostty-web-rex: Rex client actions (`pane.split`, `pane.close`) unimplemented, so their keybindings do nothing in the page.
 - nix-secrets still holds the unused `ttyd-password.age`.
+- ghostty-web-rex: `check-tabs` (scrollback assertion) and `check-stream` (`rex capture -b` block not found) fail on main before any change; both leave their sessions behind on failure.
