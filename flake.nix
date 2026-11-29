@@ -107,6 +107,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    ghostty-web-rex = {
+      # TODO: back to github:HoldenLucas/ghostty-web-rex once PR #1 (theme option) merges.
+      url = "github:JRMurr/ghostty-web-rex/theme-option";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
   outputs =
     {
@@ -237,6 +243,7 @@
           ./hosts/thicc-server
           inputs.vscode-server.nixosModule
           inputs.rex.nixosModules.default
+          inputs.ghostty-web-rex.nixosModules.default
           (
             { config, pkgs, ... }:
             {

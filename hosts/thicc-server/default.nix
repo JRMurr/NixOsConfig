@@ -6,7 +6,7 @@
 
     ./nix-cache.nix
     ./ntfy.nix
-    ./ttyd.nix
+    ./ghostty-web.nix
     ./blocky
     ./caddy
     ./dashy.nix

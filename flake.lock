@@ -373,6 +373,27 @@
         "type": "github"
       }
     },
+    "ghostty-web-rex": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795979816,
+        "narHash": "sha256-v75Kdvq2j85BpOvrEuLdEMl/MPQqYVYByvUbfG3nAdg=",
+        "owner": "JRMurr",
+        "repo": "ghostty-web-rex",
+        "rev": "cba9544df7ccf58f5cf277b74ecf5e444bdb3120",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JRMurr",
+        "ref": "theme-option",
+        "repo": "ghostty-web-rex",
+        "type": "github"
+      }
+    },
     "hegel-skill": {
       "flake": false,
       "locked": {
@@ -1084,6 +1105,7 @@
         "flake-compat": "flake-compat",
         "frametop": "frametop",
         "ghostty": "ghostty",
+        "ghostty-web-rex": "ghostty-web-rex",
         "hegel-skill": "hegel-skill",
         "home-manager": "home-manager_2",
         "i-have-adhd-skill": "i-have-adhd-skill",
