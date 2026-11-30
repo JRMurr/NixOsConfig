@@ -468,11 +468,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796071459,
-        "narHash": "sha256-+Tio+KHEfkjgqSSIQOKJf9FyvgSOtjwoM1KrTfLIzJE=",
+        "lastModified": 1796075635,
+        "narHash": "sha256-whJfpCVtJ5apZoBp4RKoJA7jV9nbbJWBWwUlvpXJnQY=",
         "owner": "HoldenLucas",
         "repo": "ghostty-web-rex",
-        "rev": "14d93bdb6fb3d4d2e24e9235d1521caab2e171b8",
+        "rev": "72a1ba4f40d5302a14ef42947f026818be628e8e",
         "type": "github"
       },
       "original": {
