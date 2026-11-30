@@ -108,8 +108,8 @@
     };
 
     ghostty-web-rex = {
-      # TODO: back to github:HoldenLucas/ghostty-web-rex once the panes branch merges.
-      url = "github:JRMurr/ghostty-web-rex/panes";
+      # TODO: back to github:HoldenLucas/ghostty-web-rex once panes, tests and touch-reconnect merge.
+      url = "github:JRMurr/ghostty-web-rex/touch-reconnect";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

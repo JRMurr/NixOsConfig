@@ -161,3 +161,9 @@ relay, that pref will make Firefox scroll ~50x too slowly.
 - nix-secrets still holds the unused `ttyd-password.age`.
 - ghostty-web-rex: `check-tabs` (scrollback assertion) and `check-stream` (`rex capture -b` block not found) fail on main before any change; both leave their sessions behind on failure.
 - ghostty-web-rex: restore ignores `terminal.format`'s `id` (more output via `blob_read`), so a large screen+scrollback may be cut short.
+- ghostty-web-rex (review findings, not fixed): rex-apc dispatches a message's callback before the VT that preceded it in the same chunk; callback exceptions are swallowed with bad JSON; >64KiB messages depend on chunking. keys: `key` can fall outside Rex's enum (`""` from Android soft keyboards, `lang_1`), shift on punctuation is never consumed, unshifted_codepoint follows the physical key not the layout. wheel: the per-event cap makes steps non-monotone. follow: one hung restore blocks every later follow; `claim` isn't queued with follows.
+- ghostty-web-rex: fast tab switching logs `stream closed 1008 data handshake rejected` (found by Bombadil's noConsoleErrors); the pane retries after 1s.
+- ghostty-web-rex: scrolling scrollback (wheel or touch) can draw a row twice and skip its neighbour (`1959 1962 1961 1962`) in ghostty-web 0.4.0's renderer.
+- ghostty-web-rex: restoring a pane (open, stream retry, reconnect) can drop a line printed between the stream's snapshot and the screen read (seen: one missing clock line after a reconnect). follow.mjs TODO: decode the snapshot instead.
+- ghostty-web-rex: a reconnect or stream retry recreates the focused pane, which takes the keyboard; untested whether that raises a phone's on-screen keyboard.
+- ghostty-web-rex: reconnect backs off to 30s; a server restart while the page sits in view with no focus/online event can leave it blank up to 30s.
