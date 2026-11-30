@@ -35,6 +35,23 @@ with lib;
 
     waypipe.enable = mkEnableOption "waypipe, to forward Wayland windows over ssh (e.g. to the Steam Frame)";
 
+    rex = {
+      enable = mkEnableOption "a Rex server on the tailnet, with the Ghostty web terminal for it on localhost (common/rex.nix)";
+
+      tailnetHost = mkOption {
+        type = types.str;
+        default = config.networking.hostName;
+        defaultText = literalExpression "config.networking.hostName";
+        description = "This machine's tailnet device name, when it differs from the hostname (thicc-server is thicc-server-1).";
+      };
+
+      pagePort = mkOption {
+        type = types.port;
+        default = 7298;
+        description = "Port the web terminal is served on, at http://localhost:<pagePort>.";
+      };
+    };
+
     nixLd.enable = mkEnableOption "nix-ld, to run prebuilt dynamically linked binaries (e.g. Claude Desktop remote CLI)";
 
     laptop = mkEnableOption "this host is a laptop (enables battery widget, etc.)";

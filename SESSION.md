@@ -167,3 +167,4 @@ relay, that pref will make Firefox scroll ~50x too slowly.
 - ghostty-web-rex: restoring a pane (open, stream retry, reconnect) can drop a line printed between the stream's snapshot and the screen read (seen: one missing clock line after a reconnect). follow.mjs TODO: decode the snapshot instead.
 - ghostty-web-rex: a reconnect or stream retry recreates the focused pane, which takes the keyboard; untested whether that raises a phone's on-screen keyboard.
 - ghostty-web-rex: reconnect backs off to 30s; a server restart while the page sits in view with no focus/online event can leave it blank up to 30s.
+- nixpkgs `static-web-server` 2.44.1 fails to build (zstd-sys build script: no pkg-config); common/rex.nix serves the web terminal with Caddy instead.

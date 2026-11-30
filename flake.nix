@@ -139,6 +139,9 @@
           };
         }
         inputs.agenix.nixosModules.default
+        # Options only; common/rex.nix and thicc-server turn them on.
+        inputs.rex.nixosModules.default
+        inputs.ghostty-web-rex.nixosModules.default
         home-manager.nixosModules.home-manager
         catppuccin.nixosModules.catppuccin
         {
@@ -242,8 +245,6 @@
         thicc-server = mkSystem [
           ./hosts/thicc-server
           inputs.vscode-server.nixosModule
-          inputs.rex.nixosModules.default
-          inputs.ghostty-web-rex.nixosModules.default
           (
             { config, pkgs, ... }:
             {

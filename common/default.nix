@@ -20,6 +20,7 @@ in
     ./nix-ld.nix
     ./portals.nix
     ./programs.nix
+    ./rex.nix
     ./ssh.nix
     ./sudo.nix
     ./tailscale.nix
