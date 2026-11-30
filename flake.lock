@@ -468,16 +468,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796007812,
-        "narHash": "sha256-kR1cDjH3z6bBWSzsrVw/1GHh2Hawa6MEZa14Q4/l9Ig=",
+        "lastModified": 1796010644,
+        "narHash": "sha256-+Tio+KHEfkjgqSSIQOKJf9FyvgSOtjwoM1KrTfLIzJE=",
         "owner": "JRMurr",
         "repo": "ghostty-web-rex",
-        "rev": "d935061206444dce8ada180a53a2607208fa950c",
+        "rev": "ef2306cb0d2a57d4792a109eb9f2b1679a157e83",
         "type": "github"
       },
       "original": {
         "owner": "JRMurr",
-        "ref": "touch-reconnect",
+        "ref": "phone-panes",
         "repo": "ghostty-web-rex",
         "type": "github"
       }

@@ -168,3 +168,6 @@ relay, that pref will make Firefox scroll ~50x too slowly.
 - ghostty-web-rex: a reconnect or stream retry recreates the focused pane, which takes the keyboard; untested whether that raises a phone's on-screen keyboard.
 - ghostty-web-rex: reconnect backs off to 30s; a server restart while the page sits in view with no focus/online event can leave it blank up to 30s.
 - nixpkgs `static-web-server` 2.44.1 fails to build (zstd-sys build script: no pkg-config); common/rex.nix serves the web terminal with Caddy instead.
+- rex: `rex capture -b <block>` fails with "block target not found" for a block in another session unless `-s <session>` is also given.
+- ghostty-web-rex: phone keyboards with suggestions on send a word only when it is finished (compositionend); Termux-style per-character input would need composition diffing.
+- ghostty-web-rex: an unfocused pane still draws a block cursor, so it looks focused.
