@@ -30,6 +30,9 @@ in
       hash = "sha256-NmQGLpZrwaI0jEz6Nj7y7E5bLfM6cXVS2ASM+p3Iusw=";
     };
     cargoHash = "sha256-bAHBnC0AmlETp262/Wx9INBv9QX7WUw6c3tXQ3K8x5s=";
+    # Honor an explicit `show_file_list = true` in narrow panes.
+    # TODO: upstream to agavra/tuicr.
+    patches = (old.patches or [ ]) ++ [ ./patches/tuicr-show-file-list-narrow.patch ];
     # A clipboard-timeout test runs `ps`.
     nativeCheckInputs = (old.nativeCheckInputs or [ ]) ++ [ final.procps ];
     # 0.30 links the system oniguruma and libgit2.

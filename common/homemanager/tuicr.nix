@@ -14,5 +14,8 @@ in
     staged_markers = true;
 
     wrap = true;
+
+    # Also in narrow panes (patched in pkgs/overlay.nix).
+    show_file_list = true;
   };
 }

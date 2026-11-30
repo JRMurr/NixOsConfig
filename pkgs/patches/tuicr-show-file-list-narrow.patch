@@ -1,0 +1,19 @@
+--- a/src/main.rs
++++ b/src/main.rs
+@@ -448,9 +448,14 @@
+         }
+     }
+ 
+-    // On narrow terminals, start with only the diff panel visible.
++    // On narrow terminals, start with only the diff panel visible, unless the
++    // config explicitly asks for the file list.
++    let file_list_forced = config_outcome
++        .config
++        .as_ref()
++        .is_some_and(|cfg| cfg.show_file_list == Some(true));
+     if let Ok((width, _)) = crossterm::terminal::size()
+-        && width < MIN_WIDTH_FOR_FILE_LIST
++        && width < MIN_WIDTH_FOR_FILE_LIST && !file_list_forced
+     {
+         app.show_file_list = false;
+         app.focused_panel = FocusedPanel::Diff;
