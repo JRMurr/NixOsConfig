@@ -36,7 +36,13 @@ with lib;
     waypipe.enable = mkEnableOption "waypipe, to forward Wayland windows over ssh (e.g. to the Steam Frame)";
 
     rex = {
-      enable = mkEnableOption "a Rex server on the tailnet, with the Ghostty web terminal for it on localhost (common/rex.nix)";
+      enable = mkEnableOption "a Rex server, local on /run/rex/server.sock (common/rex.nix)";
+
+      tailnet.enable = mkOption {
+        type = types.bool;
+        default = true;
+        description = "Also serve Rex on the tailnet, with the Ghostty web terminal for it on localhost. Off leaves only the local socket.";
+      };
 
       tailnetHost = mkOption {
         type = types.str;

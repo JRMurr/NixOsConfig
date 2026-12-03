@@ -1,5 +1,5 @@
-# A Rex server on the tailnet, and the Ghostty web terminal for it on
-# localhost:
+# A Rex server on /run/rex/server.sock. With `tailnet.enable`, also on the
+# tailnet, and the Ghostty web terminal for it on localhost:
 #
 #   http://localhost:<myOptions.rex.pagePort>
 #
@@ -42,36 +42,45 @@ let
   '';
 in
 {
-  config = lib.mkIf cfg.enable {
-    services.rex = {
-      enable = true;
-      # Sessions run as me, not a dedicated `rex` user.
-      user = "jr";
-      tailscaleServe.enable = true;
-      webSocketOriginPatterns = pageOrigins;
-    };
+  config = lib.mkIf cfg.enable (
+    lib.mkMerge [
+      {
+        services.rex = {
+          enable = true;
+          # Sessions run as me, not a dedicated `rex` user.
+          user = "jr";
+        };
+      }
 
-    services.ghostty-web-rex = {
-      enable = true;
-      serverUrl = "https://${cfg.tailnetHost}.${config.myOptions.tailscale.tailNetName}:${toString rexCfg.tailscaleServe.httpsPort}";
-      tailscale.enable = false;
-      theme = import ./ghostty-web-theme.nix config.myOptions.theme.colors;
-    };
+      (lib.mkIf cfg.tailnet.enable {
+        services.rex = {
+          tailscaleServe.enable = true;
+          webSocketOriginPatterns = pageOrigins;
+        };
 
-    systemd.services.ghostty-web-page = {
-      description = "Ghostty web terminal on localhost";
-      wantedBy = [ "multi-user.target" ];
-      after = [ "network.target" ];
-      environment = {
-        XDG_DATA_HOME = "%S/ghostty-web-page";
-        XDG_CONFIG_HOME = "%S/ghostty-web-page";
-      };
-      serviceConfig = {
-        ExecStart = "${lib.getExe pkgs.caddy} run --adapter caddyfile --config ${caddyfile}";
-        DynamicUser = true;
-        StateDirectory = "ghostty-web-page";
-        Restart = "on-failure";
-      };
-    };
-  };
+        services.ghostty-web-rex = {
+          enable = true;
+          serverUrl = "https://${cfg.tailnetHost}.${config.myOptions.tailscale.tailNetName}:${toString rexCfg.tailscaleServe.httpsPort}";
+          tailscale.enable = false;
+          theme = import ./ghostty-web-theme.nix config.myOptions.theme.colors;
+        };
+
+        systemd.services.ghostty-web-page = {
+          description = "Ghostty web terminal on localhost";
+          wantedBy = [ "multi-user.target" ];
+          after = [ "network.target" ];
+          environment = {
+            XDG_DATA_HOME = "%S/ghostty-web-page";
+            XDG_CONFIG_HOME = "%S/ghostty-web-page";
+          };
+          serviceConfig = {
+            ExecStart = "${lib.getExe pkgs.caddy} run --adapter caddyfile --config ${caddyfile}";
+            DynamicUser = true;
+            StateDirectory = "ghostty-web-page";
+            Restart = "on-failure";
+          };
+        };
+      })
+    ]
+  );
 }
