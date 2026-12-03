@@ -112,6 +112,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Unofficial Linux Rex client (common/rex-rune.nix). Keeps its own nixpkgs:
+    # it needs newer Rust/Zig, and following ours would miss its Cachix cache.
+    rex-rune.url = "github:shuv1337/rex-rune";
+
   };
   outputs =
     {

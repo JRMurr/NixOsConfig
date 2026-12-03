@@ -21,6 +21,7 @@ in
     ./portals.nix
     ./programs.nix
     ./rex.nix
+    ./rex-rune.nix
     ./ssh.nix
     ./sudo.nix
     ./tailscale.nix
