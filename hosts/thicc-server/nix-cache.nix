@@ -113,6 +113,15 @@ in
     nixos-config-deploy-key.file = "${inputs.secrets}/secrets/nixos-config-deploy-key.age";
   };
 
+  # rex-rune (common/rex-rune.nix) ships prebuilt from upstream's cachix. Only
+  # this host trusts it: the nightly build below fetches the binary, and the
+  # hosts that run it pull the result through harmonia. Hits only while the
+  # input keeps its own nixpkgs.
+  nix.settings = {
+    substituters = [ "https://rex-rune.cachix.org" ];
+    trusted-public-keys = [ "rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E=" ];
+  };
+
   services.harmonia.cache = {
     enable = true;
     # Loaded through systemd LoadCredential, which reads the file as root before

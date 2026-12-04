@@ -12,12 +12,8 @@ let
 in
 {
   config = lib.mkIf config.myOptions.rexRune.enable {
+    # Prebuilt by upstream's cachix, which only thicc-server trusts
+    # (hosts/thicc-server/nix-cache.nix); other hosts get it through harmonia.
     environment.systemPackages = [ rexRune ];
-
-    # Upstream's prebuilt binaries. Hits only while the input keeps its own nixpkgs.
-    nix.settings = {
-      substituters = [ "https://rex-rune.cachix.org" ];
-      trusted-public-keys = [ "rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E=" ];
-    };
   };
 }
