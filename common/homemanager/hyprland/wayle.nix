@@ -11,17 +11,6 @@ let
 
   monitors = gcfg.monitors;
 
-  # TODO: drop once nixpkgs' wayle lists sqlite in buildInputs (already on
-  # master). cargo-setup-hook exports LIBSQLITE3_SYS_USE_PKG_CONFIG=1, so
-  # rusqlite's `bundled` feature is ignored and the link needs system sqlite.
-  wayle =
-    if lib.any (d: lib.getName d == "sqlite") pkgs.wayle.buildInputs then
-      throw "nixpkgs wayle now links sqlite itself; remove the override in wayle.nix"
-    else
-      pkgs.wayle.overrideAttrs (old: {
-        buildInputs = old.buildInputs ++ [ pkgs.sqlite ];
-      });
-
   # ==============================================================================
   # Bar layouts
   # ==============================================================================
@@ -129,7 +118,7 @@ let
 in
 {
   services.wayle = {
-    package = wayle;
+    package = pkgs.wayle;
     enable = true;
     # Full field reference: https://wayle.app/config
     # Live-reloads on save; start from empty and only override what you want.

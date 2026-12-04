@@ -200,8 +200,24 @@ let
   };
   term = terminals.${osConfig.myOptions.terminal};
 
-  # Neutral scratchpad workspace name (independent of which terminal fills it).
-  scratchWorkspace = "term-ws";
+  # Scratchpads: a special workspace each, toggled by `key`, holding one
+  # floating `class` window that `spawn` opens on first use. The terminal one
+  # is named independently of which terminal fills it. Rex Rune's app_id is
+  # hardcoded upstream (src/app/mod.rs), so it is the class as-is.
+  scratchpads = [
+    {
+      workspace = "term-ws";
+      class = term.scratchClass;
+      spawn = term.scratchSpawn;
+      key = "${modifier} + n";
+    }
+  ]
+  ++ lib.optional osConfig.myOptions.rexRune.enable {
+    workspace = "rune-ws";
+    class = "dev.shuv.rex-rune";
+    spawn = "rex-rune";
+    key = "${modifier} + space";
+  };
 
   # https://www.reddit.com/r/hyprland/comments/14pzqi6/is_it_possible_to_limit_only_one_window_client_on/lgh8b2u/
   limitWorkspace = pkgs.writeShellApplication {
@@ -221,7 +237,11 @@ let
         line=$1
         if [[ "$line" = openwindow* ]]; then
           read -r window_address workspace window_class window_title <<<$(echo "$line" | awk -F "[>,]" '{print $3,$4,$5,$6}')
-          if [[ "$workspace" == special:${scratchWorkspace} && "$window_class" != ${term.scratchClass} ]]; then
+          case "$workspace" in
+            ${lib.concatMapStringsSep "\n            " (sp: "special:${sp.workspace}) wanted=${sp.class} ;;") scratchpads}
+            *) return ;;
+          esac
+          if [[ "$window_class" != "$wanted" ]]; then
             # Hyprland 0.55's Lua config makes `hyprctl dispatch` evaluate its
             # argument as Lua (`hl.dispatch(...)`), so the legacy string form
             # `movetoworkspace e+0,address:0x…` is a Lua syntax error and silently
@@ -416,27 +436,25 @@ in
         ];
       }
 
-      # terminal scratchpad workspace (kitty or ghostty, per myOptions.terminal).
-      # The terminal is spawned by a `workspace.created` handler in extraConfig.
+      # scratchpad workspaces (terminal per myOptions.terminal, Rex Rune).
+      # The window is spawned by a `workspace.created` handler in extraConfig.
       {
-        # Make that terminal a floating 90% x 90% slightly transparent window *on
-        # that special workspace*. size/move take vec2 tables; opacity is a string
+        # Make it a floating 90% x 90% slightly transparent window *on that
+        # special workspace*. size/move take vec2 tables; opacity is a string
         # multiplier.
-        window_rule = [
-          {
-            match = {
-              class = "^${term.scratchClass}$";
-              workspace = "special:${scratchWorkspace}";
-            };
-            float = true;
-            center = true;
-            size = [
-              "(monitor_w*0.9)"
-              "(monitor_h*0.9)"
-            ];
-            opacity = "0.95";
-          }
-        ];
+        window_rule = map (sp: {
+          match = {
+            class = "^${sp.class}$";
+            workspace = "special:${sp.workspace}";
+          };
+          float = true;
+          center = true;
+          size = [
+            "(monitor_w*0.9)"
+            "(monitor_h*0.9)"
+          ];
+          opacity = "0.95";
+        }) scratchpads;
       }
 
       #####################
@@ -459,9 +477,10 @@ in
           (mkBind "${modifier} + SHIFT + up" (moveDir "u"))
           (mkBind "${modifier} + SHIFT + down" (moveDir "d"))
 
-          # terminal scratchpad workspace
-          (mkBind "${modifier} + n" ''hl.dsp.workspace.toggle_special("${scratchWorkspace}")'')
-
+        ]
+        # scratchpad workspaces
+        ++ map (sp: mkBind sp.key ''hl.dsp.workspace.toggle_special("${sp.workspace}")'') scratchpads
+        ++ [
           (mkBind "${modifier} + RETURN" (exec term.launch)) # terminal
           (mkBind "${modifier} + D" (exec "rofi -show run")) # launcher
           (mkBind "${modifier} + SHIFT + Q" "hl.dsp.window.close()") # kill
@@ -812,14 +831,18 @@ in
       ${lib.concatMapStringsSep "\n" (c: ''  hl.exec_cmd("${c}")'') startupExecs}
       end)
 
-      -- Spawn the scratchpad terminal when its special workspace is first
-      -- created. The --class is the Wayland app_id the window rule matches on.
+      -- Spawn a scratchpad's window when its special workspace is first
+      -- created. A --class there is the Wayland app_id the window rule matches on.
+      local scratchpads = {
+      ${lib.concatMapStringsSep "\n" (sp: ''  ["special:${sp.workspace}"] = "${sp.spawn}",'') scratchpads}
+      }
       hl.on("workspace.created", function(ws)
-        if ws.name ~= "special:${scratchWorkspace}" or not ws.is_empty then
+        local spawn = scratchpads[ws.name]
+        if spawn == nil or not ws.is_empty then
           return
         end
 
-        hl.exec_cmd("${term.scratchSpawn}", { workspace = ws.name })
+        hl.exec_cmd(spawn, { workspace = ws.name })
       end)
     '';
   };
