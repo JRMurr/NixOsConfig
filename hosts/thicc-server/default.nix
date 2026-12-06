@@ -17,7 +17,6 @@
     #./linkding.nix
     #./mopidy.nix
     # ./happy-server.nix
-    ./postgres.nix
     ./remote-builder.nix
     ./rex.nix
   ];

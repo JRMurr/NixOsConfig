@@ -34,6 +34,13 @@ let
   # loudly rather than leaving it quietly building but never pushing.
   repoUrl = "git@github.com:JRMurr/NixOsConfig.git";
 
+  # The deploy key cannot read the private `secrets` repo, so evals and builds
+  # take it from this local checkout instead, pinned to the locked rev so the
+  # closures match what the other hosts build. Fails if the checkout lacks that
+  # rev: pull it after ./updateSecrets.sh.
+  secretsCheckout = "/home/jr/code/nix-secrets";
+  overrideSecrets = ''--override-input secrets "$secretsRef"'';
+
   stateDir = "/var/lib/nix-cache-build";
   checkoutDir = "${stateDir}/repo";
   updateLog = "${stateDir}/flake-update.log";
@@ -50,7 +57,7 @@ let
   # Cheap gate. Catches most of what a bad bump does -- renamed options, dropped
   # packages, module type errors -- in seconds rather than hours of building.
   evalHost = host: ''
-    if ! nix eval --raw "${flakeRef host}.drvPath" > /dev/null; then
+    if ! nix eval ${overrideSecrets} --raw "${flakeRef host}.drvPath" > /dev/null; then
       echo "EVAL FAILED: ${host}" >&2
       evalOk=0
     fi
@@ -61,7 +68,7 @@ let
   # and nix still exits non-zero so the host is reported as failed.
   buildRef = name: ref: ''
     echo "==> ${name}"
-    if ! nix build --keep-going --out-link "${gcrootDir}/${name}" '${ref}'; then
+    if ! nix build ${overrideSecrets} --keep-going --out-link "${gcrootDir}/${name}" '${ref}'; then
       echo "FAILED: ${name}" >&2
       failed=1
     fi
@@ -150,6 +157,7 @@ in
 
     path = [
       pkgs.git
+      pkgs.jq
       pkgs.openssh # the `secrets` flake input is fetched over ssh
       config.nix.package
     ];
@@ -170,6 +178,8 @@ in
       git config user.email "nix-cache-build@thicc-server"
 
       mkdir -p ${gcrootDir}
+
+      secretsRef="git+file://${secretsCheckout}?rev=$(jq -r .nodes.secrets.locked.rev flake.lock)"
 
       ${updatePhase}
 

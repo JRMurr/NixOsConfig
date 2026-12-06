@@ -35,6 +35,11 @@ in
     patches = (old.patches or [ ]) ++ [ ./patches/tuicr-show-file-list-narrow.patch ];
     # A clipboard-timeout test runs `ps`.
     nativeCheckInputs = (old.nativeCheckInputs or [ ]) ++ [ final.procps ];
+    # qemu-user (thicc-server builds the Frame's aarch64 closure emulated)
+    # reports posix_spawn of a missing program as success.
+    checkFlags = (old.checkFlags or [ ]) ++ [
+      "--skip=editor::tests::launching_a_missing_program_fails_immediately"
+    ];
     # 0.30 links the system oniguruma and libgit2.
     nativeBuildInputs = (old.nativeBuildInputs or [ ]) ++ [ final.pkg-config ];
     buildInputs = (old.buildInputs or [ ]) ++ [
