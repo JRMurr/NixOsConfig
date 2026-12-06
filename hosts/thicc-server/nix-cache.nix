@@ -179,6 +179,8 @@ in
 
       mkdir -p ${gcrootDir}
 
+      # libgit2 refuses a repo owned by another user (jr) unless trusted.
+      git config --global --replace-all safe.directory ${secretsCheckout}
       secretsRef="git+file://${secretsCheckout}?rev=$(jq -r .nodes.secrets.locked.rev flake.lock)"
 
       ${updatePhase}
