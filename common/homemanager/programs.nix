@@ -34,8 +34,10 @@ let
     pkgs.mpv
     # ghostty
   ]
-  # Flake only ships Linux packages.
-  ++ lib.optional pkgs.stdenv.hostPlatform.isLinux (fromInput "ytm-rs")
+  # Flake only ships Linux packages. Tests rebuild the release binary single-threaded; skip them.
+  ++ lib.optional pkgs.stdenv.hostPlatform.isLinux (
+    (fromInput "ytm-rs").overrideAttrs { doCheck = false; }
+  )
   # Prebuilt x86_64 binary; the Frame is aarch64.
   ++ lib.optional (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.losslesscut-bin) pkgs.losslesscut-bin;
 
