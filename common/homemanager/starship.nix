@@ -27,6 +27,15 @@
         stashed = "";
       };
 
+      # Colocated jj repos also contain .git; check jj first so only jj shows.
+      vcs.order = [
+        "jj"
+        "git"
+        "hg"
+        "pijul"
+        "fossil"
+      ];
+
       hg_branch = {
         disabled = false;
       };
@@ -58,14 +67,7 @@
             "kubernetes"
             "directory"
             "vcsh"
-            "fossil_branch"
-            "git_branch"
-            "git_commit"
-            "git_state"
-            "git_metrics"
-            "git_status"
-            "hg_branch"
-            "pijul_channel"
+            "vcs" # git/jj/hg/etc, first match in vcs.order
             "docker_context"
             "package"
             "c"

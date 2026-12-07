@@ -1302,7 +1302,8 @@
         "tix": "tix",
         "utils": "utils",
         "vscode-server": "vscode-server",
-        "wsl": "wsl"
+        "wsl": "wsl",
+        "ytm-rs": "ytm-rs"
       }
     },
     "rust-overlay": {
@@ -1726,6 +1727,26 @@
       "original": {
         "owner": "nix-community",
         "repo": "NixOS-WSL",
+        "type": "github"
+      }
+    },
+    "ytm-rs": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796596672,
+        "narHash": "sha256-w2KuF36FMcOFq8d8OU0dsi2PTRj0CuLH0cYIJUrpfJM=",
+        "owner": "grapedjuice",
+        "repo": "ytm-rs",
+        "rev": "8829632e40c1bafc2acbd6a165c37cb22ac8dfa5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "grapedjuice",
+        "repo": "ytm-rs",
         "type": "github"
       }
     },

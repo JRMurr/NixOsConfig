@@ -116,6 +116,11 @@
     # it needs newer Rust/Zig, and following ours would miss its Cachix cache.
     rex-rune.url = "github:shuv1337/rex-rune";
 
+    ytm-rs = {
+      url = "github:grapedjuice/ytm-rs";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
   outputs =
     {

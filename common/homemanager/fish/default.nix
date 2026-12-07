@@ -139,6 +139,33 @@ in
         wraps = "docker-compose down";
         body = "docker-compose down $argv";
       };
+    }
+    // lib.optionalAttrs isGraphical {
+      # Rex runs as a system service, so its shells lack the desktop session's
+      # env and point XDG_RUNTIME_DIR at /run/rex. Read the live session env
+      # from the user manager on every call, since it changes across logins.
+      desktop_env = {
+        description = "Run a command with the desktop session's env";
+        body = ''
+          set -l runtime_dir /run/user/(id -u)
+          set -l session_vars (XDG_RUNTIME_DIR=$runtime_dir systemctl --user show-environment \
+              | string match -r '^(?:DISPLAY|WAYLAND_DISPLAY|DBUS_SESSION_BUS_ADDRESS|XDG_CURRENT_DESKTOP|XDG_SESSION_TYPE|NIXOS_OZONE_WL)=.*')
+
+          env XDG_RUNTIME_DIR=$runtime_dir $session_vars $argv
+        '';
+      };
+      code = {
+        wraps = "code";
+        description = "VS Code, borrowing the desktop session's env outside it (e.g. in Rex)";
+        body = ''
+          if set -q WAYLAND_DISPLAY; or set -q DISPLAY
+              command code $argv
+              return
+          end
+
+          desktop_env code $argv
+        '';
+      };
     };
 
     plugins = customPlugins;
