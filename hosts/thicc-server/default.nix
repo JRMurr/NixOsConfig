@@ -29,7 +29,6 @@
     networkShares.enable = true;
     containers.enable = true;
     nixLd.enable = true;
-    iets.enable = true;
   };
 
   boot.loader = {
