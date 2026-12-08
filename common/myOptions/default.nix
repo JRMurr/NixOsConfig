@@ -60,6 +60,8 @@ with lib;
 
     rexRune.enable = mkEnableOption "Rex Rune, an unofficial Linux Rex client (common/rex-rune.nix)";
 
+    iets.enable = mkEnableOption "iets in front of Nix (common/iets.nix)";
+
     nixLd.enable = mkEnableOption "nix-ld, to run prebuilt dynamically linked binaries (e.g. Claude Desktop remote CLI)";
 
     laptop = mkEnableOption "this host is a laptop (enables battery widget, etc.)";

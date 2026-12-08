@@ -116,6 +116,10 @@
     # it needs newer Rust/Zig, and following ours would miss its Cachix cache.
     rex-rune.url = "github:shuv1337/rex-rune";
 
+    # Rust Nix evaluator (common/iets.nix). Keeps its own nixpkgs so it hits
+    # numtide's cache, which only thicc-server trusts.
+    iets.url = "github:numtide/iets";
+
     ytm-rs = {
       url = "github:grapedjuice/ytm-rs";
       inputs.nixpkgs.follows = "nixpkgs";

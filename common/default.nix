@@ -14,6 +14,7 @@ in
     ./essentials.nix
     ./fonts.nix
     ./gestures
+    ./iets.nix
     ./kernel.nix
     ./lock.nix
     ./network-shares.nix
