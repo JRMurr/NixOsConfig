@@ -124,15 +124,17 @@ in
   # this host trusts it: the nightly build below fetches the binary, and the
   # hosts that run it pull the result through harmonia. Hits only while the
   # input keeps its own nixpkgs.
-  # Same for iets (common/iets.nix) from numtide's cache.
+  # Same for iets (common/iets.nix) from numtide's cache, and tix.
   nix.settings = {
     substituters = [
       "https://rex-rune.cachix.org"
       "https://cache.numtide.com"
+      "https://tix.cachix.org"
     ];
     trusted-public-keys = [
       "rex-rune.cachix.org-1:a4YAUumUdnqntmKL5x1x7tg5v6JQ7Th2S8oBIZlO71E="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+      "tix.cachix.org-1:fNjRQBXWiObsibGGa6vlqegR+f1E/PIYEoKy0Qkr3Eo="
     ];
   };
 

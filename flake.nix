@@ -80,10 +80,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    tix = {
-      url = "github:JRMurr/tix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    # Keeps its own nixpkgs so the binary hits tix.cachix.org (thicc-server only).
+    tix.url = "github:JRMurr/tix";
 
     jj-stamp = {
       url = "github:ethanal/jj-stamp";
