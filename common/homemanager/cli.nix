@@ -15,6 +15,7 @@
     ./llms
     ./nushell
     ./programs.nix
+    ./ssh.nix
     ./starship.nix
     ./tuicr.nix
     ./waypipe.nix
