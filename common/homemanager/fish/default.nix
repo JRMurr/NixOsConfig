@@ -45,6 +45,15 @@ in
   programs.fish = {
     enable = true;
 
+    # Rex panes inherit the server's XDG_RUNTIME_DIR=/run/rex, which has no user
+    # bus, so `systemctl --user` and systemctl-tui fail. Rex itself goes by
+    # REX_RUNTIME_DIR.
+    shellInit = ''
+      if test "$XDG_RUNTIME_DIR" = /run/rex; and test -d /run/user/(id -u)
+        set -gx XDG_RUNTIME_DIR /run/user/(id -u)
+      end
+    '';
+
     interactiveShellInit = ''
       set -g fish_greeting
       # fish-systemd abbreviates jr to journalctl, which shadows the jr CLI.
