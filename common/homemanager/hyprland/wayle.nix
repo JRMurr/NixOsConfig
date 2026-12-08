@@ -148,6 +148,14 @@ in
           "show-special" = false;
         };
 
+        # Bluetooth headsets register metadata-less MPRIS players via
+        # mpris-proxy; without a priority wayle can latch onto one and show
+        # "Unknown - Unknown". Globs match bus names.
+        media."player-priority" = [
+          "*ytm_rs*"
+          "*YoutubeMusic*" # pear-desktop
+        ];
+
         # HyprPanel clock menu: military = false (12h), hideSeconds = true.
         clock = {
           format = "%I:%M %p";
