@@ -12,6 +12,7 @@
     ./dashy.nix
     ./factorio
     ./lific.nix
+    ./lific-r2.nix
     #./freshrss.nix
     #./it-tools.nix
     # ./monitoring

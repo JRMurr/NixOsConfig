@@ -153,6 +153,21 @@
     },
     "crane_5": {
       "locked": {
+        "lastModified": 1796168165,
+        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crane_6": {
+      "locked": {
         "lastModified": 1774313767,
         "narHash": "sha256-hy0XTQND6avzGEUFrJtYBBpFa/POiiaGBr2vpU6Y9tY=",
         "owner": "ipetkov",
@@ -667,6 +682,25 @@
         "type": "github"
       }
     },
+    "iets_2": {
+      "inputs": {
+        "crane": "crane_5",
+        "nixpkgs": "nixpkgs_16"
+      },
+      "locked": {
+        "lastModified": 1796682722,
+        "narHash": "sha256-FI3c+i5BoDun5RAau5B2UBN7LSO9jfOPNPmHcq51Tio=",
+        "owner": "numtide",
+        "repo": "iets",
+        "rev": "be6a2f93510e8aed5506ede6c89391dafe15372b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "iets",
+        "type": "github"
+      }
+    },
     "jj-stamp": {
       "inputs": {
         "nixpkgs": [
@@ -761,6 +795,25 @@
         "owner": "JRMurr",
         "repo": "nargs",
         "rev": "c7008977fa30d8c56f3f8196ccbc26d9a7091326",
+        "type": "github"
+      },
+      "original": {
+        "owner": "JRMurr",
+        "repo": "nargs",
+        "type": "github"
+      }
+    },
+    "nargs_2": {
+      "inputs": {
+        "iets": "iets_2",
+        "nixpkgs": "nixpkgs_17"
+      },
+      "locked": {
+        "lastModified": 1796788110,
+        "narHash": "sha256-CY8VgMHPojqKLK6w9QlnGrSGLT/jcpaomHHIfTFFbrs=",
+        "owner": "JRMurr",
+        "repo": "nargs",
+        "rev": "6527ee3a74c3bac3381cdef791a65640ba712211",
         "type": "github"
       },
       "original": {
@@ -1046,6 +1099,38 @@
     "nixpkgs_16": {
       "locked": {
         "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_17": {
+      "locked": {
+        "lastModified": 1796087880,
+        "narHash": "sha256-P2MPChVGraSc3Lt8RCUpTwu07reSinLxqmVV/rzq2io=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixos-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
+    "nixpkgs_18": {
+      "locked": {
+        "lastModified": 1796087880,
         "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
         "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
         "type": "tarball",
@@ -1056,7 +1141,7 @@
         "url": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
       }
     },
-    "nixpkgs_17": {
+    "nixpkgs_19": {
       "locked": {
         "lastModified": 1775036866,
         "narHash": "sha256-ZojAnPuCdy657PbTq5V0Y+AHKhZAIwSIT2cb8UgAz/U=",
@@ -1505,16 +1590,17 @@
         "flake-utils": [
           "utils"
         ],
+        "nargs": "nargs_2",
         "nixpkgs": [
           "nixpkgs"
         ]
       },
       "locked": {
-        "lastModified": 1796315832,
-        "narHash": "sha256-Iy/QAMOt4bzHsLxY+yLLdvsNCN+IR3dI522KdRgrRvM=",
+        "lastModified": 1796790407,
+        "narHash": "sha256-qhBQUQDIdVP/PiJ0nhozb0JVlFuPLJMY3ReSAiHKTlk=",
         "ref": "refs/heads/main",
-        "rev": "e7cfdc80d9a7714cf66a9337721357ef064ab18c",
-        "revCount": 33,
+        "rev": "7d08e4e0e4b63b0b5a9df5899159cb82793490ae",
+        "revCount": 36,
         "type": "git",
         "url": "ssh://git@github.com/JRMurr/nix-secrets"
       },
@@ -1549,7 +1635,7 @@
     },
     "spicetify-nix": {
       "inputs": {
-        "nixpkgs": "nixpkgs_16",
+        "nixpkgs": "nixpkgs_18",
         "systems": "systems_6"
       },
       "locked": {
@@ -1712,11 +1798,11 @@
     },
     "tix": {
       "inputs": {
-        "crane": "crane_5",
+        "crane": "crane_6",
         "flake-compat": "flake-compat_8",
         "flake-utils": "flake-utils_2",
         "home-manager": "home-manager_4",
-        "nixpkgs": "nixpkgs_17",
+        "nixpkgs": "nixpkgs_19",
         "rust-overlay": "rust-overlay_4"
       },
       "locked": {
