@@ -155,5 +155,5 @@ it on the router or expect to fix up the command.
 ## Not supported here
 
 Graphical modules other than kitty (hyprland, rofi, ghostty, spicetify) still read
-the NixOS `osConfig`, so they cannot be imported standalone yet -- see SESSION.md.
+the NixOS `osConfig`, so they cannot be imported standalone yet -- see NCONF-7.
 Secrets (agenix) are deliberately left out.

@@ -16,7 +16,7 @@
   ...
 }:
 let
-  # wsl is deliberately absent: it does not evaluate on its own (see SESSION.md),
+  # wsl is deliberately absent: it does not evaluate on its own (NCONF-3),
   # so gating updates on it would block every update forever.
   cachedHosts = [
     "framework"
