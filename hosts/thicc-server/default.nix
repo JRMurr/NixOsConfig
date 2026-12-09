@@ -11,6 +11,7 @@
     ./caddy
     ./dashy.nix
     ./factorio
+    ./lific.nix
     #./freshrss.nix
     #./it-tools.nix
     # ./monitoring

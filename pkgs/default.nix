@@ -15,6 +15,8 @@
 
   herdr = pkgs.callPackage ./herdr.nix { };
 
+  lific = pkgs.callPackage ./lific.nix { };
+
   polybar-spotify = pkgs.callPackage ./polybar-spotify { player = "YoutubeMusic"; };
 
   rex-show = pkgs.callPackage ./rex-show/package.nix { };

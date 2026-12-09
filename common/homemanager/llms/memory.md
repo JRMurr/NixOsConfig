@@ -16,9 +16,11 @@
 
 - Program to levels of abstraction. Lower-level mechanics (e.g., raw hardware I/O, sector parsing, direct socket streams) must be encapsulated in a dedicated driver/abstraction layer. Expose clean, high-level APIs to the rest of the application so calling code works with domain concepts, not raw implementation details.
 
-## SESSION.md
+## Deferred work
 
-While working, if you come across any bugs, missing features, or other oddities about the implementation, structure, or workflow, add a concise description of them to SESSION.md to defer solving such incidental tasks until later. You do not need to fix them all straight away unless they block your progress; writing them down is often sufficient. Do not write your accomplishments into this file.
+While working, if you come across any bugs, missing features, or other oddities about the implementation, structure, or workflow, write a concise description down to defer solving such incidental tasks until later. You do not need to fix them all straight away unless they block your progress; writing them down is often sufficient. Do not record your accomplishments.
+
+Record them as issues in Lific (the `lific` MCP server) in the repo's bound project, labeled `bug`, `refactor` or `leftover`. Check for a duplicate first. If the MCP server is unavailable or the repo has no bound project, append to SESSION.md instead and mention that the repo is unbound.
 
 ## Testing
 

@@ -118,6 +118,12 @@
     # numtide's cache, which only thicc-server trusts.
     iets.url = "github:numtide/iets";
 
+    # `dev` CLI for one-off repo commands (commands.nix), in `nix develop`.
+    nargs = {
+      url = "github:JRMurr/nargs";
+      inputs.iets.follows = "iets";
+    };
+
     ytm-rs = {
       url = "github:grapedjuice/ytm-rs";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -280,12 +286,28 @@
 
         };
 
+      devShells."x86_64-linux".default =
+        let
+          pkgs = mkPkgs "x86_64-linux";
+        in
+        pkgs.mkShell {
+          # `packages`, not `buildInputs`: puts dev's completions on XDG_DATA_DIRS.
+          packages = [
+            (inputs.nargs.lib.mkCli pkgs {
+              name = "dev";
+              file = "commands.nix";
+            })
+          ];
+        };
+
       checks."x86_64-linux" =
         let
           pkgs = mkPkgs "x86_64-linux";
         in
         {
           harmonia = pkgs.testers.runNixOSTest ./tests/harmonia.nix;
+
+          lific = pkgs.testers.runNixOSTest ./tests/lific.nix;
 
           # Guards the standalone path: common/homemanager/cli.nix has to evaluate
           # with `osConfig = null`. The string context is discarded so this only

@@ -173,3 +173,15 @@ relay, that pref will make Firefox scroll ~50x too slowly.
 - ghostty-web-rex: an unfocused pane still draws a block cursor, so it looks focused.
 - rex: once a client sends a left-button `mouse` block.event while the program has no mouse reporting (a click or a selection drag), later left presses are never reported to a program that turns reporting on (1000/1006); right and middle still are. Nothing found clears it (motion, key, focus out/in). Repro: fresh session, left press+release, then `printf '\e[?1000h\e[?1006h'; command cat -v`, left press -> nothing. Report to Rex.
 - thicc-server: postgres removed. Re-enabling freshrss/linkding/happy-server needs `services.postgresql.enable` back; old 14 data still in /var/lib/postgresql/14.
+
+## `frame-home` check fails in pure eval
+
+`nix build .#checks.x86_64-linux.frame-home` fails on `main` (2b66c5b):
+
+```
+error: access to absolute path '/nix/store/...-catppuccin-gitui-.../catppuccin-mocha.ron'
+is forbidden in pure evaluation mode
+```
+
+Something in the gitui config reads a store path at eval time. The Frame's
+home config is therefore unchecked.

@@ -8,6 +8,8 @@ let
   skills = config.myOptions.llm.skills;
   rexEnabled = builtins.elem "rex" skills;
 
+  lificUrl = "https://lific.jrnet.win";
+
   # What `rex skill setup` writes: a stub that defers to the installed CLI,
   # so the guide tracks the Rex version.
   rexSkill = pkgs.writeTextDir "SKILL.md" ''
@@ -100,11 +102,14 @@ in
       # nixos = {
       #   command = "${pkgs.mcp-nixos}/bin/mcp-nixos";
       # };
-      backlog = {
+      # Issue tracker on thicc-server (hosts/thicc-server/lific.nix). A local
+      # stdio proxy rather than the server's /mcp URL, so a repo bound with
+      # `lific bind` picks its project. Auth: `lific login --url <url>`, once
+      # per machine.
+      lific = {
         type = "stdio";
-        command = "backlog";
-        args = [ "mcp" "start" ];
-        env = { };
+        command = lib.getExe pkgs.lific;
+        args = [ "mcp" "--remote" "--url" lificUrl ];
       };
     };
     context = ../memory.md;

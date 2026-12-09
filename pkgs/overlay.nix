@@ -12,6 +12,7 @@ in
     glance
     happy-server
     herdr
+    lific
     polybar-spotify
     rex-show
     ;
