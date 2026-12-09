@@ -3,9 +3,6 @@
 #
 # Not upstream's nixosModules.default: importing it installs iets on every
 # host, enabled or not.
-# TODO: try iets's direnv `use flake` (nix/direnvrc upstream) in place of
-# nix-direnv, through home-manager's programs.direnv.stdlib
-# (common/homemanager/direnv.nix).
 {
   config,
   lib,
@@ -20,5 +17,19 @@ in
   config = lib.mkIf config.myOptions.iets.enable {
     # nixos-rebuild and nh only see nix.package.
     nix.package = inputs.iets.lib.mkClassic pkgs iets pkgs.nix;
+
+    # The direnvrc below calls `iets` by name.
+    environment.systemPackages = [ iets ];
+
+    # iets's own `use flake`: nix-direnv's shells out to nix commands iets
+    # doesn't implement, logging a fallback line per flake input.
+    home-manager.sharedModules = [
+      {
+        programs.direnv = {
+          nix-direnv.enable = lib.mkForce false;
+          stdlib = builtins.readFile "${inputs.iets}/nix/direnvrc";
+        };
+      }
+    ];
   };
 }
