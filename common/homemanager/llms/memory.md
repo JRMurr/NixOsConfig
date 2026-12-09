@@ -44,6 +44,8 @@ By default, hold commits until the user has reviewed the changes (in Rex a hook 
 
 Never push without asking first, every time. Approval for one push doesn't carry to the next.
 
+I mostly use jj (colocated with git, so git shows a detached HEAD; that's normal). If a repo has `.jj/`, use jj: `jj commit -m`, `jj bookmark set`, `jj git push`.
+
 ## Code style preferences
 
 - Use realistic names for types and variables in examples and documentation.
