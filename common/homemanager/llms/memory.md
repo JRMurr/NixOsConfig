@@ -22,6 +22,8 @@ While working, if you come across any bugs, missing features, or other oddities 
 
 Record them as issues in Lific (the `lific` MCP server) in the repo's bound project, labeled `bug`, `refactor` or `leftover`. Check for a duplicate first. If the MCP server is unavailable or the repo has no bound project, append to SESSION.md instead and mention that the repo is unbound.
 
+Lific is my private tracker. Never reference its issue IDs in code, comments or commits unless I say so; others can't see it.
+
 ## Testing
 
 Always think how changes can get under test. If no testing framework is setup, prompt the user on if you should make one.
