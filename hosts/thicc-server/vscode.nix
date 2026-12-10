@@ -50,6 +50,20 @@ let
       pkgs.vscode-marketplace.unifiedjs.vscode-mdx
     ];
   };
+
+  # The server's index of installed extensions. Without it the server writes
+  # one itself, and any folder missing from an existing one counts as removed.
+  extensionsIndex = pkgs.runCommand "openvscode-extensions.json" { nativeBuildInputs = [ pkgs.jq ]; } ''
+    for ext in ${extensions}/share/vscode/extensions/*/; do
+      name=$(basename "$ext")
+      jq --arg dir ${extensionsDir} --arg rel "$name" '{
+        identifier: { id: ((.publisher + "." + .name) | ascii_downcase) },
+        version,
+        location: { "$mid": 1, path: ($dir + "/" + $rel), scheme: "file" },
+        relativeLocation: $rel
+      }' "$ext/package.json"
+    done | jq -s . > $out
+  '';
 in
 {
   services.openvscode-server = {
@@ -63,14 +77,18 @@ in
     extraArguments = [ "--disable-workspace-trust" ];
   };
 
-  # The server writes extensions.json into the extensions dir and drops every
-  # extension when it can't, so the store path is linked into a writable dir.
+  # The server must be able to write extensions.json, and drops every extension
+  # when it can't. The dir itself is read-only so auto-updates (compiled into
+  # the server, no setting reaches them) fail instead of replacing Nix's pins.
   systemd.services.openvscode-server = {
     serviceConfig.StateDirectory = stateDir;
     preStart = ''
+      chmod -R u+w ${extensionsDir} 2>/dev/null || true
       rm -rf ${extensionsDir}
       mkdir -p ${extensionsDir}
       ln -s ${extensions}/share/vscode/extensions/* ${extensionsDir}/
+      install -m 644 ${extensionsIndex} ${extensionsDir}/extensions.json
+      chmod 555 ${extensionsDir}
     '';
   };
 
