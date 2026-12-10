@@ -21,6 +21,7 @@
     # ./happy-server.nix
     ./remote-builder.nix
     ./rex.nix
+    ./vscode.nix
   ];
 
   time.timeZone = "America/New_York";

@@ -184,5 +184,5 @@ let
 
 in
 {
-  inherit myVscode vscodeExtensions;
+  inherit myVscode vscodeExtensions catppucin;
 }
