@@ -8,6 +8,25 @@ let
   cfg = config.myCaddy;
   reverseProxies = lib.attrValues cfg.reverseProxies;
   myDomain = cfg.domain;
+  authCfg = config.services.tailscaleAuth;
+
+  # forward_auth copies Tailscale-User from the auth response and strips
+  # it from the request when absent, so clients can't spoof it. The auth
+  # service already rejects non-tailnet and tagged callers.
+  onlyMeConf = ''
+    forward_auth unix/${authCfg.socketPath} {
+      uri /auth
+      header_up Remote-Addr {remote_host}
+      header_up Remote-Port {remote_port}
+      header_up Original-URI {uri}
+      copy_headers Tailscale-User
+    }
+
+    @notMe not header Tailscale-User ${cfg.tailnetLogin}
+    respond @notMe "Forbidden" 403
+  '';
+  anyOnlyMe = builtins.any (proxy: proxy.onlyMe) reverseProxies;
+
   # builtins.listToAttrs
   mkReverseProxyConf =
     proxyConf:
@@ -20,6 +39,7 @@ let
         serverAliases = builtins.map mkHost proxyConf.serverAliases;
         useACMEHost = myDomain;
         extraConfig = ''
+          ${lib.optionalString proxyConf.onlyMe onlyMeConf}
           ${proxyConf.extraConfig}
           reverse_proxy ${proxyConf.upstream} {
             ${proxyConf.proxyOptions}
@@ -96,6 +116,11 @@ in
     ./reverse-proxies.nix
   ];
   services.tailscale.permitCertUid = "caddy";
+
+  services.tailscaleAuth.enable = lib.mkIf anyOnlyMe true;
+  # The auth socket is 0660 in its group.
+  users.users.caddy.extraGroups = lib.optional anyOnlyMe authCfg.group;
+
   services.caddy = {
     enable = true;
     email = "johnreillymurray@gmail.com";

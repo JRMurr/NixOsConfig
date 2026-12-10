@@ -32,6 +32,11 @@ let
           description = "where to redirct";
           example = "localhost:8080";
         };
+        onlyMe = mkOption {
+          type = types.bool;
+          default = false;
+          description = "Admit only `myCaddy.tailnetLogin`, identified by Tailscale.";
+        };
         proxyOptions = mkOption {
           type = types.str;
           default = "";
@@ -60,6 +65,11 @@ in
       description = "the domain to use";
       example = "jrnet.win";
       default = "jrnet.win";
+    };
+    tailnetLogin = mkOption {
+      type = types.str;
+      description = "Tailscale login admitted by reverse proxies with `onlyMe`.";
+      default = "johnreillymurray@gmail.com";
     };
     reverseProxies = mkOption {
       type = with types; attrsOf reverseProxyCfg;
