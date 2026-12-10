@@ -9,7 +9,6 @@
     ./direnv.nix
     ./fish
     ./git
-    ./gitui.nix
     ./jr.nix
     ./jj.nix
     ./llms
