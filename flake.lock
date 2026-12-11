@@ -1380,11 +1380,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797013696,
-        "narHash": "sha256-oE1yogpBhkB17BwYWaV8N6DmxXWVxj7MEXiDIPKGEms=",
+        "lastModified": 1797024899,
+        "narHash": "sha256-07RDExM3aHvgAWtB2RpDlF6FfJSfEPXpSskfmct363E=",
         "owner": "noctalia-dev",
         "repo": "noctalia-shell",
-        "rev": "8acaa217ab341a653ee838ff068cff0e85bb0bcf",
+        "rev": "e5c771ee5f3956628a093ed2b9e2f89224aded33",
         "type": "github"
       },
       "original": {
@@ -1525,10 +1525,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797025841,
-        "narHash": "sha256-YU4eEKnNibVH/S4SNif/9M9uzo4hatJVBt0t3O68r/Q=",
+        "lastModified": 1797028771,
+        "narHash": "sha256-YlmdJPW6IdLBuyjYjNYmljf5zhSz+pwiCq1naa+1n4U=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3157.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3161.tar.gz"
       },
       "original": {
         "type": "tarball",
