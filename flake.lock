@@ -1944,15 +1944,16 @@
         "rust-overlay": "rust-overlay_6"
       },
       "locked": {
-        "lastModified": 1796949076,
-        "narHash": "sha256-XtQMn1WIIgnLpyM+oIhvt+NcHt0O0bFErLxsBqaReYQ=",
+        "lastModified": 1796997412,
+        "narHash": "sha256-N0K6FXynK/NUnEKnbXPOkkx4D15tHpfVwnWDp1g6Gig=",
         "owner": "JRMurr",
         "repo": "tix",
-        "rev": "da1cac7966a0323cb6a93925621ff361f8998c0e",
+        "rev": "ffba9763b2d33aef58b9ec6f8d833de6b81f1c1b",
         "type": "github"
       },
       "original": {
         "owner": "JRMurr",
+        "ref": "lsp-rearch",
         "repo": "tix",
         "type": "github"
       }
