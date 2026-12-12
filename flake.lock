@@ -1981,15 +1981,16 @@
         "rust-overlay": "rust-overlay_7"
       },
       "locked": {
-        "lastModified": 1796949076,
-        "narHash": "sha256-XtQMn1WIIgnLpyM+oIhvt+NcHt0O0bFErLxsBqaReYQ=",
+        "lastModified": 1797103940,
+        "narHash": "sha256-vbkwa1dfJWqETqbpjVgR/I92Soa1ljxu86prU/z2HY4=",
         "owner": "JRMurr",
         "repo": "tix",
-        "rev": "da1cac7966a0323cb6a93925621ff361f8998c0e",
+        "rev": "db0c58e7935a69d9e936fbdeeb243d34bb2041d7",
         "type": "github"
       },
       "original": {
         "owner": "JRMurr",
+        "ref": "mapped-types",
         "repo": "tix",
         "type": "github"
       }
