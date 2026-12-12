@@ -62,14 +62,9 @@ in
 
     shellAliases = {
       cat = "bat -p --paging=never";
-      cleanGit = "git branch --merged | egrep -v '(^\\*|master|dev)' | xargs git branch -d";
-      cleanSquash = "git-delete-squashed";
-      gitSyncUp = "git fetch upstream; git rebase upstream/master";
-      lzd = "lazydocker";
-      ls = "exa --icons";
       nbf = "nix build -L --file";
       nixRe = "jr switch";
-      gdiff = "kitty +kitten diff";
+      gdiff = "difft";
       claudeDanger = "claude --dangerously-skip-permissions";
     };
 

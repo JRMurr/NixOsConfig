@@ -106,6 +106,7 @@ in
 
     eza = {
       enable = true;
+      icons = "auto";
       enableFishIntegration = true;
       enableBashIntegration = true;
     };
