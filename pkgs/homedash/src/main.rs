@@ -14,8 +14,6 @@ mod web;
 
 use std::{process::ExitCode, sync::Arc};
 
-use tokio::signal::unix::{SignalKind, signal};
-
 #[tokio::main]
 async fn main() -> ExitCode {
     let Some(path) = std::env::args().nth(1) else {
@@ -47,10 +45,10 @@ async fn main() -> ExitCode {
         }
     };
 
+    // No graceful shutdown: it would wait on every open page's event
+    // stream, and there is no state to save. SIGTERM just ends the process.
     eprintln!("listening on {}", config.listen);
-    let served = axum::serve(listener, web::router(app, &config))
-        .with_graceful_shutdown(terminated())
-        .await;
+    let served = axum::serve(listener, web::router(app, &config)).await;
 
     match served {
         Ok(()) => ExitCode::SUCCESS,
@@ -58,13 +56,5 @@ async fn main() -> ExitCode {
             eprintln!("{err}");
             ExitCode::FAILURE
         }
-    }
-}
-
-async fn terminated() {
-    let mut term = signal(SignalKind::terminate()).expect("can listen for SIGTERM");
-    tokio::select! {
-        _ = term.recv() => {}
-        _ = tokio::signal::ctrl_c() => {}
     }
 }

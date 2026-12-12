@@ -116,6 +116,12 @@ in
     with subtest("lists failed units"):
         machine.wait_until_succeeds("curl -sf ${url}/ | grep 'broken.service' > /dev/null")
 
+    with subtest("stops promptly with a page open"):
+        machine.succeed("curl -sN ${url}/events > /dev/null 2>&1 &")
+        machine.succeed("timeout 10 systemctl stop homedash.service")
+        machine.succeed("systemctl start homedash.service")
+        machine.wait_for_open_port(8090)
+
     with subtest("can't start or stop anything else"):
         machine.fail("runuser -u homedash -- systemctl start forbidden.service")
         machine.succeed("systemctl start --no-block forbidden.service")
