@@ -44,6 +44,8 @@
         show_milliseconds = true;
       };
 
+      nix_shell.format = "via [$symbol]($style)";
+
       time = {
         disabled = false;
       };
@@ -69,50 +71,7 @@
             "vcsh"
             "vcs" # git/jj/hg/etc, first match in vcs.order
             "docker_context"
-            "package"
-            "c"
-            "cmake"
-            "cobol"
-            "daml"
-            "dart"
-            "deno"
-            "dotnet"
-            "elixir"
-            "elm"
-            "erlang"
-            "fennel"
-            "golang"
             "guix_shell"
-            "haskell"
-            "haxe"
-            "helm"
-            "java"
-            "julia"
-            "kotlin"
-            "gradle"
-            "lua"
-            "nim"
-            "nodejs"
-            "ocaml"
-            "opa"
-            "perl"
-            "php"
-            "pulumi"
-            "purescript"
-            "python"
-            "raku"
-            "rlang"
-            "red"
-            "ruby"
-            "rust"
-            "scala"
-            "solidity"
-            "swift"
-            "terraform"
-            "vlang"
-            "vagrant"
-            "zig"
-            "buf"
             "nix_shell"
             "conda"
             "meson"
@@ -123,7 +82,6 @@
             "openstack"
             "azure"
             "env_var"
-            "crystal"
             "custom"
             "sudo"
             "time" # moved this
