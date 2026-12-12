@@ -81,7 +81,7 @@
     };
 
     # Keeps its own nixpkgs so the binary hits tix.cachix.org (thicc-server only).
-    tix.url = "github:JRMurr/tix/mapped-types";
+    tix.url = "github:JRMurr/tix";
 
     jj-stamp = {
       url = "github:ethanal/jj-stamp";
