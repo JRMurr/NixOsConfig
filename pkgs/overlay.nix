@@ -19,6 +19,12 @@ in
 
   inherit (inputs) hegel-skill i-have-adhd-skill;
 
+  homedash =
+    (import ./homedash {
+      pkgs = final;
+      inherit (inputs) crane rust-overlay;
+    }).package;
+
   # Prebuilt, unfree; the rex flake allows it in its own nixpkgs instance.
   inherit (inputs.rex.packages.${final.stdenv.hostPlatform.system}) rex;
 

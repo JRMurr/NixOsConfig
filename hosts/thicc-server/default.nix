@@ -10,6 +10,7 @@
     ./blocky
     ./caddy
     ./dashy.nix
+    ./homedash.nix
     ./factorio
     ./lific.nix
     ./lific-r2.nix

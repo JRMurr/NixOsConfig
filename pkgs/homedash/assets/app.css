@@ -1,0 +1,5 @@
+@import "tailwindcss" source(none);
+@source "./templates";
+@plugin "./daisyui.mjs" {
+  themes: dim --default;
+}

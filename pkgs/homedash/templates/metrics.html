@@ -1,0 +1,25 @@
+<div class="stats stats-vertical sm:stats-horizontal w-full">
+  <div class="stat">
+    <div class="stat-title">CPU</div>
+    <div class="stat-value">{{ "{:.0}"|format(metrics.cpu) }}%</div>
+    <div class="stat-desc">load {{ "{:.2}"|format(metrics.load[0]) }} · {{ "{:.2}"|format(metrics.load[1]) }} · {{ "{:.2}"|format(metrics.load[2]) }}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Memory</div>
+    <div class="stat-value">{{ metrics.memory_percent() }}%</div>
+    <div class="stat-desc">{{ metrics.memory_text() }}</div>
+  </div>
+  <div class="stat">
+    <div class="stat-title">Uptime</div>
+    <div class="stat-value">{{ metrics.uptime_text() }}</div>
+  </div>
+</div>
+{% for disk in metrics.disks %}
+<div class="px-6">
+  <div class="flex justify-between text-sm">
+    <span class="font-mono">{{ disk.mount }}</span>
+    <span class="opacity-70">{{ disk.usage_text() }}</span>
+  </div>
+  <progress class="progress {% if disk.percent() >= 90 %}progress-error{% else if disk.percent() >= 75 %}progress-warning{% else %}progress-primary{% endif %} w-full" value="{{ disk.percent() }}" max="100"></progress>
+</div>
+{% endfor %}

@@ -8,6 +8,9 @@
 # evaluates on every cached host, so a broken nixpkgs bump never reaches the
 # laptops, and the run that accepts an update also warms the cache with the
 # closure those laptops will pull.
+#
+# Both jobs print `==> STEP` / `OK: STEP` / `FAILED: STEP` / `SKIP: STEP`
+# markers, which homedash (homedash.nix) shows as each job's progress.
 {
   config,
   lib,
@@ -71,7 +74,9 @@ let
   # and nix still exits non-zero so the host is reported as failed.
   buildRef = name: ref: ''
     echo "==> ${name}"
-    if ! nix build ${overrideSecrets} --keep-going --out-link "${gcrootDir}/${name}" '${ref}'; then
+    if nix build ${overrideSecrets} --keep-going --out-link "${gcrootDir}/${name}" '${ref}'; then
+      echo "OK: ${name}"
+    else
       echo "FAILED: ${name}" >&2
       failed=1
     fi
@@ -138,16 +143,20 @@ let
     updateFailed=0
     lockBefore=$(sha256sum flake.lock)
 
-    echo "==> updating flake inputs"
+    echo "==> update"
     nix flake update ${lib.concatStringsSep " " updatableInputs} 2>&1 | tee ${updateLog} || true
+    echo "OK: update"
 
     if [ "$(sha256sum flake.lock)" = "$lockBefore" ]; then
       echo "flake.lock unchanged, nothing to push"
+      echo "SKIP: eval"
     else
+      echo "==> eval"
       evalOk=1
       ${lib.concatMapStringsSep "\n" evalHost cachedHosts}
 
       if [ "$evalOk" = 1 ]; then
+        echo "OK: eval"
         git commit -q flake.lock \
           -m "flake.lock: automated update" \
           -m "$(grep '^•' ${updateLog} || true)"
@@ -155,6 +164,7 @@ let
         echo "pushed flake.lock update"
       else
         echo "eval gate failed, keeping the previous lock" >&2
+        echo "FAILED: eval" >&2
         git checkout -- flake.lock
         updateFailed=1
       fi
@@ -197,6 +207,23 @@ in
       priority = cachePriority;
     };
   };
+
+  services.homedash.jobs = [
+    {
+      unit = "nix-cache-build.service";
+      label = "Nix cache";
+      steps = [
+        "update"
+        "eval"
+      ]
+      ++ cachedHosts;
+    }
+    {
+      unit = "nix-cache-build-frame.service";
+      label = "Nix cache: frame";
+      steps = [ "frame" ];
+    }
+  ];
 
   systemd.timers.nix-cache-build = {
     wantedBy = [ "timers.target" ];

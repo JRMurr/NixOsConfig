@@ -1,0 +1,24 @@
+<div class="flex flex-wrap items-center gap-3">
+  <h2 class="card-title">{{ job.config.label }}</h2>
+  {% match job.activity %}
+  {% when Activity::Running %}<span class="badge badge-info gap-1"><span class="loading loading-spinner loading-xs"></span>running</span>
+  {% when Activity::Failed %}<span class="badge badge-error">failed</span>
+  {% when Activity::Idle %}<span class="badge badge-ghost">idle</span>
+  {% endmatch %}
+  {% if let Some(started) = job.started_at() %}
+  <span class="text-sm opacity-70">started {{ started }}</span>
+  {% endif %}
+  <button class="btn btn-primary btn-sm ml-auto" hx-post="/jobs/{{ index }}/start" hx-target="#job-{{ index }}-error" {% if job.running() %}disabled{% endif %}>Run</button>
+</div>
+<ul class="steps steps-vertical md:steps-horizontal w-full mt-4">
+  {% for (name, step) in job.steps() %}
+  {% match step %}
+  {% when StepView::Pending %}<li class="step" data-content="·">{{ name }}</li>
+  {% when StepView::Running %}<li class="step step-info" data-content="●">{{ name }}</li>
+  {% when StepView::Ok %}<li class="step step-success" data-content="✓">{{ name }}</li>
+  {% when StepView::Failed %}<li class="step step-error" data-content="✕">{{ name }}</li>
+  {% when StepView::Skipped %}<li class="step step-neutral" data-content="–">{{ name }}</li>
+  {% when StepView::Interrupted %}<li class="step step-warning" data-content="!">{{ name }}</li>
+  {% endmatch %}
+  {% endfor %}
+</ul>

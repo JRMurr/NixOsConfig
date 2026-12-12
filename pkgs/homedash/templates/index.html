@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="dim">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ host }}</title>
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/htmx.min.js"></script>
+  <script src="/assets/sse.min.js"></script>
+  <script src="/assets/idiomorph-ext.min.js"></script>
+</head>
+<body class="min-h-screen bg-base-200" hx-ext="sse,morph" sse-connect="/events">
+  <div class="navbar bg-base-100 shadow-sm px-6">
+    <span class="text-xl font-semibold">{{ host }}</span>
+  </div>
+
+  <main class="mx-auto max-w-6xl p-6 space-y-6">
+    <section class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+      {% for link in links %}
+      <a class="btn btn-soft btn-primary h-auto py-4 text-base" href="{{ link.url }}">{{ link.name }}</a>
+      {% endfor %}
+    </section>
+
+    <section class="card bg-base-100 shadow-sm">
+      <div class="card-body" sse-swap="metrics" hx-swap="morph:innerHTML">
+        {% include "metrics.html" %}
+      </div>
+    </section>
+
+    {% for (index, job) in jobs.iter().enumerate() %}
+    <section class="card bg-base-100 shadow-sm">
+      <div class="card-body gap-4">
+        <div sse-swap="job-{{ index }}-status" hx-swap="morph:innerHTML">
+          {% include "job_status.html" %}
+        </div>
+        <div id="job-{{ index }}-error"></div>
+        <details class="collapse collapse-arrow bg-base-200">
+          <summary class="collapse-title text-sm">Log</summary>
+          <div class="collapse-content">
+            <div class="flex flex-col-reverse max-h-96 overflow-y-auto" sse-swap="job-{{ index }}-log" hx-swap="morph:innerHTML">
+              {% include "job_log.html" %}
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+    {% endfor %}
+  </main>
+</body>
+</html>

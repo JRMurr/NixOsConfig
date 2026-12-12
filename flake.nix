@@ -129,6 +129,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Rust toolchain and builds for pkgs/homedash, as in nargs.
+    crane.url = "github:ipetkov/crane";
+    rust-overlay = {
+      url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
   };
   outputs =
     {
@@ -195,6 +202,13 @@
 
         }
       ];
+      homedashFor =
+        pkgs:
+        import ./pkgs/homedash {
+          inherit pkgs;
+          inherit (inputs) crane rust-overlay;
+        };
+
       mkPkgs =
         system:
         import nixpkgs {
@@ -283,14 +297,30 @@
         in
         mine
         // {
-
+          inherit (pkgs) homedash;
         };
 
-      devShells."x86_64-linux".default =
+      devShells."x86_64-linux" =
         let
           pkgs = mkPkgs "x86_64-linux";
+          homedash = homedashFor pkgs;
         in
-        pkgs.mkShell {
+        {
+          # pkgs/homedash/.envrc
+          homedash = pkgs.mkShell {
+            packages = [
+              (homedash.toolchain.override {
+                extensions = [
+                  "rust-src"
+                  "rust-analyzer"
+                ];
+              })
+            ];
+            # Built CSS and JS, for `cargo run` against a local config.
+            HOMEDASH_ASSETS = homedash.assets;
+          };
+
+          default = pkgs.mkShell {
           # `packages`, not `buildInputs`: puts dev's completions on XDG_DATA_DIRS.
           packages = [
             (inputs.nargs.lib.mkCli pkgs {
@@ -299,6 +329,7 @@
             })
           ];
         };
+        };
 
       checks."x86_64-linux" =
         let
@@ -306,6 +337,11 @@
         in
         {
           harmonia = pkgs.testers.runNixOSTest ./tests/harmonia.nix;
+
+          homedash = pkgs.testers.runNixOSTest ./tests/homedash.nix;
+          homedash-tests = (homedashFor pkgs).tests;
+          homedash-clippy = (homedashFor pkgs).clippy;
+          homedash-fmt = (homedashFor pkgs).fmt;
 
           lific = pkgs.testers.runNixOSTest ./tests/lific.nix;
 
