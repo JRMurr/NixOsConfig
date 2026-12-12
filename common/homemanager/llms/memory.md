@@ -27,7 +27,7 @@ Lific is my private tracker. Never reference its issue IDs in code, comments or 
 ## Testing
 
 Always think how changes can get under test. If no testing framework is setup, prompt the user on if you should make one.
-When possible do property based testing. In rust prefer proptest.
+When possible do property based testing. Prefer hegel (see the hegel skill), not proptest.
 
 **IMPORTANT** Whenever possible follow red green test driven development. Ie when making a feature or trying to fix a user reported issue, first make a test that is failing.
 Then work on the implementation until it passes. Follow a similar idea for refactors.
