@@ -1,0 +1,2 @@
+{% for line in lines %}<div class="font-mono text-xs leading-5 whitespace-pre-wrap break-all {% match line.severity %}{% when Severity::Error %}text-error{% when Severity::Warning %}text-warning{% when Severity::Debug %}opacity-50{% when Severity::Normal %}{% endmatch %}"><span class="opacity-50 select-none">{{ line.time }} </span>{{ line.html|safe }}</div>
+{% endfor %}

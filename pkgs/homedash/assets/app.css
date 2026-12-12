@@ -1,5 +1,64 @@
 @import "tailwindcss" source(none);
 @source "./templates";
 @plugin "./daisyui.mjs" {
-  themes: dim --default;
+  themes: false;
+}
+
+/* Catppuccin Mocha: https://catppuccin.com/palette */
+@plugin "./daisyui-theme.mjs" {
+  name: "mocha";
+  default: true;
+  color-scheme: dark;
+
+  --color-base-100: #1e1e2e; /* base */
+  --color-base-200: #181825; /* mantle */
+  --color-base-300: #11111b; /* crust */
+  --color-base-content: #cdd6f4; /* text */
+
+  --color-primary: #cba6f7; /* mauve */
+  --color-primary-content: #11111b;
+  --color-secondary: #f5c2e7; /* pink */
+  --color-secondary-content: #11111b;
+  --color-accent: #94e2d5; /* teal */
+  --color-accent-content: #11111b;
+  --color-neutral: #313244; /* surface0 */
+  --color-neutral-content: #cdd6f4;
+
+  --color-info: #89b4fa; /* blue */
+  --color-info-content: #11111b;
+  --color-success: #a6e3a1; /* green */
+  --color-success-content: #11111b;
+  --color-warning: #f9e2af; /* yellow */
+  --color-warning-content: #11111b;
+  --color-error: #f38ba8; /* red */
+  --color-error-content: #11111b;
+
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Terminal colours in logs (src/ansi.rs), Catppuccin Mocha's terminal palette. */
+[data-theme="mocha"] {
+  --ansi-black: #45475a;
+  --ansi-red: #f38ba8;
+  --ansi-green: #a6e3a1;
+  --ansi-yellow: #f9e2af;
+  --ansi-blue: #89b4fa;
+  --ansi-magenta: #f5c2e7;
+  --ansi-cyan: #94e2d5;
+  --ansi-white: #bac2de;
+  --ansi-bright-black: #585b70;
+  --ansi-bright-red: #f38ba8;
+  --ansi-bright-green: #a6e3a1;
+  --ansi-bright-yellow: #f9e2af;
+  --ansi-bright-blue: #89b4fa;
+  --ansi-bright-magenta: #f5c2e7;
+  --ansi-bright-cyan: #94e2d5;
+  --ansi-bright-white: #a6adc8;
 }

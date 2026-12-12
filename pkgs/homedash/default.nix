@@ -32,6 +32,12 @@ let
     hash = "sha256-sedY56cZyiE+xRsuvMWGeN1beahFsoU8uKdCa1NoB2I=";
   };
 
+  # Defines the custom theme in assets/app.css.
+  daisyuiTheme = fetchurl {
+    url = "https://github.com/saadeghi/daisyui/releases/download/v5.8.3/daisyui-theme.mjs";
+    hash = "sha256-49xqApxemNrbHrEIqnVZ38bb41sDNGdwk84ET5PjGXw=";
+  };
+
   # Tailwind scans the templates, so only classes they use ship.
   assets =
     pkgs.runCommand "homedash-assets"
@@ -42,6 +48,7 @@ let
         mkdir work $out
         cp ${./assets/app.css} work/app.css
         cp ${daisyui} work/daisyui.mjs
+        cp ${daisyuiTheme} work/daisyui-theme.mjs
         cp -r ${./templates} work/templates
         tailwindcss --input work/app.css --output $out/app.css --minify
 

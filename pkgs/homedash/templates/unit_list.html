@@ -1,0 +1,17 @@
+<ul class="menu menu-sm w-full p-0">
+  {% for unit in units %}
+  <li>
+    <a class="flex items-center gap-2 {% if selected.as_deref() == Some(unit.name.as_str()) %}menu-active{% endif %}"
+       href="/units?unit={{ unit.name|urlencode_strict }}&amp;q={{ query|urlencode_strict }}&amp;kind={% if kind == Kind::All %}all{% else %}services{% endif %}&amp;since={{ since.value() }}">
+      {% if unit.failed() %}<span class="status status-error"></span>
+      {% else if unit.active == "active" %}<span class="status status-success"></span>
+      {% else if unit.active == "activating" || unit.active == "deactivating" || unit.active == "reloading" %}<span class="status status-info"></span>
+      {% else %}<span class="status"></span>{% endif %}
+      <span class="font-mono truncate" title="{{ unit.description }}">{{ unit.name }}</span>
+      <span class="ml-auto text-xs opacity-50">{{ unit.sub }}</span>
+    </a>
+  </li>
+  {% else %}
+  <li class="opacity-60 p-2">No units match.</li>
+  {% endfor %}
+</ul>

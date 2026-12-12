@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+ansi-to-html = "0.2.4"
 askama = "0.16.1"
 axum = "0.8.9"
 jiff = "1.1.1"

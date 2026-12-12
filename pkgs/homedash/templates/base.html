@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-theme="mocha">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ host }}</title>
+  <link rel="stylesheet" href="/assets/app.css?v={{ asset_version }}">
+  <script src="/assets/htmx.min.js?v={{ asset_version }}"></script>
+  <script src="/assets/sse.min.js?v={{ asset_version }}"></script>
+  <script src="/assets/idiomorph-ext.min.js?v={{ asset_version }}"></script>
+</head>
+<body class="min-h-screen bg-base-200" hx-ext="sse,morph">
+  <div class="navbar bg-base-100 shadow-sm px-6 gap-4">
+    <span class="text-xl font-semibold">{{ host }}</span>
+    <a class="btn btn-ghost btn-sm" href="/">Home</a>
+    <a class="btn btn-ghost btn-sm" href="/units">Units</a>
+  </div>
+
+{% block content %}{% endblock %}
+</body>
+</html>

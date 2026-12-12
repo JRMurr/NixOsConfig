@@ -2,7 +2,7 @@
 #   1. the page starts a configured job and shows its steps finishing
 #   2. it stops a running job, and shows a job's next timer run
 #   3. a start without htmx's header is refused (cross-site forms can't set it)
-#   4. it lists processes and failed units
+#   4. it lists processes and failed units, and browses unit logs
 #   5. its user can't start or stop a unit outside `jobs`
 #
 # (5) is the important half: the polkit rule is what keeps a page button from
@@ -115,6 +115,22 @@ in
 
     with subtest("lists failed units"):
         machine.wait_until_succeeds("curl -sf ${url}/ | grep 'broken.service' > /dev/null")
+
+    with subtest("browses units and their logs"):
+        machine.succeed("curl -sf '${url}/units?kind=all' | grep 'demo.service' > /dev/null")
+        machine.succeed("curl -sf '${url}/units/list?q=dem' | grep 'demo.service' > /dev/null")
+        stream = machine.succeed("timeout 3 curl -sN '${url}/units/log?unit=demo.service&grep=second' || true")
+        assert "event: reset" in stream and "FAILED: second" in stream, stream
+        assert "OK: first" not in stream, stream
+
+    with subtest("refuses a unit name that could be an option"):
+        code = machine.succeed("curl -s -o /dev/null -w '%{http_code}' '${url}/units/log?unit=--help'")
+        assert code == "400", f"expected 400, got {code}"
+
+    with subtest("a closed log stops its journalctl"):
+        before = int(machine.succeed("pgrep -c -u homedash journalctl || true").strip() or 0)
+        machine.succeed("timeout 2 curl -sN '${url}/units/log?unit=demo.service' > /dev/null || true")
+        machine.wait_until_succeeds(f"test $(pgrep -c -u homedash journalctl || true) -le {before}")
 
     with subtest("stops promptly with a page open"):
         machine.succeed("curl -sN ${url}/events > /dev/null 2>&1 &")

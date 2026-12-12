@@ -1,0 +1,2 @@
+<div id="log-lines" class="peer" sse-swap="lines" hx-swap="beforeend">{%- include "log_lines.html" -%}</div>
+<div class="hidden peer-empty:block text-sm opacity-60">No lines {{ since.label() }}{% if !grep.is_empty() %} matching “{{ grep }}”{% endif %} yet.</div>

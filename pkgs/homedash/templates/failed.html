@@ -4,7 +4,7 @@
 <div class="flex flex-wrap items-center gap-2">
   <span class="text-sm font-semibold text-error">Failed units</span>
   {% for unit in failed %}
-  <span class="badge badge-error badge-soft font-mono">{{ unit }}</span>
+  <a class="badge badge-error badge-soft font-mono hover:badge-outline" href="/units?kind=all&amp;since=boot&amp;unit={{ unit|urlencode_strict }}">{{ unit }}</a>
   {% endfor %}
 </div>
 {% endif %}

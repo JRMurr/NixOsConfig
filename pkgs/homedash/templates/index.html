@@ -1,23 +1,10 @@
-<!doctype html>
-<html lang="en" data-theme="dim">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ host }}</title>
-  <link rel="stylesheet" href="/assets/app.css">
-  <script src="/assets/htmx.min.js"></script>
-  <script src="/assets/sse.min.js"></script>
-  <script src="/assets/idiomorph-ext.min.js"></script>
-</head>
-<body class="min-h-screen bg-base-200" hx-ext="sse,morph" sse-connect="/events">
-  <div class="navbar bg-base-100 shadow-sm px-6">
-    <span class="text-xl font-semibold">{{ host }}</span>
-  </div>
+{% extends "base.html" %}
 
-  <main class="mx-auto max-w-screen-2xl p-6 space-y-6">
-    <section class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 2xl:grid-cols-8 gap-3">
+{% block content %}
+  <main class="mx-auto max-w-screen-2xl p-6 space-y-6" sse-connect="/events">
+    <section class="flex flex-wrap gap-3">
       {% for link in links %}
-      <a class="btn btn-soft btn-primary h-auto py-4 text-base" href="{{ link.url }}">{{ link.name }}</a>
+      <a class="btn btn-soft btn-primary h-auto py-4 text-base flex-1 min-w-32" href="{{ link.url }}">{{ link.name }}</a>
       {% endfor %}
     </section>
 
@@ -76,5 +63,4 @@
       </div>
     </div>
   </main>
-</body>
-</html>
+{% endblock %}

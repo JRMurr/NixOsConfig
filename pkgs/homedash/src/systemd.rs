@@ -3,6 +3,8 @@
 use std::process::Stdio;
 
 use serde::Deserialize;
+
+use crate::units::{Since, Unit};
 use tokio::{
     io::{AsyncBufReadExt, BufReader, Lines},
     process::{Child, ChildStdout, Command},
@@ -144,27 +146,47 @@ struct InvocationFields {
 pub struct Entry {
     /// Microseconds since the epoch.
     pub at: i64,
+    /// Syslog priority, 0 (emergency) to 7 (debug).
+    pub priority: Option<u8>,
     pub message: String,
 }
 
-/// An invocation's journal from its first line, then live as it is written.
+/// Journal lines from the start of a range, then live as they are written.
+/// journalctl ends when this is dropped.
 pub struct Follow {
     lines: Lines<BufReader<ChildStdout>>,
     _child: Child,
 }
 
+/// An invocation's journal from its first line.
 pub fn follow(invocation: &str) -> Result<Follow, String> {
     // The unit's output, then systemd's own lines about the run, which carry
     // its real start and end.
+    spawn_follow(&[
+        &format!("_SYSTEMD_INVOCATION_ID={invocation}"),
+        "+",
+        &format!("INVOCATION_ID={invocation}"),
+        "--lines=all",
+    ])
+}
+
+/// A unit's journal: the last `lines` lines since `since`.
+pub fn follow_unit(unit: &str, since: Since, lines: usize) -> Result<Follow, String> {
+    // `=` keeps a name from being read as an option.
+    spawn_follow(&[
+        &format!("--unit={unit}"),
+        since.journalctl_arg(),
+        &format!("--lines={lines}"),
+    ])
+}
+
+fn spawn_follow(args: &[&str]) -> Result<Follow, String> {
     let mut child = Command::new("journalctl")
-        .arg(format!("_SYSTEMD_INVOCATION_ID={invocation}"))
-        .arg("+")
-        .arg(format!("INVOCATION_ID={invocation}"))
+        .args(args)
         .args([
             "--follow",
-            "--lines=all",
             "--output=json",
-            "--output-fields=MESSAGE",
+            "--output-fields=MESSAGE,PRIORITY",
             "--no-pager",
         ])
         .stdout(Stdio::piped())
@@ -178,6 +200,15 @@ pub fn follow(invocation: &str) -> Result<Follow, String> {
         lines: BufReader::new(stdout).lines(),
         _child: child,
     })
+}
+
+/// Every unit systemd has loaded, active or not.
+pub async fn list_units() -> Result<Vec<Unit>, String> {
+    let out =
+        run(Command::new("systemctl").args(["list-units", "--all", "--output=json", "--no-pager"]))
+            .await?;
+
+    serde_json::from_str(&out).map_err(|err| format!("list-units: {err}"))
 }
 
 impl Follow {
@@ -198,6 +229,8 @@ struct RawEntry {
     at: String,
     #[serde(rename = "MESSAGE")]
     message: Option<Message>,
+    #[serde(rename = "PRIORITY")]
+    priority: Option<String>,
 }
 
 /// journalctl prints a message that isn't valid UTF-8 as its bytes.
@@ -218,6 +251,7 @@ fn parse_entry(line: &str) -> Option<Entry> {
 
     Some(Entry {
         at: raw.at.parse().ok()?,
+        priority: raw.priority.and_then(|priority| priority.parse().ok()),
         message,
     })
 }
@@ -256,13 +290,17 @@ mod tests {
 
         assert_eq!(entry.at, 1_765_500_000_000_000);
         assert_eq!(entry.message, "OK: desktop");
+        assert_eq!(entry.priority, None);
     }
 
     #[test]
     fn entry_with_byte_message() {
-        let entry = parse_entry(r#"{"__REALTIME_TIMESTAMP":"1","MESSAGE":[27,91,48,109,104,105]}"#)
-            .unwrap();
+        let entry = parse_entry(
+            r#"{"__REALTIME_TIMESTAMP":"1","PRIORITY":"3","MESSAGE":[27,91,48,109,104,105]}"#,
+        )
+        .unwrap();
 
         assert_eq!(entry.message, "\u{1b}[0mhi");
+        assert_eq!(entry.priority, Some(3));
     }
 }

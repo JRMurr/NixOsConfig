@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+<main class="mx-auto max-w-screen-2xl p-6 grid grid-cols-1 lg:grid-cols-[22rem_1fr] gap-6 items-start">
+  <section class="card bg-base-100 shadow-sm lg:sticky lg:top-6">
+    <div class="card-body gap-3 p-4">
+      <form class="flex gap-2" hx-get="/units/list" hx-target="#unit-list" hx-trigger="input changed delay:200ms, change">
+        <input class="input input-sm grow" type="search" name="q" value="{{ query }}" placeholder="Filter units" autofocus>
+        <select class="select select-sm w-28" name="kind">
+          <option value="services" {% if kind == Kind::Services %}selected{% endif %}>services</option>
+          <option value="all" {% if kind == Kind::All %}selected{% endif %}>all</option>
+        </select>
+        {% if let Some(unit) = selected %}<input type="hidden" name="unit" value="{{ unit }}">{% endif %}
+        <input type="hidden" name="since" value="{{ since.value() }}">
+        <input type="hidden" name="grep" value="{{ grep }}">
+      </form>
+      <div id="unit-list" class="max-h-[calc(100vh-12rem)] overflow-y-auto">
+        {% include "unit_list.html" %}
+      </div>
+    </div>
+  </section>
+
+  <section class="card bg-base-100 shadow-sm min-w-0">
+    <div class="card-body gap-3">
+      {% if let Some(unit) = selected %}
+      <form class="flex flex-wrap items-center gap-2" action="/units">
+        <h2 class="card-title font-mono mr-auto">{{ unit }}</h2>
+        <input type="hidden" name="unit" value="{{ unit }}">
+        <input type="hidden" name="q" value="{{ query }}">
+        <input type="hidden" name="kind" value="{% if kind == Kind::All %}all{% else %}services{% endif %}">
+        <input class="input input-sm w-56" type="search" name="grep" value="{{ grep }}" placeholder="Filter lines">
+        <select class="select select-sm w-40" name="since" onchange="this.form.submit()">
+          {% for option in Since::ALL %}
+          <option value="{{ option.value() }}" {% if option == since %}selected{% endif %}>{{ option.label() }}</option>
+          {% endfor %}
+        </select>
+      </form>
+      <div class="flex flex-col-reverse h-[calc(100vh-14rem)] overflow-y-auto rounded bg-base-200 p-3"
+           sse-connect="/units/log?unit={{ unit|urlencode_strict }}&amp;since={{ since.value() }}&amp;grep={{ grep|urlencode_strict }}">
+        <div sse-swap="reset" hx-swap="innerHTML">
+          <div class="text-sm opacity-60">loading…</div>
+        </div>
+      </div>
+      <script>
+        // A long-followed log would otherwise grow without bound.
+        document.body.addEventListener("htmx:sseMessage", () => {
+          const lines = document.getElementById("log-lines");
+          while (lines && lines.children.length > {{ max_lines }}) lines.firstElementChild.remove();
+        });
+      </script>
+      {% else %}
+      <p class="opacity-60">Pick a unit to read its log.</p>
+      {% endif %}
+    </div>
+  </section>
+</main>
+{% endblock %}

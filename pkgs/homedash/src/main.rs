@@ -2,6 +2,7 @@
 //!
 //! Usage: `homedash CONFIG.json`
 
+mod ansi;
 mod chart;
 mod config;
 mod failed;
@@ -10,6 +11,7 @@ mod metrics;
 mod processes;
 mod progress;
 mod systemd;
+mod units;
 mod web;
 
 use std::{process::ExitCode, sync::Arc};
@@ -31,6 +33,12 @@ async fn main() -> ExitCode {
 
     let app = Arc::new(web::App {
         host: sysinfo::System::host_name().unwrap_or_else(|_| "homedash".into()),
+        // The store path's hash, in a build; anything stable otherwise.
+        asset_version: config
+            .assets
+            .file_name()
+            .map(|name| name.to_string_lossy().into_owned())
+            .unwrap_or_default(),
         links: config.links.clone(),
         jobs: config.jobs.iter().cloned().map(jobs::Job::spawn).collect(),
         metrics: metrics::spawn(config.disks.clone()),
