@@ -817,11 +817,11 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1796993132,
-        "narHash": "sha256-Y/M9Gz/HSZfmsW3wlGARfJe+W9x+XY3osBjzOyGcAtw=",
+        "lastModified": 1797051544,
+        "narHash": "sha256-+85yqJz8wc0qVYorRYUoYJBJZegqcu7f0i8qqzbowQE=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "2bc8d3a15ef31587a65e7e3804a087eac103b169",
+        "rev": "a56d4f6e025bd98cbf36a128ad7581a9e39f97bf",
         "type": "github"
       },
       "original": {
@@ -1556,11 +1556,11 @@
         "zig": "zig_3"
       },
       "locked": {
-        "lastModified": 1797033041,
-        "narHash": "sha256-dieVm4i3jXR6iQYqgopPqKljOvUpJ4/7ekfyoNyNQ1U=",
+        "lastModified": 1797049436,
+        "narHash": "sha256-PtPkv8JX2ZPsjc6dq3jOOguq45eUcrghXFgZfo0LaAA=",
         "owner": "shuv1337",
         "repo": "rex-rune",
-        "rev": "e1b326d5a44ee28b24b114a278947846274fd320",
+        "rev": "7776c79981009acfdc18f29f6288116ce76cd967",
         "type": "github"
       },
       "original": {
@@ -1981,11 +1981,11 @@
         "rust-overlay": "rust-overlay_7"
       },
       "locked": {
-        "lastModified": 1797047185,
-        "narHash": "sha256-RcHJCNSNDHZZml5KaiABhiMJSRCH+6IMEvUsxdTNm6E=",
+        "lastModified": 1796949076,
+        "narHash": "sha256-XtQMn1WIIgnLpyM+oIhvt+NcHt0O0bFErLxsBqaReYQ=",
         "owner": "JRMurr",
         "repo": "tix",
-        "rev": "f35af981bb6b8bd1236cbecdde8aaa9900f19c31",
+        "rev": "da1cac7966a0323cb6a93925621ff361f8998c0e",
         "type": "github"
       },
       "original": {
