@@ -38,3 +38,9 @@ You can use the nixos mcp to get nix docs for most things, some urls directly li
 
 - [Nixpkgs reference](https://nixos.org/manual/nixpkgs/stable/)
 - [Home manager options](https://nix-community.github.io/home-manager/options.xhtml)
+
+## Workflow
+
+- Personal config: commit directly to main, no branches.
+- Validation is a successful build (`nh os build`), not tests. Skip TDD for config edits.
+- For routine config changes pick sensible defaults and state them; don't present options.
