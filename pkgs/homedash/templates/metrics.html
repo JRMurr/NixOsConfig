@@ -14,6 +14,34 @@
     <div class="stat-value">{{ metrics.uptime_text() }}</div>
   </div>
 </div>
+
+{% macro chart(title, drawn, color) %}
+<div>
+  <div class="text-xs opacity-60 mb-1">{{ title }}</div>
+  <svg class="w-full h-24 rounded bg-base-200 {{ color }}" viewBox="0 0 {{ drawn.width - 1 }} 100" preserveAspectRatio="none">
+    <polygon fill="currentColor" fill-opacity="0.2" points="{{ drawn.area }}"/>
+    <polyline fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" points="{{ drawn.line }}"/>
+  </svg>
+</div>
+{% endmacro %}
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 px-6">
+  {% call chart("CPU, 5 min", metrics.cpu_chart, "text-primary") %}{% endcall %}
+  {% call chart("Memory, 5 min", metrics.memory_chart, "text-secondary") %}{% endcall %}
+</div>
+
+<div class="px-6">
+  <div class="text-xs opacity-60 mb-1">Cores</div>
+  <div class="grid grid-cols-4 sm:grid-cols-8 gap-x-3 gap-y-1">
+    {% for usage in metrics.cores %}
+    <div class="flex items-center gap-1 text-xs font-mono">
+      <span class="w-5 opacity-60 text-right">{{ loop.index0 }}</span>
+      <progress class="progress {% if *usage >= 90.0 %}progress-error{% else if *usage >= 60.0 %}progress-warning{% else %}progress-primary{% endif %} h-2" value="{{ "{:.0}"|format(usage) }}" max="100"></progress>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+
 {% for disk in metrics.disks %}
 <div class="px-6">
   <div class="flex justify-between text-sm">

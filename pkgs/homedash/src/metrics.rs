@@ -1,11 +1,25 @@
 //! Machine metrics, sampled on an interval.
 
-use std::{path::PathBuf, time::Duration};
+use std::{collections::VecDeque, path::PathBuf, time::Duration};
 
-use sysinfo::System;
+use sysinfo::{ProcessRefreshKind, ProcessesToUpdate, System, UpdateKind, Users};
 use tokio::sync::watch;
 
+use crate::{
+    chart::{Chart, chart},
+    processes::{Process, SortBy, top},
+};
+
 const SAMPLE: Duration = Duration::from_secs(2);
+
+/// Samples charted: five minutes.
+const HISTORY: usize = 150;
+
+/// Rows in each process table.
+const TOP_PROCESSES: usize = 15;
+
+/// Samples between rereads of the user list, for process owners.
+const USERS_SAMPLES: u32 = 30;
 
 #[derive(Debug, Clone, Default)]
 pub struct Metrics {
@@ -17,6 +31,12 @@ pub struct Metrics {
     /// Seconds.
     pub uptime: u64,
     pub disks: Vec<Disk>,
+    /// Percent per core.
+    pub cores: Vec<f32>,
+    pub cpu_chart: Chart,
+    pub memory_chart: Chart,
+    pub top_cpu: Vec<Process>,
+    pub top_memory: Vec<Process>,
 }
 
 #[derive(Debug, Clone)]
@@ -44,6 +64,12 @@ impl Metrics {
             0 => format!("{hours}h {minutes}m"),
             _ => format!("{days}d {hours}h"),
         }
+    }
+}
+
+impl Process {
+    pub fn memory_text(&self) -> String {
+        bytes(self.memory)
     }
 }
 
@@ -84,19 +110,50 @@ pub fn spawn(disks: Vec<PathBuf>) -> watch::Receiver<Metrics> {
     // A thread, not a task: statvfs on a hung share blocks.
     std::thread::spawn(move || {
         let mut system = System::new().expect("sysinfo supports Linux");
-        loop {
+        let mut users = Users::new().expect("sysinfo supports Linux");
+        let mut cpu_history = VecDeque::with_capacity(HISTORY);
+        let mut memory_history = VecDeque::with_capacity(HISTORY);
+
+        for samples in 0.. {
+            if samples % USERS_SAMPLES == 0 {
+                users.refresh();
+            }
+
             // Usage is measured since the previous refresh.
             system.refresh_cpu_usage();
             system.refresh_memory();
+            system.refresh_processes_specifics(
+                ProcessesToUpdate::All,
+                true,
+                ProcessRefreshKind::nothing()
+                    .with_cpu()
+                    .with_memory()
+                    .with_user(UpdateKind::OnlyIfNotSet),
+            );
 
+            let cpu = system.global_cpu_usage();
+            let memory_used = system.used_memory();
+            let memory_total = system.total_memory();
+            record(&mut cpu_history, cpu);
+            record(
+                &mut memory_history,
+                percent(memory_used, memory_total) as f32,
+            );
+
+            let processes = processes(&system, &users);
             let load = System::load_average().unwrap_or_default();
             let metrics = Metrics {
-                cpu: system.global_cpu_usage(),
-                memory_used: system.used_memory(),
-                memory_total: system.total_memory(),
+                cpu,
+                memory_used,
+                memory_total,
                 load: [load.one, load.five, load.fifteen],
                 uptime: System::uptime().unwrap_or_default(),
                 disks: disks.iter().filter_map(disk).collect(),
+                cores: system.cpus().iter().map(|core| core.usage()).collect(),
+                cpu_chart: chart(cpu_history.make_contiguous(), HISTORY),
+                memory_chart: chart(memory_history.make_contiguous(), HISTORY),
+                top_cpu: top(&processes, SortBy::Cpu, TOP_PROCESSES),
+                top_memory: top(&processes, SortBy::Memory, TOP_PROCESSES),
             };
 
             if tx.send(metrics).is_err() {
@@ -107,6 +164,35 @@ pub fn spawn(disks: Vec<PathBuf>) -> watch::Receiver<Metrics> {
     });
 
     rx
+}
+
+fn record(history: &mut VecDeque<f32>, sample: f32) {
+    if history.len() == HISTORY {
+        history.pop_front();
+    }
+    history.push_back(sample);
+}
+
+/// Processes, not their threads, with CPU as a share of the whole machine.
+fn processes(system: &System, users: &Users) -> Vec<Process> {
+    let cores = system.cpus().len().max(1) as f32;
+
+    system
+        .processes()
+        .values()
+        .filter(|process| process.thread_kind().is_none())
+        .map(|process| Process {
+            pid: process.pid().as_u32(),
+            name: process.name().to_string_lossy().into_owned(),
+            user: process
+                .user_id()
+                .and_then(|uid| users.get_user_by_id(uid))
+                .map(|user| user.name().to_owned())
+                .unwrap_or_default(),
+            cpu: process.cpu_usage() / cores,
+            memory: process.memory(),
+        })
+        .collect()
 }
 
 /// Only the configured mounts, so a down network share can't stall sampling.

@@ -2,7 +2,7 @@
 #   1. the page starts a configured job and shows its steps finishing
 #   2. it stops a running job, and shows a job's next timer run
 #   3. a start without htmx's header is refused (cross-site forms can't set it)
-#   4. it lists failed units
+#   4. it lists processes and failed units
 #   5. its user can't start or stop a unit outside `jobs`
 #
 # (5) is the important half: the polkit rule is what keeps a page button from
@@ -108,6 +108,10 @@ in
         machine.wait_until_succeeds("curl -sf ${url}/ | grep '/jobs/1/stop' > /dev/null")
         machine.succeed("${post "/jobs/1/stop"}")
         machine.wait_until_fails("systemctl is-active sleeper.service")
+
+    with subtest("shows processes with their owners"):
+        machine.wait_until_succeeds("curl -sf ${url}/ | grep '>homedash</td>' > /dev/null")
+        machine.succeed("curl -sf ${url}/ | grep '>root</td>' > /dev/null")
 
     with subtest("lists failed units"):
         machine.wait_until_succeeds("curl -sf ${url}/ | grep 'broken.service' > /dev/null")

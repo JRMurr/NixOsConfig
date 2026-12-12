@@ -2,10 +2,12 @@
 //!
 //! Usage: `homedash CONFIG.json`
 
+mod chart;
 mod config;
 mod failed;
 mod jobs;
 mod metrics;
+mod processes;
 mod progress;
 mod systemd;
 mod web;

@@ -21,6 +21,7 @@ use crate::{
     config::{Config, Link},
     jobs::{Action, Job, JobView, StepView},
     metrics::Metrics,
+    processes::Process,
     systemd::Activity,
 };
 
@@ -52,6 +53,12 @@ struct Index<'a> {
     metrics: Metrics,
     failed: Vec<String>,
     jobs: Vec<JobView>,
+}
+
+#[derive(Template)]
+#[template(path = "processes.html")]
+struct ProcessesPart<'a> {
+    processes: &'a [Process],
 }
 
 #[derive(Template)]
@@ -147,6 +154,18 @@ async fn pump(app: Arc<App>, tx: mpsc::Sender<Event>) {
         if metrics.has_changed().unwrap_or(false) {
             let metrics = metrics.borrow_and_update().clone();
             events.push(event("metrics", &MetricsPart { metrics: &metrics }));
+            events.push(event(
+                "processes-cpu",
+                &ProcessesPart {
+                    processes: &metrics.top_cpu,
+                },
+            ));
+            events.push(event(
+                "processes-memory",
+                &ProcessesPart {
+                    processes: &metrics.top_memory,
+                },
+            ));
         }
 
         if failed.has_changed().unwrap_or(false) {

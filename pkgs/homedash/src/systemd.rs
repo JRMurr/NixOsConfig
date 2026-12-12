@@ -147,15 +147,19 @@ pub struct Entry {
     pub message: String,
 }
 
-/// An invocation's output from its first line, then live as it is written.
+/// An invocation's journal from its first line, then live as it is written.
 pub struct Follow {
     lines: Lines<BufReader<ChildStdout>>,
     _child: Child,
 }
 
 pub fn follow(invocation: &str) -> Result<Follow, String> {
+    // The unit's output, then systemd's own lines about the run, which carry
+    // its real start and end.
     let mut child = Command::new("journalctl")
         .arg(format!("_SYSTEMD_INVOCATION_ID={invocation}"))
+        .arg("+")
+        .arg(format!("INVOCATION_ID={invocation}"))
         .args([
             "--follow",
             "--lines=all",

@@ -1,0 +1,16 @@
+<table class="table table-xs table-zebra">
+  <thead>
+    <tr><th>PID</th><th>Name</th><th>User</th><th class="text-right">CPU</th><th class="text-right">Memory</th></tr>
+  </thead>
+  <tbody class="font-mono">
+    {% for process in processes %}
+    <tr>
+      <td class="opacity-60">{{ process.pid }}</td>
+      <td class="max-w-48 truncate">{{ process.name }}</td>
+      <td class="opacity-60">{{ process.user }}</td>
+      <td class="text-right">{{ "{:.1}"|format(process.cpu) }}%</td>
+      <td class="text-right">{{ process.memory_text() }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
