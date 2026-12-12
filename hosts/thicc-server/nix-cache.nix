@@ -42,7 +42,6 @@ let
   overrideSecrets = ''--override-input secrets "$secretsRef"'';
 
   stateDir = "/var/lib/nix-cache-build";
-  checkoutDir = "${stateDir}/repo";
   updateLog = "${stateDir}/flake-update.log";
 
   # Every build gets an --out-link here, which nix registers as an indirect GC
@@ -52,7 +51,11 @@ let
   # Lower is preferred. cache.nixos.org is 40, so ours wins.
   cachePriority = 30;
 
-  flakeRef = host: "${checkoutDir}#nixosConfigurations.${host}.config.system.build.toplevel";
+  # Each job clones into its own dir, so both can run at once.
+  hostsCheckout = "${stateDir}/repo";
+  frameCheckout = "${stateDir}/repo-frame";
+
+  flakeRef = host: "${hostsCheckout}#nixosConfigurations.${host}.config.system.build.toplevel";
 
   # Cheap gate. Catches most of what a bad bump does -- renamed options, dropped
   # packages, module type errors -- in seconds rather than hours of building.
@@ -84,7 +87,52 @@ let
   #
   # Deliberately absent from the eval gate above: an aarch64-only eval break
   # should not hold back lock updates for the hosts people actually use.
-  frameRef = "${checkoutDir}#homeConfigurations.\"steamos@frame\".activationPackage";
+  frameRef = "${frameCheckout}#homeConfigurations.\"steamos@frame\".activationPackage";
+
+  # Shared skeleton: fresh clone, run `body` (which sets $result), clean up.
+  mkJob = name: checkoutDir: body: {
+    onFailure = [ "notify-failure@${name}.service" ];
+
+    path = [
+      pkgs.git
+      pkgs.jq
+      pkgs.openssh # the `secrets` flake input is fetched over ssh
+      config.nix.package
+    ];
+
+    environment = {
+      HOME = stateDir;
+      XDG_CONFIG_HOME = "${stateDir}/config";
+      GIT_SSH_COMMAND = "ssh -i ${config.age.secrets.nixos-config-deploy-key.path} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new";
+    };
+
+    script = ''
+      set -eu
+
+      rm -rf ${checkoutDir}
+      git clone ${repoUrl} ${checkoutDir}
+      cd ${checkoutDir}
+      git config user.name "thicc-server"
+      git config user.email "nix-cache-build@thicc-server"
+
+      mkdir -p ${gcrootDir}
+
+      # libgit2 refuses a repo owned by another user (jr) unless trusted.
+      git config --global --replace-all safe.directory ${secretsCheckout}
+      secretsRef="git+file://${secretsCheckout}?rev=$(jq -r .nodes.secrets.locked.rev flake.lock)"
+
+      ${body}
+
+      rm -rf ${checkoutDir}
+      exit $result
+    '';
+
+    serviceConfig = {
+      Type = "oneshot";
+      StateDirectory = "nix-cache-build";
+      WorkingDirectory = stateDir;
+    };
+  };
 
   updatePhase = ''
     updateFailed=0
@@ -156,49 +204,28 @@ in
       OnCalendar = "daily";
       RandomizedDelaySec = "30m";
       Persistent = true;
-      Unit = "nix-cache-build.service";
+      Unit = "nix-cache-build-nightly.service";
     };
   };
 
-  # sudo systemctl start nix-cache-build.service
-  systemd.services.nix-cache-build = {
-    onFailure = [ "notify-failure@nix-cache-build.service" ];
-
-    path = [
-      pkgs.git
-      pkgs.jq
-      pkgs.openssh # the `secrets` flake input is fetched over ssh
-      config.nix.package
-    ];
-
-    environment = {
-      HOME = stateDir;
-      XDG_CONFIG_HOME = "${stateDir}/config";
-      GIT_SSH_COMMAND = "ssh -i ${config.age.secrets.nixos-config-deploy-key.path} -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new";
+  systemd.services = {
+    # Runs both jobs. Start them separately by hand:
+    #   sudo systemctl start nix-cache-build.service        # lock update + hosts
+    #   sudo systemctl start nix-cache-build-frame.service  # frame (slow)
+    nix-cache-build-nightly = {
+      wants = [
+        "nix-cache-build.service"
+        "nix-cache-build-frame.service"
+      ];
+      script = "true";
+      serviceConfig.Type = "oneshot";
     };
 
-    script = ''
-      set -eu
-
-      rm -rf ${checkoutDir}
-      git clone ${repoUrl} ${checkoutDir}
-      cd ${checkoutDir}
-      git config user.name "thicc-server"
-      git config user.email "nix-cache-build@thicc-server"
-
-      mkdir -p ${gcrootDir}
-
-      # libgit2 refuses a repo owned by another user (jr) unless trusted.
-      git config --global --replace-all safe.directory ${secretsCheckout}
-      secretsRef="git+file://${secretsCheckout}?rev=$(jq -r .nodes.secrets.locked.rev flake.lock)"
-
+    nix-cache-build = mkJob "nix-cache-build" hostsCheckout ''
       ${updatePhase}
 
       failed=0
       ${lib.concatMapStringsSep "\n" buildHost cachedHosts}
-      ${buildRef "frame" frameRef}
-
-      rm -rf ${checkoutDir}
 
       # Build every host even if one breaks, but still report failure so a
       # silently rotting cache shows up in `systemctl status`.
@@ -206,13 +233,17 @@ in
       # A rejected update counts as failure too. The lock is safely rolled back
       # either way, but a bump that stops evaluating is exactly the thing worth
       # being told about, and failing is what fires the onFailure notification.
-      exit $(( failed || updateFailed ))
+      result=$(( failed || updateFailed ))
     '';
 
-    serviceConfig = {
-      Type = "oneshot";
-      StateDirectory = "nix-cache-build";
-      WorkingDirectory = stateDir;
+    # After the hosts job so it builds the lock that job just pushed.
+    nix-cache-build-frame = mkJob "nix-cache-build-frame" frameCheckout ''
+      failed=0
+      ${buildRef "frame" frameRef}
+      result=$failed
+    ''
+    // {
+      after = [ "nix-cache-build.service" ];
     };
   };
 }
