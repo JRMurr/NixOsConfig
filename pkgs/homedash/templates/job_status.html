@@ -5,10 +5,19 @@
   {% when Activity::Failed %}<span class="badge badge-error">failed</span>
   {% when Activity::Idle %}<span class="badge badge-ghost">idle</span>
   {% endmatch %}
-  {% if let Some(started) = job.started_at() %}
-  <span class="text-sm opacity-70">started {{ started }}</span>
+  <div class="flex flex-col text-sm opacity-70">
+    {% if let Some(started) = job.started_at() %}
+    <span>started {{ started }}{% if let Some(took) = job.duration_text() %}{% if job.running() %} · running {{ took }}{% else %} · took {{ took }}{% endif %}{% endif %}</span>
+    {% endif %}
+    {% if let Some(next) = job.next_run_at() %}
+    <span>next run {{ next }}</span>
+    {% endif %}
+  </div>
+  {% if job.running() %}
+  <button class="btn btn-error btn-sm ml-auto" hx-post="/jobs/{{ index }}/stop" hx-target="#job-{{ index }}-error" hx-confirm="Stop {{ job.config.label }}?">Stop</button>
+  {% else %}
+  <button class="btn btn-primary btn-sm ml-auto" hx-post="/jobs/{{ index }}/start" hx-target="#job-{{ index }}-error">Run</button>
   {% endif %}
-  <button class="btn btn-primary btn-sm ml-auto" hx-post="/jobs/{{ index }}/start" hx-target="#job-{{ index }}-error" {% if job.running() %}disabled{% endif %}>Run</button>
 </div>
 <ul class="steps steps-vertical md:steps-horizontal w-full mt-4">
   {% for (name, step) in job.steps() %}

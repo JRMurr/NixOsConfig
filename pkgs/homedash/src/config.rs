@@ -26,6 +26,8 @@ pub struct JobConfig {
     pub label: String,
     /// Expected steps, shown as pending before the job reaches them.
     pub steps: Vec<String>,
+    /// The timer that runs it, e.g. `nix-cache-build.timer`.
+    pub timer: Option<String>,
 }
 
 impl Config {

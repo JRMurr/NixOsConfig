@@ -1,0 +1,10 @@
+{% if failed.is_empty() %}
+<span class="badge badge-success badge-soft">no failed units</span>
+{% else %}
+<div class="flex flex-wrap items-center gap-2">
+  <span class="text-sm font-semibold text-error">Failed units</span>
+  {% for unit in failed %}
+  <span class="badge badge-error badge-soft font-mono">{{ unit }}</span>
+  {% endfor %}
+</div>
+{% endif %}

@@ -27,6 +27,12 @@
       </div>
     </section>
 
+    <section class="card bg-base-100 shadow-sm">
+      <div class="card-body py-4" sse-swap="failed" hx-swap="morph:innerHTML">
+        {% include "failed.html" %}
+      </div>
+    </section>
+
     {% for (index, job) in jobs.iter().enumerate() %}
     <section class="card bg-base-100 shadow-sm">
       <div class="card-body gap-4">

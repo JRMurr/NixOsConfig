@@ -62,6 +62,54 @@ pub async fn start(unit: &str) -> Result<(), String> {
         .map(drop)
 }
 
+pub async fn stop(unit: &str) -> Result<(), String> {
+    run(Command::new("systemctl").args(["stop", "--no-block", unit]))
+        .await
+        .map(drop)
+}
+
+/// When `timer` next fires, microseconds since the epoch.
+pub async fn next_elapse(timer: &str) -> Result<Option<i64>, String> {
+    let out = run(Command::new("systemctl").args([
+        "show",
+        timer,
+        "--property=NextElapseUSecRealtime",
+        "--timestamp=unix",
+    ]))
+    .await?;
+
+    Ok(parse_next_elapse(&out))
+}
+
+/// `NextElapseUSecRealtime=@SECONDS`, empty when not scheduled.
+fn parse_next_elapse(out: &str) -> Option<i64> {
+    let seconds: i64 = out
+        .trim()
+        .strip_prefix("NextElapseUSecRealtime=@")?
+        .parse()
+        .ok()?;
+
+    Some(seconds * 1_000_000)
+}
+
+/// Every unit in the failed state.
+pub async fn failed_units() -> Result<Vec<String>, String> {
+    let out = run(Command::new("systemctl").args([
+        "list-units",
+        "--state=failed",
+        "--plain",
+        "--no-legend",
+        "--no-pager",
+    ]))
+    .await?;
+
+    Ok(out
+        .lines()
+        .filter_map(|line| line.split_whitespace().next())
+        .map(str::to_owned)
+        .collect())
+}
+
 /// The unit's most recent invocation still in the journal.
 pub async fn last_invocation(unit: &str) -> Result<Option<String>, String> {
     let out = run(Command::new("journalctl").args([
@@ -186,6 +234,15 @@ async fn run(command: &mut Command) -> Result<String, String> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn next_elapse() {
+        assert_eq!(
+            parse_next_elapse("NextElapseUSecRealtime=@1797051970\n"),
+            Some(1_797_051_970_000_000)
+        );
+        assert_eq!(parse_next_elapse("NextElapseUSecRealtime=\n"), None);
+    }
 
     #[test]
     fn entry_with_text_message() {

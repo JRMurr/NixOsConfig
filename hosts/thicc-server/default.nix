@@ -9,7 +9,6 @@
     ./ghostty-web.nix
     ./blocky
     ./caddy
-    ./dashy.nix
     ./homedash.nix
     ./factorio
     ./lific.nix

@@ -19,7 +19,7 @@ use tower_http::services::ServeDir;
 
 use crate::{
     config::{Config, Link},
-    jobs::{Job, JobView, StepView},
+    jobs::{Action, Job, JobView, StepView},
     metrics::Metrics,
     systemd::Activity,
 };
@@ -32,13 +32,14 @@ pub struct App {
     pub links: Vec<Link>,
     pub jobs: Vec<Arc<Job>>,
     pub metrics: watch::Receiver<Metrics>,
+    pub failed: watch::Receiver<Vec<String>>,
 }
 
 pub fn router(app: Arc<App>, config: &Config) -> Router {
     Router::new()
         .route("/", get(index))
         .route("/events", get(events))
-        .route("/jobs/{index}/start", post(start))
+        .route("/jobs/{index}/{action}", post(act))
         .nest_service("/assets", ServeDir::new(&config.assets))
         .with_state(app)
 }
@@ -49,7 +50,14 @@ struct Index<'a> {
     host: &'a str,
     links: &'a [Link],
     metrics: Metrics,
+    failed: Vec<String>,
     jobs: Vec<JobView>,
+}
+
+#[derive(Template)]
+#[template(path = "failed.html")]
+struct FailedPart<'a> {
+    failed: &'a [String],
 }
 
 #[derive(Template)]
@@ -66,8 +74,8 @@ struct JobStatusPart<'a> {
 }
 
 #[derive(Template)]
-#[template(path = "start_error.html")]
-struct StartError {
+#[template(path = "action_error.html")]
+struct ActionError {
     message: String,
 }
 
@@ -82,15 +90,16 @@ async fn index(State(app): State<Arc<App>>) -> Response {
         host: &app.host,
         links: &app.links,
         metrics: app.metrics.borrow().clone(),
+        failed: app.failed.borrow().clone(),
         jobs: app.jobs.iter().map(|job| job.view()).collect(),
     };
 
     render(&page)
 }
 
-async fn start(
+async fn act(
     State(app): State<Arc<App>>,
-    Path(index): Path<usize>,
+    Path((index, action)): Path<(usize, Action)>,
     headers: HeaderMap,
 ) -> Response {
     // A cross-site form can't set this header, so it stands in for a CSRF token.
@@ -103,9 +112,9 @@ async fn start(
     };
 
     // The body replaces the job's error slot; the stream shows the run.
-    match job.start().await {
+    match job.run(action).await {
         Ok(()) => Html(String::new()).into_response(),
-        Err(message) => render(&StartError { message }),
+        Err(message) => render(&ActionError { message }),
     }
 }
 
@@ -119,10 +128,12 @@ async fn events(State(app): State<Arc<App>>) -> impl IntoResponse {
 /// Sends a client every part that changed, until it disconnects.
 async fn pump(app: Arc<App>, tx: mpsc::Sender<Event>) {
     let mut metrics = app.metrics.clone();
+    let mut failed = app.failed.clone();
     let mut jobs: Vec<_> = app.jobs.iter().map(|job| job.subscribe()).collect();
 
     // The page may be stale by the time the stream opens.
     metrics.mark_changed();
+    failed.mark_changed();
     for job in &mut jobs {
         job.mark_changed();
     }
@@ -136,6 +147,11 @@ async fn pump(app: Arc<App>, tx: mpsc::Sender<Event>) {
         if metrics.has_changed().unwrap_or(false) {
             let metrics = metrics.borrow_and_update().clone();
             events.push(event("metrics", &MetricsPart { metrics: &metrics }));
+        }
+
+        if failed.has_changed().unwrap_or(false) {
+            let failed = failed.borrow_and_update().clone();
+            events.push(event("failed", &FailedPart { failed: &failed }));
         }
 
         for (index, job) in jobs.iter_mut().enumerate() {

@@ -1,6 +1,6 @@
 # homedash: links, machine metrics, and buttons that start systemd jobs.
 #
-# The service may start exactly the units in `jobs` (a polkit rule), and
+# The service may start and stop exactly the units in `jobs` (a polkit rule), and
 # reads their logs through journal group membership. Nothing else.
 {
   config,
@@ -40,9 +40,15 @@ let
         default = [ ];
         description = ''
           Steps shown as pending until the job reports them. The job prints
-          `==> NAME`, `OK: NAME`, `FAILED: NAME` or `SKIP: NAME`; steps it
-          reports that aren't listed here are appended.
+          `==> NAME`, `OK: NAME`, `FAILED: NAME` or `SKIP: NAME`. With none
+          listed, steps show as the job reports them; otherwise only these.
         '';
+      };
+      timer = lib.mkOption {
+        type = with lib.types; nullOr str;
+        default = null;
+        description = "Timer that runs the job, to show its next run.";
+        example = "nix-cache-build.timer";
       };
     };
   };
@@ -65,7 +71,7 @@ in
     jobs = lib.mkOption {
       type = lib.types.listOf job;
       default = [ ];
-      description = "Units the page can start.";
+      description = "Units the page can start and stop.";
     };
 
     disks = lib.mkOption {
@@ -89,7 +95,7 @@ in
         var units = ${builtins.toJSON units};
         if (action.id == "org.freedesktop.systemd1.manage-units"
             && subject.user == "${user}"
-            && action.lookup("verb") == "start"
+            && ["start", "stop"].indexOf(action.lookup("verb")) >= 0
             && units.indexOf(action.lookup("unit")) >= 0) {
           return polkit.Result.YES;
         }

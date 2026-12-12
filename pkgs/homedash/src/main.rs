@@ -3,6 +3,7 @@
 //! Usage: `homedash CONFIG.json`
 
 mod config;
+mod failed;
 mod jobs;
 mod metrics;
 mod progress;
@@ -33,6 +34,7 @@ async fn main() -> ExitCode {
         links: config.links.clone(),
         jobs: config.jobs.iter().cloned().map(jobs::Job::spawn).collect(),
         metrics: metrics::spawn(config.disks.clone()),
+        failed: failed::spawn(),
     });
 
     let listener = match tokio::net::TcpListener::bind(config.listen).await {

@@ -133,7 +133,10 @@ in
           useACMEHost = myDomain;
           extraConfig = ''
             ${proxyConfigStr}
-            reverse_proxy :4000 # default to dashy
+            # Everything else goes to the home page (homedash.nix).
+            handle {
+              redir https://home.${myDomain}
+            }
           '';
         };
       }

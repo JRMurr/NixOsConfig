@@ -212,6 +212,7 @@ in
     {
       unit = "nix-cache-build.service";
       label = "Nix cache";
+      timer = "nix-cache-build.timer";
       steps = [
         "update"
         "eval"
@@ -221,6 +222,7 @@ in
     {
       unit = "nix-cache-build-frame.service";
       label = "Nix cache: frame";
+      timer = "nix-cache-build.timer";
       steps = [ "frame" ];
     }
   ];
