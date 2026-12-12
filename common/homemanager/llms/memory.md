@@ -8,13 +8,13 @@
 
 - Reduce code indentation. Avoid Arrow Anti-Pattern. Leverage early return and continue.
 
-- Keep function names short. Less than 30 characters.
+- Keep function names short.
 
 - Use enums instead of booleans for function parameters.
 
 - Let the reader of the code breathe. Add empty lines between logical blocks of code.
 
-- Program to levels of abstraction. Lower-level mechanics (e.g., raw hardware I/O, sector parsing, direct socket streams) must be encapsulated in a dedicated driver/abstraction layer. Expose clean, high-level APIs to the rest of the application so calling code works with domain concepts, not raw implementation details.
+- Program to levels of abstraction. Encapsulate low-level mechanics behind a dedicated layer so calling code works with domain concepts, not implementation details.
 
 ## Deferred work
 
@@ -49,8 +49,7 @@ I mostly use jj (colocated with git, so git shows a detached HEAD; that's normal
 ## Code style preferences
 
 - Use realistic names for types and variables in examples and documentation.
-- Document when you have intentionally omitted code that the reader might otherwise expect to be present.
-- Add TODO comments for features or nuances that were deemed not important to add, support, or implement right away.
+- Add a TODO only where a reader would otherwise assume the code is complete (intentional omissions, unsupported cases).
 
 
 ## Common failure modes
