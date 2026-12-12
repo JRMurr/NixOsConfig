@@ -22,6 +22,7 @@ in
     ./portals.nix
     ./programs.nix
     ./rex.nix
+    ./rex-restart.nix
     ./rex-rune.nix
     ./ssh.nix
     ./sudo.nix

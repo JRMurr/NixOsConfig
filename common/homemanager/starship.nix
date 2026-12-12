@@ -50,6 +50,15 @@
         disabled = false;
       };
 
+      # Rex server needs a restart to pick up the current config (common/rex-restart.nix).
+      custom.rex = {
+        when = "rex-stale";
+        shell = [ "sh" ];
+        symbol = "󱍢󰑐"; # nf-md-google_downasaur, nf-md-refresh
+        style = "bold yellow";
+        format = "[$symbol]($style) ";
+      };
+
       jobs.disabled = true;
 
       shell.disabled = false;
