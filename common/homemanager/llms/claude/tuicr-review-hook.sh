@@ -8,6 +8,10 @@ SPLIT_RATIO=45
 [[ -n "${REX_BLOCK:-}" ]] || exit 0
 
 input=$(cat)
+
+# Subagent edits: the orchestrator opens the review when they finish.
+jq -e '.agent_id' <<<"$input" >/dev/null && exit 0
+
 file=$(jq -r '.tool_input.file_path // .tool_input.notebook_path // empty' <<<"$input")
 [[ -n "$file" ]] || exit 0
 
