@@ -90,6 +90,9 @@ in
     # `jj git push` refuses these.
     settings.git.private-commits = ''description(glob-i:"wip:*") | description(glob-i:"dnl:*")'';
 
+    # Track trunk on `jj git init` in an existing repo; clone already does.
+    settings.remotes.origin.auto-track-bookmarks = "main | master";
+
     # Names for `jj git push -c`.
     settings.templates.git_push_bookmark = ''"jr/" ++ change_id.short()'';
 
