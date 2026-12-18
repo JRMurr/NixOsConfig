@@ -533,11 +533,11 @@
         "zon2nix": "zon2nix"
       },
       "locked": {
-        "lastModified": 1797481128,
-        "narHash": "sha256-tPIrK+ka0x3cwACbj1uRztDrINYdsRft/CihQH5aTnQ=",
+        "lastModified": 1797566942,
+        "narHash": "sha256-pYNHKnEbnLQhdmxuuucU5pWBU/z6/eu1VSdrp+R0y+Y=",
         "owner": "ghostty-org",
         "repo": "ghostty",
-        "rev": "96dfdb43eef43aa7bc3b83877537bf2ec9d11242",
+        "rev": "415fd12c8c5161a2c0d08650a6e4b34f330e47f3",
         "type": "github"
       },
       "original": {
@@ -817,11 +817,11 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1797466257,
-        "narHash": "sha256-cd/GUxQE+ODsSgVeCuo190BjxawKL6IcI2RjtasENCw=",
+        "lastModified": 1797499250,
+        "narHash": "sha256-Ok2HCXOsiHl3UUceh8AZQFVYEk6N9x+XtvEjAAg00S4=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "b6fdccb5472fc051618892c53d1b91872a4ef796",
+        "rev": "9a7d0a883d1da85d420eb58839fba7b857b213c7",
         "type": "github"
       },
       "original": {
@@ -985,11 +985,11 @@
         "nixpkgs": "nixpkgs_10"
       },
       "locked": {
-        "lastModified": 1797420815,
-        "narHash": "sha256-FdgeT3jmAEPq3f6MeBCAl9gbJsjuc+EDtPqjj3btsP4=",
+        "lastModified": 1797569754,
+        "narHash": "sha256-9/XDOwmtAn/OjVTN6x48ntMMOLp/W0ICeB+pcxXTWyg=",
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
-        "rev": "412c10a2b0537736ddcec0d660bcc18e5228bf36",
+        "rev": "d18274138e145607fb6e1a577fa9b811ad4621ca",
         "type": "github"
       },
       "original": {
@@ -1143,11 +1143,11 @@
     },
     "nixpkgs_13": {
       "locked": {
-        "lastModified": 1797333387,
-        "narHash": "sha256-9v7b6pvlx1WyNgmmyRbquy/NZUev21epOQBK3x6jFUM=",
+        "lastModified": 1797460341,
+        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
+        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
         "type": "github"
       },
       "original": {
@@ -1395,11 +1395,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797479851,
-        "narHash": "sha256-WxQqawv1izGMi0lyIfLq/+siSynPmP8s6yaB5VqXN44=",
+        "lastModified": 1797547048,
+        "narHash": "sha256-fZ+PYHkKYtkPn10XNxlVYh6Zdl2kbsWQeccfJKEp4Ns=",
         "owner": "noctalia-dev",
         "repo": "noctalia-shell",
-        "rev": "eb5fdb2fbfef43e19ff10a534484e714e583844b",
+        "rev": "0018fbb1cc287f9d1a96d5e678b6e97db536d99b",
         "type": "github"
       },
       "original": {
@@ -1540,10 +1540,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797463464,
-        "narHash": "sha256-E0JdBxHf552qOghm628kx0FvtfnE7ytxaSQCDMq2AMM=",
+        "lastModified": 1797550113,
+        "narHash": "sha256-h/H3N7vi1E0L+jrIEOTjDgeClHqxgVjyFEsTuEClseo=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3383.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3443.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -1556,11 +1556,11 @@
         "zig": "zig_3"
       },
       "locked": {
-        "lastModified": 1797467234,
-        "narHash": "sha256-nADg7h7w2Oh4MFPNCFHkWGXl1abkhlZDhXLLNnYUaHI=",
+        "lastModified": 1797545056,
+        "narHash": "sha256-FeRcFET5SyDYXP99xejvP00U/bN3lCXLpd9JJyM0jPk=",
         "owner": "shuv1337",
         "repo": "rex-rune",
-        "rev": "b6fcf838122f12b47a0966d6d770d2c37a7b89e5",
+        "rev": "5a9e4a3160c8aab1c3d54b7fbdc35d2056c0085d",
         "type": "github"
       },
       "original": {
@@ -1700,11 +1700,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797427257,
-        "narHash": "sha256-aJDw22pKz/G37ccUC6a38gSKImWBa9qIQmrRWjXcmmI=",
+        "lastModified": 1797495327,
+        "narHash": "sha256-iaVY4RPGul5aSYu0UtdPH+7OBt6kWplOWlSSPeeyqc0=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "5c68049ceaec8a437a9b51c325e2f6fd40dedd94",
+        "rev": "d7247da512f137bc56f529511a0fea50ec0b37b3",
         "type": "github"
       },
       "original": {
@@ -2101,11 +2101,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797463606,
-        "narHash": "sha256-03nxn7PFZwiB7OQJwgQxHLpLUpKOlzmJKBNllNhrRy8=",
+        "lastModified": 1797566384,
+        "narHash": "sha256-Ea+fvEn0Bn9AhXb3cumqXV5+ISkdfe2VzCjq63nlYjM=",
         "owner": "grapedjuice",
         "repo": "ytm-rs",
-        "rev": "f374f0440b7210e226e4a116e43b8376c0422c90",
+        "rev": "c6be612f8d112609d61835272cd5d6f148f87767",
         "type": "github"
       },
       "original": {
