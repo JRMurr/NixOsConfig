@@ -2245,16 +2245,15 @@
         "rust-overlay": "rust-overlay_9"
       },
       "locked": {
-        "lastModified": 1797788423,
-        "narHash": "sha256-C2DgUiXTpcWw+wrebUEAIbGZsJeSTpItccCHTtuQTjc=",
+        "lastModified": 1797793586,
+        "narHash": "sha256-tWbjcbKYzFrQFZUg3PZa3429LCzQf78ZfCaf4ojK1nk=",
         "owner": "JRMurr",
         "repo": "tix",
-        "rev": "5637d928af517c75dcf95a8a1f5757e430c6d9f0",
+        "rev": "85ff22290ab4b3008705eb5f5ce2b2892171ac56",
         "type": "github"
       },
       "original": {
         "owner": "JRMurr",
-        "ref": "embedded-regions",
         "repo": "tix",
         "type": "github"
       }

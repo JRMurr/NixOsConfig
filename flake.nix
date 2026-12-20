@@ -85,8 +85,7 @@
     };
 
     # Keeps its own nixpkgs so the binary hits tix.cachix.org (thicc-server only).
-    # embedded-regions: embedded-code highlighting (back to main once merged).
-    tix.url = "github:JRMurr/tix/embedded-regions";
+    tix.url = "github:JRMurr/tix";
 
     jj-stamp = {
       url = "github:ethanal/jj-stamp";
