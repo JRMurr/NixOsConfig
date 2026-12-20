@@ -746,11 +746,11 @@
         "zig": "zig_2"
       },
       "locked": {
-        "lastModified": 1797742592,
-        "narHash": "sha256-wiB5NKL3Gwm/5bRRrAnzQs0WN4epmdEX7jUa1Fr1LGs=",
+        "lastModified": 1797743575,
+        "narHash": "sha256-xDmKCEgg/zREj0nQm0ZjtUS1OCT77SoiQTHhlilstXA=",
         "owner": "JRMurr",
         "repo": "hypr-rex",
-        "rev": "6f2002b95afb2bf7cba93c35233118f731fa13f5",
+        "rev": "c11825bc6c05fe740a35c2b6c9167ce5776f1071",
         "type": "github"
       },
       "original": {
