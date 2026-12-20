@@ -1,0 +1,215 @@
+# DankMaterialShell (being renamed dux-shell), on trial in place of wayle.nix.
+#
+# To switch back, import ./wayle.nix instead of this file in ./default.nix. Never
+# import both: they compete for org.freedesktop.Notifications.
+#
+# The generated files are read-only, so changes made in DMS's settings UI last
+# only until it restarts. Setting names and defaults, at the pinned version:
+# quickshell/Common/settings/{SettingsSpec,SessionSpec,BarWidgetDefaults}.js and
+# DCommon/Common/settings/Shared*Spec.js.
+{
+  pkgs,
+  lib,
+  osConfig,
+  ...
+}:
+let
+  gcfg = osConfig.myOptions.graphics;
+  isLaptop = osConfig.myOptions.laptop;
+
+  # ==============================================================================
+  # Bars
+  # ==============================================================================
+
+  # EDID models that always get the main bar. The Dell moves between hosts, and
+  # its connector name changes between docks.
+  mainBarModels = [ "AW3225QF" ];
+
+  isMain = m: m.primary || m.mainBar;
+  barMonitors = lib.partition isMain (lib.filter (m: m.enable) gcfg.monitors);
+  simpleScreens = map (m: m.name) barMonitors.wrong;
+
+  # A bare string matches a connector name or an EDID model.
+  mainScreens = map (m: m.name) barMonitors.right ++ mainBarModels;
+
+  powerMenu = {
+    id = "powerMenuButton";
+  };
+
+  workspaces = {
+    id = "workspaceSwitcher";
+    showWorkspaceIndex = true;
+  };
+
+  media = {
+    id = "music";
+    # Lyrics come from third-party sites, looked up per track.
+    mediaShowLyrics = false;
+  };
+
+  # One button, one popout: DMS has no separate volume, network and bluetooth
+  # widgets.
+  controlCenter = {
+    id = "controlCenterButton";
+    showAudioPercent = true;
+  };
+
+  volumeOnly = controlCenter // {
+    showNetworkIcon = false;
+    showBluetoothIcon = false;
+    showVpnIcon = false;
+  };
+
+  clock = {
+    id = "clock";
+    clockCompactMode = true; # time only
+  };
+
+  mkBar =
+    bar:
+    {
+      enabled = true;
+      position = 0; # top
+      # 34px and flush with the screen edge, as wayle's bar at scale 0.75.
+      innerPadding = -2;
+      spacing = 0;
+      squareCorners = true;
+      hoverPopouts = true;
+      centerWidgets = [ media ];
+    }
+    // bar;
+
+  mainBar = mkBar {
+    id = "main";
+    name = "Main";
+    screenPreferences = mainScreens;
+    # An undeclared monitor used on its own (lid closed). Off where a simple bar
+    # exists: that screen would then get both.
+    showOnLastDisplay = simpleScreens == [ ];
+    leftWidgets = [
+      powerMenu
+      workspaces
+      { id = "focusedWindow"; }
+    ];
+    rightWidgets = [
+      controlCenter
+    ]
+    ++ lib.optional isLaptop { id = "battery"; }
+    ++ [
+      { id = "systemTray"; }
+      clock
+      { id = "notificationButton"; }
+    ];
+  };
+
+  simpleBar = mkBar {
+    id = "simple";
+    name = "Simple";
+    screenPreferences = simpleScreens;
+    leftWidgets = [
+      powerMenu
+      workspaces
+    ];
+    rightWidgets = [
+      volumeOnly
+      { id = "systemTray"; }
+      { id = "notificationButton"; }
+    ];
+  };
+
+  # ==============================================================================
+  # Theme (Catppuccin Mocha, mauve accent)
+  # ==============================================================================
+
+  # Same roles as wayle's palette: bars on base, cards on surface0, raised on
+  # surface1.
+  mochaTheme = (pkgs.formats.json { }).generate "catppuccin-mocha-mauve.json" {
+    name = "Catppuccin Mocha";
+    dark = {
+      primary = "#cba6f7"; # mauve
+      primaryText = "#11111b"; # crust
+      secondary = "#89b4fa"; # blue
+      surface = "#1e1e2e"; # base
+      surfaceText = "#cdd6f4"; # text
+      surfaceVariant = "#45475a"; # surface1
+      surfaceVariantText = "#a6adc8"; # subtext0
+      surfaceTint = "#cba6f7"; # mauve
+      background = "#1e1e2e"; # base
+      backgroundText = "#cdd6f4"; # text
+      outline = "#6c7086"; # overlay0
+      surfaceContainerLowest = "#181825"; # mantle
+      surfaceContainer = "#313244"; # surface0
+      surfaceContainerHigh = "#45475a"; # surface1
+      surfaceContainerHighest = "#585b70"; # surface2
+      error = "#f38ba8"; # red
+      warning = "#f9e2af"; # yellow
+      success = "#a6e3a1"; # green
+      info = "#89b4fa"; # blue
+    };
+  };
+in
+{
+  programs.dank-material-shell = {
+    enable = true;
+    package = pkgs.dux-shell;
+
+    systemd = {
+      enable = true;
+      # Not graphical-session.target: see the start-ordering note in wayle.nix.
+      target = "hyprland-session.target";
+    };
+
+    # Without matugen DMS cannot write themes for other apps.
+    enableDynamicTheming = false;
+    enableCalendarEvents = false; # khal, which isn't set up here
+
+    settings = {
+      configVersion = 42; # lets a newer DMS migrate these
+
+      barConfigs = [ mainBar ] ++ lib.optional (simpleScreens != [ ]) simpleBar;
+      density = "compact";
+
+      currentThemeName = "custom";
+      currentThemeCategory = "custom";
+      customThemeFile = "${mochaTheme}";
+      runDmsMatugenTemplates = false;
+      syncModeWithPortal = false;
+
+      clockFormat = "12h";
+      padHours12Hour = true;
+      useFahrenheit = true;
+
+      notificationFocusedMonitor = true;
+      soundsEnabled = false;
+
+      # mpris-proxy players carry the headset's name, and DMS can't match on the
+      # bus name. TODO: add each headset that shows up in the media widget.
+      mediaExcludePlayers = [ "HDB 630" ];
+
+      # hypridle and swaylock own idle and locking; DMS's own idle timeouts
+      # default to off. Its lock button goes through logind to swaylock.
+      loginctlLockIntegration = false;
+      fadeToLockEnabled = false;
+      fadeToDpmsEnabled = false;
+      customPowerActionLock = "loginctl lock-session";
+
+      # No screens: hyprpaper draws the wallpaper.
+      screenPreferences.wallpaper = [ ];
+    };
+
+    session = {
+      configVersion = 7;
+      weatherLocation = "Washington, DC";
+      weatherCoordinates = "38.91,-77.04";
+      pinnedPlayerIdentity = "Aeri"; # ytm-rs
+    };
+
+    # On by default, and it saves everything copied to disk.
+    clipboardSettings.disabled = true;
+  };
+
+  # Without a theme Qt only searches hicolor, which lacks generic icons such as
+  # udiskie's drive-removable-media; the tray then shows a checkerboard. DMS's own
+  # icon theme setting would also rewrite GTK's and Qt's.
+  systemd.user.services.dms.Service.Environment = [ "QS_ICON_THEME=Adwaita" ];
+}

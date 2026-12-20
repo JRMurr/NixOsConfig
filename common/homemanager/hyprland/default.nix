@@ -342,10 +342,11 @@ let
     # Runs on the hyprland.start event (session start), not on `hyprctl reload`,
     # so a rebuild+reload won't relaunch it — the original instance keeps running.
     "${lib.getExe limitWorkspace}"
-    # Notifications follow the focused monitor (see notifyFollowFocus above).
-    "${lib.getExe notifyFollowFocus}"
     # "noctalia-shell"
   ]
+  # Notifications follow the focused monitor (see notifyFollowFocus above). DMS
+  # has a setting for that.
+  ++ lib.optional config.services.wayle.enable "${lib.getExe notifyFollowFocus}"
   ++ setDefaultWallpaperExec;
 
 in
@@ -353,7 +354,8 @@ in
 {
   imports = lib.optionals (gcfg.enable) [
     # ./waybar.nix
-    ./wayle.nix
+    # ./wayle.nix
+    ./dms.nix
     # ./hyprlock.nix
     ./swaylock.nix
   ];

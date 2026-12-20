@@ -77,6 +77,13 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # DankMaterialShell's home-manager module (common/homemanager/hyprland/dms.nix).
+    # Keep the tag in step with nixpkgs' dux-shell, which is the package we run.
+    dux-shell = {
+      url = "github:duxlabs-dev/dux-shell/v2.1.2";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Keeps its own nixpkgs so the binary hits tix.cachix.org (thicc-server only).
     # embedded-regions: the VS Code extension and embedded-code highlighting (back to main once merged).
     tix.url = "github:JRMurr/tix/embedded-regions";

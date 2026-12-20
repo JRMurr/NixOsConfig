@@ -3,12 +3,14 @@ let
   catppuccin = inputs.catppuccin.homeModules.catppuccin;
   spicetify = inputs.spicetify-nix.homeManagerModules.default;
   agenix = inputs.agenix.homeManagerModules.default;
+  dux-shell = inputs.dux-shell.homeModules.default;
 in
 {
   imports = [
     catppuccin
     spicetify
     agenix
+    dux-shell
     # TODO: noctalia-shell's home module collides with home-manager's built-in
     # programs.noctalia. Switch ../../homemanager/noctalia.nix to that before
     # re-enabling it.
