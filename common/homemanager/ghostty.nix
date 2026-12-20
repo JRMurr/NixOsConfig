@@ -22,10 +22,6 @@ in
         font-family = "FiraCode Nerd Font";
         command = "fish";
         scrollback-limit = 100000000; # bytes; kitty uses unlimited lines
-
-        keybind = [
-          "shift+enter=text:\\n"
-        ];
       };
     };
   };
