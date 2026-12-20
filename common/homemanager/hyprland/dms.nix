@@ -10,12 +10,14 @@
 {
   pkgs,
   lib,
+  config,
   osConfig,
   ...
 }:
 let
   gcfg = osConfig.myOptions.graphics;
   isLaptop = osConfig.myOptions.laptop;
+  rextile = osConfig.myOptions.rextile.enable;
 
   # ==============================================================================
   # Bars
@@ -90,7 +92,9 @@ let
       powerMenu
       workspaces
       { id = "focusedWindow"; }
-    ];
+    ]
+    # Rex sessions and tabs: the plugin below.
+    ++ lib.optional rextile { id = "rextile"; };
     rightWidgets = [
       controlCenter
     ]
@@ -162,6 +166,10 @@ in
     # Without matugen DMS cannot write themes for other apps.
     enableDynamicTheming = false;
     enableCalendarEvents = false; # khal, which isn't set up here
+
+    plugins = lib.mkIf rextile {
+      rextile.src = "${config.services.rextile.package}/share/rextile/dms";
+    };
 
     settings = {
       configVersion = 42; # lets a newer DMS migrate these

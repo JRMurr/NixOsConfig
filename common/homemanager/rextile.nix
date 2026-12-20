@@ -11,7 +11,8 @@ in
     settings.server = "unix://${osConfig.services.rex.socketPath}";
 
     sidebar = {
-      enable = true;
+      # The DMS bar's widget lists the sessions instead (hyprland/dms.nix).
+      enable = false;
       monitor = if primary == null then null else primary.name;
     };
   };
