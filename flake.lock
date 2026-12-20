@@ -1706,15 +1706,16 @@
         "zig": "zig_3"
       },
       "locked": {
-        "lastModified": 1797747112,
-        "narHash": "sha256-q9MKex+k03NOLQNePBUHZZ0LB5yqwuF20UjpUl8Nl2w=",
+        "lastModified": 1797779112,
+        "narHash": "sha256-U5nKF/HCp4IxuSNyT50yapZhWw0Uk+N3HiSvZIm5CM8=",
         "owner": "JRMurr",
         "repo": "rextile",
-        "rev": "eb679addfc585c50cac73e9b5ee72d7abf568086",
+        "rev": "f0d64c4c0a3da3d59b880e022abcde3bf72afcbb",
         "type": "github"
       },
       "original": {
         "owner": "JRMurr",
+        "ref": "remote-hosts",
         "repo": "rextile",
         "type": "github"
       }
