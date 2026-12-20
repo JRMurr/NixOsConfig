@@ -1738,10 +1738,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797550113,
-        "narHash": "sha256-h/H3N7vi1E0L+jrIEOTjDgeClHqxgVjyFEsTuEClseo=",
+        "lastModified": 1797742319,
+        "narHash": "sha256-b6S+/v9wCMcCpPxt8NGyciadMlAljQPvS7YaLjOwMrY=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3443.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3539.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -1761,11 +1761,11 @@
         "zig": "zig_3"
       },
       "locked": {
-        "lastModified": 1797796283,
-        "narHash": "sha256-GN2SrkynGMnqmEyt8yBL/Ne6MugWnveN06xuH7VeLpo=",
+        "lastModified": 1797805208,
+        "narHash": "sha256-wczRYGmD7b3w6Vt5L4L5dFcCp0sdAjfesatLA+fcKSg=",
         "owner": "JRMurr",
         "repo": "rextile",
-        "rev": "6d0b6ab22e5028524ba948262c4ccc13484bb98d",
+        "rev": "398e4856f2c6dd336b28b76d099f7961ecf2183f",
         "type": "github"
       },
       "original": {
