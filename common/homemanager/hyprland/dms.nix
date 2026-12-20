@@ -18,6 +18,7 @@ let
   gcfg = osConfig.myOptions.graphics;
   isLaptop = osConfig.myOptions.laptop;
   rextile = osConfig.myOptions.rextile.enable;
+  rextilePlugin = "${config.services.rextile.package}/share/rextile/dms";
 
   # ==============================================================================
   # Bars
@@ -167,9 +168,9 @@ in
     enableDynamicTheming = false;
     enableCalendarEvents = false; # khal, which isn't set up here
 
-    plugins = lib.mkIf rextile {
-      rextile.src = "${config.services.rextile.package}/share/rextile/dms";
-    };
+    plugins = lib.mkIf rextile { rextile.src = rextilePlugin; };
+    # Writes the file that enables them; off by default when none has settings.
+    managePluginSettings = true;
 
     settings = {
       configVersion = 42; # lets a newer DMS migrate these
@@ -220,6 +221,9 @@ in
   # udiskie's drive-removable-media; the tray then shows a checkerboard. DMS's own
   # icon theme setting would also rewrite GTK's and Qt's.
   systemd.user.services.dms.Service.Environment = [ "QS_ICON_THEME=Adwaita" ];
+
+  # A running DMS doesn't notice a new or updated plugin.
+  systemd.user.services.dms.Unit.X-Restart-Triggers = lib.optional rextile rextilePlugin;
 
   # Only the app. Its portal backend would take over every app's file dialogs, and
   # its D-Bus service would take "show in folder" from Thunar.
