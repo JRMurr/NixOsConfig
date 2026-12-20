@@ -304,6 +304,8 @@
         let
           pkgs = mkPkgs "x86_64-linux";
           homedash = homedashFor pkgs;
+          # No overlays: forcing them fetches their inputs on every lock update.
+          plainPkgs = nixpkgs.legacyPackages."x86_64-linux";
         in
         {
           # pkgs/homedash/.envrc
@@ -320,10 +322,10 @@
             HOMEDASH_ASSETS = homedash.assets;
           };
 
-          default = pkgs.mkShell {
+          default = plainPkgs.mkShell {
           # `packages`, not `buildInputs`: puts dev's completions on XDG_DATA_DIRS.
           packages = [
-            (inputs.nargs.lib.mkCli pkgs {
+            (inputs.nargs.lib.mkCli plainPkgs {
               name = "dev";
               file = "commands.nix";
             })
