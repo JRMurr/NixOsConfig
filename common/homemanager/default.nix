@@ -7,6 +7,7 @@
 
     ./ghostty.nix
     # ./helix.nix
+    ./hypr-rex.nix
     ./hyprland
     ./kitty.nix
     # ./noctalia.nix

@@ -7,9 +7,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    ghostty = {
-      url = "github:ghostty-org/ghostty";
-    };
     utils.url = "github:numtide/flake-utils";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     wsl = {
@@ -114,6 +111,10 @@
     # it needs newer Rust/Zig, and following ours would miss its Cachix cache.
     rex-rune.url = "github:shuv1337/rex-rune";
 
+    # Rex blocks as Hyprland windows (common/homemanager/hypr-rex.nix). Keeps its own
+    # nixpkgs: it pins the Rex and Ghostty builds its VM test checks.
+    hypr-rex.url = "github:JRMurr/hypr-rex";
+
     # Rust Nix evaluator (common/iets.nix). Keeps its own nixpkgs so it hits
     # numtide's cache, which only thicc-server trusts.
     iets.url = "github:numtide/iets";
@@ -185,6 +186,7 @@
             useUserPackages = true;
             backupFileExtension = "backup";
             sharedModules = [
+              inputs.hypr-rex.homeManagerModules.default
               (
                 { pkgs, ... }:
                 {

@@ -36,6 +36,7 @@
   myOptions.terminal = "kitty";
   myOptions.waypipe.enable = true;
   myOptions.rexRune.enable = true;
+  myOptions.hyprRex.enable = true;
   myOptions.rex.enable = true;
   myOptions.rex.tailnet.enable = false;
 

@@ -37,6 +37,11 @@ let
   exec = cmd: ''hl.dsp.exec_cmd("${cmd}")'';
   focusDir = d: ''hl.dsp.focus({ direction = "${d}" })'';
   moveDir = d: ''hl.dsp.window.move({ direction = "${d}", group_aware = true })'';
+  # hypr-rex: in a Rex tab (each Rex block a window), a bind acts on Rex instead.
+  # `rex` is a Lua local loading hypr-rex's share/hypr-rex/binds.lua.
+  hyprRex = osConfig.myOptions.hyprRex.enable;
+  rexOr = rexAction: other: if hyprRex then "rex.either(${rexAction}, ${other})" else other;
+
   focusWs = n: "hl.dsp.focus({ workspace = ${toString n} })";
   moveToWs = n: "hl.dsp.window.move({ workspace = ${toString n} })";
 
@@ -408,6 +413,10 @@ in
     wayland.windowManager.hyprland.configType = "lua";
 
     wayland.windowManager.hyprland.settings = lib.mkMerge [
+      (lib.mkIf hyprRex {
+        rex._var = mkLuaInline ''dofile("${config.services.hypr-rex.package}/share/hypr-rex/binds.lua")'';
+      })
+
       # Monitors + workspace->monitor pins
       {
         monitor = monitorSpecs;
@@ -472,18 +481,18 @@ in
 
           # tabbed groups https://wiki.hypr.land/Configuring/Dispatchers/#grouped-tabbed-windows
           (mkBind "${modifier} + w" "hl.dsp.group.toggle()")
-          (mkBind "${modifier} + SHIFT + left" (moveDir "l"))
-          (mkBind "${modifier} + SHIFT + right" (moveDir "r"))
-          (mkBind "${modifier} + SHIFT + up" (moveDir "u"))
-          (mkBind "${modifier} + SHIFT + down" (moveDir "d"))
+          (mkBind "${modifier} + SHIFT + left" (rexOr ''rex.move("l")'' (moveDir "l")))
+          (mkBind "${modifier} + SHIFT + right" (rexOr ''rex.move("r")'' (moveDir "r")))
+          (mkBind "${modifier} + SHIFT + up" (rexOr ''rex.move("u")'' (moveDir "u")))
+          (mkBind "${modifier} + SHIFT + down" (rexOr ''rex.move("d")'' (moveDir "d")))
 
         ]
         # scratchpad workspaces
         ++ map (sp: mkBind sp.key ''hl.dsp.workspace.toggle_special("${sp.workspace}")'') scratchpads
         ++ [
-          (mkBind "${modifier} + RETURN" (exec term.launch)) # terminal
+          (mkBind "${modifier} + RETURN" (rexOr ''rex.split("right")'' (exec term.launch))) # terminal
           (mkBind "${modifier} + D" (exec "rofi -show run")) # launcher
-          (mkBind "${modifier} + SHIFT + Q" "hl.dsp.window.close()") # kill
+          (mkBind "${modifier} + SHIFT + Q" (rexOr "rex.close()" "hl.dsp.window.close()")) # kill
           (mkBind "${modifier} + SHIFT + C" (exec "hyprctl reload")) # reload config
           (mkBind "${modifier} + SHIFT + R" (exec "hyprctl reload")) # i3 "restart"
           (mkBind "${modifier} + SHIFT + E" (exec "wlogout")) # exit menu
@@ -509,6 +518,15 @@ in
         ++ [
           (mkBindF "${modifier} + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
           (mkBindF "${modifier} + mouse:273" "hl.dsp.window.resize()" { mouse = true; })
+        ]
+        # hypr-rex: a shell below, the Rex menu and tab toggle, and dragging Rex's
+        # split borders (Hyprland's resize does nothing in a Rex tab).
+        ++ lib.optionals hyprRex [
+          (mkBind "${modifier} + SHIFT + RETURN" ''rex.either(rex.split("down"), ${exec term.launch})'')
+          (mkBind "${modifier} + R" (exec "hypr-rex menu"))
+          (mkBind "${modifier} + grave" (exec "hypr-rex toggle"))
+          (mkBind "${modifier} + mouse:273" "rex.drag_start")
+          (mkBindF "${modifier} + mouse:273" "rex.drag_end" { release = true; })
         ]
         # Volume / mic / brightness (was bindel: repeat + works while locked)
         ++ (map (b: mkBindF b.keys (exec b.cmd) { repeating = true; locked = true; }) [
