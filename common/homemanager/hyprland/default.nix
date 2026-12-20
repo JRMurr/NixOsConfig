@@ -534,11 +534,11 @@ in
           (mkBindF "${modifier} + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
           (mkBindF "${modifier} + mouse:273" "hl.dsp.window.resize()" { mouse = true; })
         ]
-        # rextile: a shell below, the Rex menu, tab toggle and session list, and dragging Rex's
-        # split borders (Hyprland's resize does nothing in a Rex tab).
+        # rextile: a shell below, the launcher's Rex mode, tab toggle and session list, and
+        # dragging Rex's split borders (Hyprland's resize does nothing in a Rex tab).
         ++ lib.optionals rextile [
           (mkBind "${modifier} + SHIFT + RETURN" ''rex.either(rex.split("down"), ${exec term.launch})'')
-          (mkBind "${modifier} + R" (exec "rextile menu"))
+          (mkBind "${modifier} + R" (exec "dms ipc call spotlight openQuery 'rx '"))
           # The list, to pick from, when the last tab is gone.
           (mkBind "${modifier} + grave" (exec "rextile toggle || dms ipc call widget toggle rextile"))
           (mkBind "${modifier} + B" (exec "dms ipc call widget toggle rextile"))
