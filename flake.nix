@@ -111,9 +111,9 @@
     # it needs newer Rust/Zig, and following ours would miss its Cachix cache.
     rex-rune.url = "github:shuv1337/rex-rune";
 
-    # Rex blocks as Hyprland windows (common/homemanager/hypr-rex.nix). Keeps its own
+    # Rex blocks as Hyprland windows (common/homemanager/rextile.nix). Keeps its own
     # nixpkgs: it pins the Rex and Ghostty builds its VM test checks.
-    hypr-rex.url = "github:JRMurr/hypr-rex";
+    rextile.url = "github:JRMurr/rextile";
 
     # Rust Nix evaluator (common/iets.nix). Keeps its own nixpkgs so it hits
     # numtide's cache, which only thicc-server trusts.
@@ -186,7 +186,7 @@
             useUserPackages = true;
             backupFileExtension = "backup";
             sharedModules = [
-              inputs.hypr-rex.homeManagerModules.default
+              inputs.rextile.homeManagerModules.default
               (
                 { pkgs, ... }:
                 {

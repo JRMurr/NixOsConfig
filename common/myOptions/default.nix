@@ -60,7 +60,7 @@ with lib;
 
     rexRune.enable = mkEnableOption "Rex Rune, an unofficial Linux Rex client (common/rex-rune.nix)";
 
-    hyprRex.enable = mkEnableOption "hypr-rex, Rex blocks as Hyprland windows: the daemon (common/homemanager/hypr-rex.nix) and Rex-aware binds (common/homemanager/hyprland)";
+    rextile.enable = mkEnableOption "rextile, Rex blocks as Hyprland windows: the daemon (common/homemanager/rextile.nix) and Rex-aware binds (common/homemanager/hyprland)";
 
     iets.enable = mkOption {
       type = types.bool;

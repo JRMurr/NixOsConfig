@@ -37,10 +37,10 @@ let
   exec = cmd: ''hl.dsp.exec_cmd("${cmd}")'';
   focusDir = d: ''hl.dsp.focus({ direction = "${d}" })'';
   moveDir = d: ''hl.dsp.window.move({ direction = "${d}", group_aware = true })'';
-  # hypr-rex: in a Rex tab (each Rex block a window), a bind acts on Rex instead.
-  # `rex` is a Lua local loading hypr-rex's share/hypr-rex/binds.lua.
-  hyprRex = osConfig.myOptions.hyprRex.enable;
-  rexOr = rexAction: other: if hyprRex then "rex.either(${rexAction}, ${other})" else other;
+  # rextile: in a Rex tab (each Rex block a window), a bind acts on Rex instead.
+  # `rex` is a Lua local loading rextile's share/rextile/binds.lua.
+  rextile = osConfig.myOptions.rextile.enable;
+  rexOr = rexAction: other: if rextile then "rex.either(${rexAction}, ${other})" else other;
 
   focusWs = n: "hl.dsp.focus({ workspace = ${toString n} })";
   moveToWs = n: "hl.dsp.window.move({ workspace = ${toString n} })";
@@ -413,8 +413,8 @@ in
     wayland.windowManager.hyprland.configType = "lua";
 
     wayland.windowManager.hyprland.settings = lib.mkMerge [
-      (lib.mkIf hyprRex {
-        rex._var = mkLuaInline ''dofile("${config.services.hypr-rex.package}/share/hypr-rex/binds.lua")'';
+      (lib.mkIf rextile {
+        rex._var = mkLuaInline ''dofile("${config.services.rextile.package}/share/rextile/binds.lua")'';
       })
 
       # Monitors + workspace->monitor pins
@@ -519,12 +519,12 @@ in
           (mkBindF "${modifier} + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
           (mkBindF "${modifier} + mouse:273" "hl.dsp.window.resize()" { mouse = true; })
         ]
-        # hypr-rex: a shell below, the Rex menu and tab toggle, and dragging Rex's
+        # rextile: a shell below, the Rex menu and tab toggle, and dragging Rex's
         # split borders (Hyprland's resize does nothing in a Rex tab).
-        ++ lib.optionals hyprRex [
+        ++ lib.optionals rextile [
           (mkBind "${modifier} + SHIFT + RETURN" ''rex.either(rex.split("down"), ${exec term.launch})'')
-          (mkBind "${modifier} + R" (exec "hypr-rex menu"))
-          (mkBind "${modifier} + grave" (exec "hypr-rex toggle"))
+          (mkBind "${modifier} + R" (exec "rextile menu"))
+          (mkBind "${modifier} + grave" (exec "rextile toggle"))
           (mkBind "${modifier} + mouse:273" "rex.drag_start")
           (mkBindF "${modifier} + mouse:273" "rex.drag_end" { release = true; })
         ]
