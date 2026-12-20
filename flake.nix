@@ -85,7 +85,7 @@
     };
 
     # Keeps its own nixpkgs so the binary hits tix.cachix.org (thicc-server only).
-    # embedded-regions: the VS Code extension and embedded-code highlighting (back to main once merged).
+    # embedded-regions: embedded-code highlighting (back to main once merged).
     tix.url = "github:JRMurr/tix/embedded-regions";
 
     jj-stamp = {

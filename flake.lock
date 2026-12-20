@@ -2245,11 +2245,11 @@
         "rust-overlay": "rust-overlay_9"
       },
       "locked": {
-        "lastModified": 1797752153,
-        "narHash": "sha256-afqQvYtnPiAfXGi13qKWjSDJczfAo6sUA7j1F2AXHBo=",
+        "lastModified": 1797788423,
+        "narHash": "sha256-C2DgUiXTpcWw+wrebUEAIbGZsJeSTpItccCHTtuQTjc=",
         "owner": "JRMurr",
         "repo": "tix",
-        "rev": "9f00d1719f24e41a585b1e53d0f91c0eb0717fd9",
+        "rev": "5637d928af517c75dcf95a8a1f5757e430c6d9f0",
         "type": "github"
       },
       "original": {
