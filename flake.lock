@@ -1761,11 +1761,11 @@
         "zig": "zig_3"
       },
       "locked": {
-        "lastModified": 1797790045,
-        "narHash": "sha256-9EsMZNKxXrwiAl22doykuj3IAcx0Ffq/JQ9Rzr8NoKk=",
+        "lastModified": 1797791852,
+        "narHash": "sha256-dPlu+IX6MEvPr7hsbPsh1sB4rPHnt9iwpUboPuMIrLQ=",
         "owner": "JRMurr",
         "repo": "rextile",
-        "rev": "1e4604d94494405ad48518647332311b3d132e75",
+        "rev": "e48587d10df268f1d768e4c535dc979e5b2c8b23",
         "type": "github"
       },
       "original": {

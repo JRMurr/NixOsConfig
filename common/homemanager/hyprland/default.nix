@@ -539,7 +539,8 @@ in
         ++ lib.optionals rextile [
           (mkBind "${modifier} + SHIFT + RETURN" ''rex.either(rex.split("down"), ${exec term.launch})'')
           (mkBind "${modifier} + R" (exec "rextile menu"))
-          (mkBind "${modifier} + grave" (exec "rextile toggle"))
+          # The list, to pick from, when the last tab is gone.
+          (mkBind "${modifier} + grave" (exec "rextile toggle || dms ipc call widget toggle rextile"))
           (mkBind "${modifier} + B" (exec "dms ipc call widget toggle rextile"))
           (mkBind "${modifier} + mouse:273" "rex.drag_start")
           (mkBindF "${modifier} + mouse:273" "rex.drag_end" { release = true; })
