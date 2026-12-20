@@ -48,24 +48,11 @@ let
       --replace-fail '[[ -n "''${REX_SESSION:-}" && -n "''${REX_BLOCK:-}" ]]' '[[ -n "''${REX_BLOCK:-}" ]]' \
       --replace-fail '-s "$REX_SESSION"' '-s "''${REX_SESSION:-$REX_BLOCK}"'
     substituteInPlace $out/SKILL.md \
-      --replace-fail '`$REX_SESSION` and `$REX_BLOCK` are set' '`$REX_BLOCK` is set'
+      --replace-fail '`$REX_SESSION` and `$REX_BLOCK` are set' '`$REX_BLOCK` is set' \
+      --replace-fail 'when a user needs an interactive review pane.' 'only when the user asks to see the diff or review it.' \
+      --replace-fail 'When the user needs an interactive tuicr pane and no active session exists:' 'Open a pane only when the user asks to see the diff or review it; never on your own initiative. If they asked and no active session exists:' \
+      --replace-fail '| Start a new tuicr pane with the matching wrapper |' '| If the user asked for the diff, start a new tuicr pane with the matching wrapper |'
   '';
-
-  # Opens a live tuicr review beside the agent after its first edit in a repo.
-  tuicrHook = {
-    matcher = "Edit|Write|NotebookEdit";
-    hooks = [
-      {
-        type = "command";
-        command = lib.getExe (pkgs.writeShellApplication {
-          name = "tuicr-review-hook";
-          runtimeInputs = with pkgs; [ coreutils git jj jq rex tuicr ];
-          text = builtins.readFile ./tuicr-review-hook.sh;
-        });
-        timeout = 10;
-      }
-    ];
-  };
 
   skillSources = {
     agent-browser = "${pkgs.llm-agents.agent-browser.src}/skills/agent-browser";
@@ -96,7 +83,8 @@ in
     # belong here, not in the file. Everything else is Claude's to manage.
     mutableSettings = true;
     settings.hooks.SessionStart = lib.optional rexEnabled rexHook;
-    settings.hooks.PostToolUse = lib.optional (rexEnabled && builtins.elem "tuicr" skills) tuicrHook;
+    # Empty, not absent: the merge never deletes keys, so this clears the old tuicr hook.
+    settings.hooks.PostToolUse = [ ];
 
     mcpServers = {
       # nixos = {

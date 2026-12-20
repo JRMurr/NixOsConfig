@@ -40,7 +40,7 @@ Prefer fixes that address the root cause, even if it means a larger change. Avoi
 
 ## Commits
 
-By default, hold commits until the user has reviewed the changes (in Rex a hook opens a live `tuicr -w` pane on your first edit; read their feedback with the tuicr skill), then commit. The hook skips subagent edits: when subagents finish editing and no tuicr pane is open, open one with the tuicr skill. When working autonomously (`/loop`, `/goal`, or told to go for a while), make commits as you go instead. Prompt the user if its on a main/release branch about whether to branch first.
+By default, hold commits until the user has reviewed the changes, then commit. Open a tuicr pane only when I ask for the diff; read my feedback with the tuicr skill. When working autonomously (`/loop`, `/goal`, or told to go for a while), make commits as you go instead. Prompt the user if its on a main/release branch about whether to branch first.
 
 Never push without asking first, every time. Approval for one push doesn't carry to the next.
 
