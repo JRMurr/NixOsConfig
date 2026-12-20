@@ -12,6 +12,7 @@
   lib,
   config,
   osConfig,
+  inputs,
   ...
 }:
 let
@@ -19,6 +20,13 @@ let
   isLaptop = osConfig.myOptions.laptop;
   rextile = osConfig.myOptions.rextile.enable;
   rextilePlugin = "${config.services.rextile.package}/share/rextile/dms";
+  # Rex's program icons, by way of rex-rune. As PNG: Qt doesn't draw these SVGs' masks.
+  programIcons = pkgs.runCommand "rex-program-icons" { nativeBuildInputs = [ pkgs.resvg ]; } ''
+    mkdir $out
+    for tile in ${inputs.rex-rune}/resources/program-icons/tiles/*.svg; do
+      resvg --width 128 --height 128 "$tile" "$out/$(basename "$tile" .svg).png"
+    done
+  '';
 
   # ==============================================================================
   # Bars
@@ -168,7 +176,12 @@ in
     enableDynamicTheming = false;
     enableCalendarEvents = false; # khal, which isn't set up here
 
-    plugins = lib.mkIf rextile { rextile.src = rextilePlugin; };
+    plugins = lib.mkIf rextile {
+      rextile = {
+        src = rextilePlugin;
+        settings.icons = "${programIcons}";
+      };
+    };
     # Writes the file that enables them; off by default when none has settings.
     managePluginSettings = true;
 
