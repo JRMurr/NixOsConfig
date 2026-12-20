@@ -1715,7 +1715,6 @@
       },
       "original": {
         "owner": "JRMurr",
-        "ref": "remote-hosts",
         "repo": "rextile",
         "type": "github"
       }

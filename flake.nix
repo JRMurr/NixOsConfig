@@ -114,8 +114,7 @@
 
     # Rex blocks as Hyprland windows (common/homemanager/rextile.nix). Keeps its own
     # nixpkgs: it pins the Rex and Ghostty builds its VM test checks.
-    # remote-hosts: other hosts' sessions and reconnecting in place (back to main once merged).
-    rextile.url = "github:JRMurr/rextile/remote-hosts";
+    rextile.url = "github:JRMurr/rextile";
 
     # Rust Nix evaluator (common/iets.nix). Keeps its own nixpkgs so it hits
     # numtide's cache, which only thicc-server trusts.
