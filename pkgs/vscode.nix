@@ -151,6 +151,8 @@ let
     });
   });
 
+  tixExt = inputs.tix.packages.${pkgs.stdenv.hostPlatform.system}.vscode-extension;
+
   pestExt = pkgs.vscode-marketplace.pest.pest-ide-tools;
 
   # copying override logic from rust analyzer
@@ -178,6 +180,7 @@ let
     ++ [
       catppucin
       customPest
+      tixExt
     ];
 
   myVscode = pkgs.vscode-with-extensions.override { inherit vscodeExtensions; };
