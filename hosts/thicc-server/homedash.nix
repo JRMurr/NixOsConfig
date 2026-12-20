@@ -15,7 +15,15 @@ let
     "rex"
   ];
 
-  links = lib.mapAttrsToList (name: proxy: {
+  # Not behind Caddy: reached directly over the tailnet.
+  external = [
+    {
+      name = "jetkvm";
+      url = "http://thicc-jettkvm";
+    }
+  ];
+
+  proxied = lib.mapAttrsToList (name: proxy: {
     inherit name;
     url = "https://${proxy.prefix}.${caddy.domain}";
   }) (lib.filterAttrs (name: proxy: proxy.enable && !(lib.elem name hidden)) caddy.reverseProxies);
@@ -25,7 +33,7 @@ in
 
   services.homedash = {
     enable = true;
-    inherit links;
+    links = proxied ++ external;
   };
 
   # It starts jobs, so only me.
