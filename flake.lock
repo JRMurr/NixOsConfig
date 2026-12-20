@@ -971,11 +971,11 @@
         "rust-overlay": "rust-overlay_3"
       },
       "locked": {
-        "lastModified": 1796874617,
-        "narHash": "sha256-Nbc1d4oKtJDsGRG3pAXVUX9vFOQb2n2UBVz+zYBASYA=",
+        "lastModified": 1797794433,
+        "narHash": "sha256-eeS3JkEpOjaL37Mps+ucTZjQxdwxE7x39tEd3fDfIqs=",
         "owner": "JRMurr",
         "repo": "nargs",
-        "rev": "342f631d3bf141ff5f0a1118ebd8afdaed4d1c49",
+        "rev": "9d77ff3c89038e23f0dd945343a0cdb9f2abbd9d",
         "type": "github"
       },
       "original": {

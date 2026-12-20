@@ -3,3 +3,6 @@ secrets
 nixd-backtrace.dump
 frametop/
 .direnv
+
+# nargs tix stubs, linked by the dev shell
+.nargs/

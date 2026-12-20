@@ -339,6 +339,12 @@
               file = "commands.nix";
             })
           ];
+
+          # tix stubs for commands.nix, pinned to the locked nargs (see tix.toml).
+          shellHook = ''
+            mkdir -p .nargs
+            ln -sfn ${inputs.nargs}/nargs.tix .nargs/nargs.tix
+          '';
         };
         };
 

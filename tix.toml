@@ -57,6 +57,11 @@ includes = [
 ]
 stubs = ["@callpackage"]
 
+# nargs dev commands. .nargs/ is linked by the dev shell's shellHook.
+[context.nargs]
+includes = ["commands.nix"]
+stubs = ["./.nargs/nargs.tix"]
+
 # overlay files (no context needed): pkgs/overlay.nix
 
 # library files (no context needed): common/essentials.nix, common/homemanager/cargo.nix, common/homemanager/gitui.nix, common/homemanager/helix.nix, common/homemanager/hyprland/hyprpanel/patched-panel.nix, common/homemanager/noctalia.nix, common/homemanager/nushell/default.nix, common/homemanager/starship.nix, common/homemanager/zed.nix, common/kernel.nix, common/portals.nix, hosts/**/programs.nix, hosts/desktop/mic.nix, pinned_from_flake.nix, pkgs/default.nix, pkgs/vscode.nix, templates/default.nix
