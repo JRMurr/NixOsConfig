@@ -42,6 +42,19 @@ let
   rextile = osConfig.myOptions.rextile.enable;
   rexOr = rexAction: other: if rextile then "rex.either(${rexAction}, ${other})" else other;
 
+  # rofi.nix is off while DMS is on.
+  menus =
+    if config.programs.dank-material-shell.enable then
+      {
+        launcher = "dms ipc call launcher toggle";
+        power = "dms ipc call powermenu toggle";
+      }
+    else
+      {
+        launcher = "rofi -show run";
+        power = "rofi -show p -modi p:rofi-power-menu";
+      };
+
   focusWs = n: "hl.dsp.focus({ workspace = ${toString n} })";
   moveToWs = n: "hl.dsp.window.move({ workspace = ${toString n} })";
 
@@ -493,12 +506,12 @@ in
         ++ map (sp: mkBind sp.key ''hl.dsp.workspace.toggle_special("${sp.workspace}")'') scratchpads
         ++ [
           (mkBind "${modifier} + RETURN" (rexOr ''rex.split("right")'' (exec term.launch))) # terminal
-          (mkBind "${modifier} + D" (exec "rofi -show run")) # launcher
+          (mkBind "${modifier} + D" (exec menus.launcher)) # launcher
           (mkBind "${modifier} + SHIFT + Q" (rexOr "rex.close()" "hl.dsp.window.close()")) # kill
           (mkBind "${modifier} + SHIFT + C" (exec "hyprctl reload")) # reload config
           (mkBind "${modifier} + SHIFT + R" (exec "hyprctl reload")) # i3 "restart"
           (mkBind "${modifier} + SHIFT + E" (exec "wlogout")) # exit menu
-          (mkBind "${modifier} + SHIFT + ESCAPE" (exec "rofi -show p -modi p:rofi-power-menu")) # power menu
+          (mkBind "${modifier} + SHIFT + ESCAPE" (exec menus.power)) # power menu
           (mkBind "${modifier} + F" "hl.dsp.window.fullscreen()") # toggle fullscreen
           (mkBind "${modifier} + SHIFT + SPACE" "hl.dsp.window.float()") # toggle float
           (mkBind "${modifier} + CTRL + M" (exec "pavucontrol"))

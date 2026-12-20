@@ -212,4 +212,24 @@ in
   # udiskie's drive-removable-media; the tray then shows a checkerboard. DMS's own
   # icon theme setting would also rewrite GTK's and Qt's.
   systemd.user.services.dms.Service.Environment = [ "QS_ICON_THEME=Adwaita" ];
+
+  # Only the app. Its portal backend would take over every app's file dialogs, and
+  # its D-Bus service would take "show in folder" from Thunar.
+  home.packages = [
+    (pkgs.symlinkJoin {
+      name = "dux-files-app";
+      paths = [ pkgs.dux-files ];
+      postBuild = "rm -r $out/share/xdg-desktop-portal $out/share/dbus-1";
+    })
+  ];
+
+  # Without dynamic theming DMS publishes no colors, and dfiles falls back to a
+  # light preset. Read-only, so settings changed in its UI don't persist.
+  xdg.configFile."dfiles/ui-settings.json".source =
+    (pkgs.formats.json { }).generate "dfiles-ui-settings.json"
+      {
+        themeMode = "dark";
+        colorSource = "custom";
+        customThemeFile = "${mochaTheme}";
+      };
 }

@@ -59,7 +59,8 @@ let
 
 in
 {
-  config = lib.mkIf gcfg.enable {
+  # DMS's launcher and power menu replace it (binds in ./hyprland).
+  config = lib.mkIf (gcfg.enable && !config.programs.dank-material-shell.enable) {
 
     home.packages = with pkgs; [
       rofi-power-menu
