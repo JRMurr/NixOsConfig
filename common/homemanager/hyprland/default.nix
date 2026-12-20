@@ -519,12 +519,13 @@ in
           (mkBindF "${modifier} + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
           (mkBindF "${modifier} + mouse:273" "hl.dsp.window.resize()" { mouse = true; })
         ]
-        # rextile: a shell below, the Rex menu and tab toggle, and dragging Rex's
+        # rextile: a shell below, the Rex menu, tab toggle and sidebar, and dragging Rex's
         # split borders (Hyprland's resize does nothing in a Rex tab).
         ++ lib.optionals rextile [
           (mkBind "${modifier} + SHIFT + RETURN" ''rex.either(rex.split("down"), ${exec term.launch})'')
           (mkBind "${modifier} + R" (exec "rextile menu"))
           (mkBind "${modifier} + grave" (exec "rextile toggle"))
+          (mkBind "${modifier} + B" (exec config.services.rextile.sidebar.toggle))
           (mkBind "${modifier} + mouse:273" "rex.drag_start")
           (mkBindF "${modifier} + mouse:273" "rex.drag_end" { release = true; })
         ]
