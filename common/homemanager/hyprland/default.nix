@@ -542,6 +542,9 @@ in
           # The list, to pick from, when the last tab is gone.
           (mkBind "${modifier} + grave" (exec "rextile toggle || dms ipc call widget toggle rextile"))
           (mkBind "${modifier} + B" (exec "dms ipc call widget toggle rextile"))
+          # A pane moved off its tab goes back to it; the pane closed last comes back.
+          (mkBind "${modifier} + SHIFT + B" "rex.back()")
+          (mkBind "${modifier} + SHIFT + Z" "rex.undo_close()")
           (mkBind "${modifier} + mouse:273" "rex.drag_start")
           (mkBindF "${modifier} + mouse:273" "rex.drag_end" { release = true; })
         ]
