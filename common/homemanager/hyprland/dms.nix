@@ -20,6 +20,29 @@ let
   isLaptop = osConfig.myOptions.laptop;
   rextile = osConfig.myOptions.rextile.enable;
   rextilePlugin = "${config.services.rextile.package}/share/rextile/dms";
+  screenRecorderPlugin = pkgs.fetchFromGitHub {
+    owner = "arqueon";
+    repo = "dms-screen-recorder";
+    rev = "2778a261045b317df3f8b0f133ddea039e9d714a"; # 1.5.5
+    hash = "sha256-kbTPLrmcrRlu+kz/sfxSWbHGWmpBVLf0vJwF/yREDfo=";
+  };
+  # The plugin only records mp4. Adds a webm next to it, at most 1080 high.
+  toWebm = pkgs.writeShellApplication {
+    name = "recording-to-webm";
+    runtimeInputs = [ pkgs.ffmpeg ];
+    text = ''
+      out="''${1%.mp4}.webm"
+
+      if nice -n 19 ffmpeg -nostdin -v error -y -i "$1" -vf "scale=-2:'min(1080,ih)'" \
+        -c:v libvpx-vp9 -crf 30 -b:v 0 -row-mt 1 -cpu-used 4 -threads 8 -c:a libopus "$out"; then
+        dms notify "Screen Recorder" "Saved $out"
+        exit
+      fi
+
+      rm -f "$out"
+      dms notify -u critical "Screen Recorder" "webm conversion failed; kept $1"
+    '';
+  };
   # Rex's program icons, by way of rex-rune. As PNG: Qt doesn't draw these SVGs' masks.
   programIcons = pkgs.runCommand "rex-program-icons" { nativeBuildInputs = [ pkgs.resvg ]; } ''
     mkdir $out
@@ -105,6 +128,7 @@ let
     # Rex sessions and tabs: the plugin below.
     ++ lib.optional rextile { id = "rextile"; };
     rightWidgets = [
+      { id = "screenRecorder"; }
       controlCenter
     ]
     ++ lib.optional isLaptop { id = "battery"; }
@@ -176,10 +200,19 @@ in
     enableDynamicTheming = false;
     enableCalendarEvents = false; # khal, which isn't set up here
 
-    plugins = lib.mkIf rextile {
-      rextile = {
+    plugins = {
+      rextile = lib.mkIf rextile {
         src = rextilePlugin;
         settings.icons = "${programIcons}";
+      };
+
+      screenRecorder = {
+        src = screenRecorderPlugin;
+        settings = {
+          captureSource = "portal"; # pick a screen, window or area each time
+          audioMode = "none";
+          postRecordCommand = ''${lib.getExe toWebm} "$1"'';
+        };
       };
     };
     # Writes the file that enables them; off by default when none has settings.
@@ -236,11 +269,16 @@ in
   systemd.user.services.dms.Service.Environment = [ "QS_ICON_THEME=Adwaita" ];
 
   # A running DMS doesn't notice a new or updated plugin.
-  systemd.user.services.dms.Unit.X-Restart-Triggers = lib.optional rextile rextilePlugin;
+  systemd.user.services.dms.Unit.X-Restart-Triggers = [
+    screenRecorderPlugin
+  ]
+  ++ lib.optional rextile rextilePlugin;
 
-  # Only the app. Its portal backend would take over every app's file dialogs, and
-  # its D-Bus service would take "show in folder" from Thunar.
   home.packages = [
+    pkgs.gpu-screen-recorder # the screenRecorder plugin runs it from PATH
+
+    # Only the app. Its portal backend would take over every app's file dialogs, and
+    # its D-Bus service would take "show in folder" from Thunar.
     (pkgs.symlinkJoin {
       name = "dux-files-app";
       paths = [ pkgs.dux-files ];
