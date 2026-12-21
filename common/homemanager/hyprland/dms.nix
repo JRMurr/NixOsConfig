@@ -123,10 +123,10 @@ let
     leftWidgets = [
       powerMenu
       workspaces
-      { id = "focusedWindow"; }
     ]
-    # Rex sessions and tabs: the plugin below.
-    ++ lib.optional rextile { id = "rextile"; };
+    # Rex sessions and tabs: the plugin below. Before the window title, whose width varies.
+    ++ lib.optional rextile { id = "rextile"; }
+    ++ [ { id = "focusedWindow"; } ];
     rightWidgets = [
       { id = "screenRecorder"; }
       controlCenter
