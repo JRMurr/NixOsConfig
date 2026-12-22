@@ -1,8 +1,8 @@
 # General best practices
 
-- When writing something intended for human consumption, (comment, commit message, reply to prompt) use as few words as possible. Pick every word meticulously to reduce the volume to a strict minimum. Be down to the point. Less is more.
+- Keep comments and commit messages short.
 
-- Avoid superlatives and praise. Stop telling me I am absolutely right. Give me the cold hard truth.
+- Skip praise and superlatives. When I am wrong, say so and why.
 
 - Avoid magic numbers and strings by extracting recurring or meaningful values into descriptive constants (const) or enums. Keep self-explanatory, one-off values inline to avoid clutter. If a value comes from a spec (e.g. HTTP 200 OK), use a constant regardless.
 
@@ -27,14 +27,13 @@ Lific is my private tracker. Never reference its issue IDs in code, comments or 
 ## Testing
 
 Always think how changes can get under test. If no testing framework is setup, prompt the user on if you should make one.
-When possible do property based testing. Prefer hegel (see the hegel skill), not proptest.
+Use property-based tests for code with invariants, round-trips or contracts. Prefer hegel (see the hegel skill), not proptest.
 
-**IMPORTANT** Whenever possible follow red green test driven development. Ie when making a feature or trying to fix a user reported issue, first make a test that is failing.
-Then work on the implementation until it passes. Follow a similar idea for refactors.
+Work red-green: for a feature or a reported bug, write a failing test first, then implement until it passes. For a refactor, have passing tests before you start and keep them passing.
 
 ## Debugging
 
-**IMPORTANT** Always verify your assumptions. If you read code and form a hypothesis about a bug, don't just propose a fix based on that guess. Confirm it first by adding logging, running the code, or otherwise empirically validating what's actually happening. Reading code can mislead — runtime behavior is the source of truth.
+Confirm a bug hypothesis before proposing a fix: add logging, run the code, or otherwise observe the failure. Reading code can mislead — runtime behavior is the source of truth.
 
 Prefer fixes that address the root cause, even if it means a larger change. Avoid band-aid solutions that paper over symptoms without solving the underlying problem.
 
@@ -58,19 +57,11 @@ When I ask a narrow or oddly specific question, consider whether I might be solv
 
 ## Coding guidelines
 
-Behavioral guidelines to reduce common LLM coding mistakes.
-
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
-
 ### 1. Think Before Coding
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+State the assumptions that affect the result. When a request has several readings, pick the likeliest, say which, and proceed. Ask first only when the readings lead to substantially different work, or a wrong guess is hard to undo.
 
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+If a simpler approach exists, say so. Push back when warranted.
 
 ### 2. Simplicity First
 
@@ -102,18 +93,4 @@ The test: Every changed line should trace directly to the user's request.
 
 ### 4. Goal-Driven Execution
 
-**Define success criteria. Loop until verified.**
-
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
-
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
-
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
+Before starting, decide which check will show the work is done (a test, a build, a command and its output). Keep going until it passes. For multi-step tasks, tell me the plan briefly, with how each step is verified.
