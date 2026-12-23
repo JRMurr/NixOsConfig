@@ -729,11 +729,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797895189,
-        "narHash": "sha256-2V/4Rjnoj03zHPd8u4Y1iREXmCli9cF/SktcbP6Ge4I=",
+        "lastModified": 1797947730,
+        "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "85679df5b9599b65f9585b2cd0a763839bc3b5e5",
+        "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
         "type": "github"
       },
       "original": {
@@ -827,11 +827,11 @@
         "nixpkgs": "nixpkgs_4"
       },
       "locked": {
-        "lastModified": 1797294136,
-        "narHash": "sha256-3FQugBwMPCJ2W+5xYDcZUduqRDTknIiENRSQ4wptIC8=",
+        "lastModified": 1797979002,
+        "narHash": "sha256-kjEEcFx6QbDd147lmr/vvgIORTOi+qcthD8R5iMYeI0=",
         "owner": "numtide",
         "repo": "iets",
-        "rev": "7a2de43a07df79a7b7763826710e6c68b23dbb24",
+        "rev": "c3427acae0bc5044ac18d65386626e4c6eec7b80",
         "type": "github"
       },
       "original": {
@@ -928,11 +928,11 @@
         "rust-overlay": "rust-overlay_2"
       },
       "locked": {
-        "lastModified": 1797867218,
-        "narHash": "sha256-Ci5QAo6LvryVDywgBlRo+aju98Dt/M+FpfQ5dsBlz18=",
+        "lastModified": 1797969804,
+        "narHash": "sha256-8A1nNzhiSSPnWYsQ56PP+N3tlScZNPmRMj/E1y8bkTo=",
         "owner": "nix-community",
         "repo": "lanzaboote",
-        "rev": "32be3649fde43e3d0fb8b3af9be6c4e9748f96db",
+        "rev": "0780d2a09dc4b658c0a18194533eea1458a18e9a",
         "type": "github"
       },
       "original": {
@@ -949,11 +949,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1797914558,
-        "narHash": "sha256-GfnyDbRNTTvoq4JnLSy+d3jRMTDyklHALmmctLYRoto=",
+        "lastModified": 1798001356,
+        "narHash": "sha256-nBjtRxFPBLTvEZjzn0OJf9hiyYl4+MUai2gRO1JJ65w=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "e74d995463b46319bf3099c232e768a1316e562c",
+        "rev": "a9ce5bcccbe7e932470190ef344b8c954e31ad68",
         "type": "github"
       },
       "original": {
@@ -1141,11 +1141,11 @@
         "nixpkgs": "nixpkgs_9"
       },
       "locked": {
-        "lastModified": 1797829261,
-        "narHash": "sha256-m3gbkdeBhtPX90KtPc9eKD02jIzk3c20kSdJ2+ABt+E=",
+        "lastModified": 1797920007,
+        "narHash": "sha256-6kSWzBMio+YeVFQ3GeOQI8H3exZwCDNlXsbXofvH86Y=",
         "owner": "nix-community",
         "repo": "nix-vscode-extensions",
-        "rev": "e97311b91f6672be08807cf2e8ef7a9351aa3e45",
+        "rev": "1ef3badaf897c0379b9e1850b981aeb619e5e105",
         "type": "github"
       },
       "original": {
@@ -1179,11 +1179,11 @@
         "nixpkgs": "nixpkgs_11"
       },
       "locked": {
-        "lastModified": 1797885235,
-        "narHash": "sha256-cTXYf3vrET1tdazd6alHm7/BD+uv3P1EQyZPnpH+RC4=",
+        "lastModified": 1797933450,
+        "narHash": "sha256-xjuiIqhOLyxfK163UxnnctDbedzKKRkDQzD9FY74Fig=",
         "owner": "NixOS",
         "repo": "nixos-hardware",
-        "rev": "a0cca0b566343d6e5c76ad8c1a1b1e768b72b5cb",
+        "rev": "aad6797258890a23f1199530403b552d09c75ac6",
         "type": "github"
       },
       "original": {
@@ -1270,11 +1270,11 @@
     },
     "nixpkgs_11": {
       "locked": {
-        "lastModified": 1796541329,
-        "narHash": "sha256-JrxHJS0a3/yfWFvNxtZHtzHxy4xkAbDoJtRHNwe8sEE=",
-        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
+        "lastModified": 1797333387,
+        "narHash": "sha256-Tc0WyYoS6/KxHqm+f/ooxVXN+gkCKskTbI52wMeiFdI=",
+        "rev": "0e38b80e89954d74990f056730ca713b6d95cdd6",
         "type": "tarball",
-        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1137158.f13cc2263db2/nixexprs.tar.xz"
+        "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1143173.0e38b80e8995/nixexprs.tar.xz"
       },
       "original": {
         "type": "tarball",
@@ -1715,10 +1715,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797892979,
-        "narHash": "sha256-PaUkZLHRQK+VPPhXQ/jCrEgKmhPNLPRemzftHE2zm7U=",
+        "lastModified": 1797999231,
+        "narHash": "sha256-t/XU9bH4dp9R7g5gNaZAk0B55i46uGg5SWWKzF3L4g4=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3642.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3726.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -1731,11 +1731,11 @@
         "zig": "zig_2"
       },
       "locked": {
-        "lastModified": 1797896766,
-        "narHash": "sha256-gI3CTXONryB/rkhaPVQpfHgALbDwpqaX6IK0oxN79c4=",
+        "lastModified": 1797991164,
+        "narHash": "sha256-Nya+p0AaBjVMgcWBwP/5y2sp8W5qao31Gg53gFMbSLg=",
         "owner": "shuv1337",
         "repo": "rex-rune",
-        "rev": "3f8b1e6d38cb93fac74e82fa361c56f6df9d4973",
+        "rev": "f56d3732461465802893c0fee988aa67e9ce9c9f",
         "type": "github"
       },
       "original": {
@@ -1963,11 +1963,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797842411,
-        "narHash": "sha256-8nGcDiriZBI7ROvf+UuLGXMeDtNvRxAADfAHt90TKMo=",
+        "lastModified": 1797928851,
+        "narHash": "sha256-pXkQXqGyuZ4H110nYi+pavdaaCNVsfbCxShLK3Ay378=",
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "rev": "eb3ba250edb172dd250eb0665c8e46b39f6a7e8d",
+        "rev": "89ad41d86bb5421d52198948dcbaf30279c071cc",
         "type": "github"
       },
       "original": {
@@ -2379,11 +2379,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797902726,
-        "narHash": "sha256-7xPh/e/zyMAf6W69Qj0/6x7n91Kusx/OtjZ+MM+kjaA=",
+        "lastModified": 1798000628,
+        "narHash": "sha256-JdlAgBSMBcUhQJH1znpKSp8GZilTOj4oCB2XXLCyk/E=",
         "owner": "grapedjuice",
         "repo": "ytm-rs",
-        "rev": "64013465633b47a5571377937e301a7be4128304",
+        "rev": "c750d7ef19dcb5d7f2eb160d87a8499ec1e2589f",
         "type": "github"
       },
       "original": {
