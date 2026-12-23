@@ -513,7 +513,7 @@ in
           (mkBind "${modifier} + SHIFT + E" (exec "wlogout")) # exit menu
           (mkBind "${modifier} + SHIFT + ESCAPE" (exec menus.power)) # power menu
           (mkBind "${modifier} + F" "hl.dsp.window.fullscreen()") # toggle fullscreen
-          (mkBind "${modifier} + SHIFT + SPACE" "hl.dsp.window.float()") # toggle float
+          (mkBind "${modifier} + SHIFT + SPACE" (rexOr "rex.float()" "hl.dsp.window.float()")) # toggle float
           (mkBind "${modifier} + CTRL + M" (exec "pavucontrol"))
           (mkBind "${modifier} + F2" (exec "firefox"))
           (mkBind "${modifier} + CTRL + L" (exec "loginctl lock-session"))
@@ -535,7 +535,8 @@ in
           (mkBindF "${modifier} + mouse:273" "hl.dsp.window.resize()" { mouse = true; })
         ]
         # rextile: a shell below, the launcher's Rex mode, tab toggle and session list, and
-        # dragging Rex's split borders (Hyprland's resize does nothing in a Rex tab).
+        # dragging Rex's split borders (in a Rex tab, Hyprland's resize only resizes floating
+        # panes). drag_end also tells Rex where a floating pane was left.
         ++ lib.optionals rextile [
           (mkBind "${modifier} + SHIFT + RETURN" ''rex.either(rex.split("down"), ${exec term.launch})'')
           (mkBind "${modifier} + R" (exec "dms ipc call spotlight openQuery 'rx '"))
@@ -545,8 +546,12 @@ in
           # A pane moved off its tab goes back to it; the pane closed last comes back.
           (mkBind "${modifier} + SHIFT + B" "rex.back()")
           (mkBind "${modifier} + SHIFT + Z" "rex.undo_close()")
+          # Only a floating pane minimizes; restore brings back the last one.
+          (mkBind "${modifier} + M" "rex.minimize()")
+          (mkBind "${modifier} + SHIFT + M" "rex.restore()")
           (mkBind "${modifier} + mouse:273" "rex.drag_start")
           (mkBindF "${modifier} + mouse:273" "rex.drag_end" { release = true; })
+          (mkBindF "${modifier} + mouse:272" "rex.drag_end" { release = true; })
         ]
         # Volume / mic / brightness (was bindel: repeat + works while locked)
         ++ (map (b: mkBindF b.keys (exec b.cmd) { repeating = true; locked = true; }) [

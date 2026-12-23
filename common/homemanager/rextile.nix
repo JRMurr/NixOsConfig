@@ -5,6 +5,7 @@
 {
   services.rextile = {
     enable = osConfig.myOptions.rextile.enable;
+    mount.enable = true;
     settings.server = "unix://${osConfig.services.rex.socketPath}";
   };
 }

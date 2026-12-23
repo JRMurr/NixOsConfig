@@ -213,11 +213,11 @@
     },
     "crane_7": {
       "locked": {
-        "lastModified": 1797383977,
-        "narHash": "sha256-u1XjFo2JhkMnUTMTEdR1GiI5LOnFJf24fobt1D9U9OQ=",
+        "lastModified": 1797626930,
+        "narHash": "sha256-nyuiKlVSUR0uSPxoChkjRiOyr9zib9OAqIDFeCLYntU=",
         "owner": "ipetkov",
         "repo": "crane",
-        "rev": "d998cece3aa3e1b6bbb405f361af53b7e3682406",
+        "rev": "d34be037e76a38deabf3b0e5605781e667f806f0",
         "type": "github"
       },
       "original": {
@@ -253,6 +253,23 @@
       "original": {
         "owner": "ipetkov",
         "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crate2nix": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797791627,
+        "narHash": "sha256-PAZu7Ft0SDIhsaoAoWpRIohfYzn3genSGt8fFCPzXDk=",
+        "owner": "nix-community",
+        "repo": "crate2nix",
+        "rev": "2142ab1db448fa8a42d1aa1166ecb425c2ba52e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "0.16.0",
+        "repo": "crate2nix",
         "type": "github"
       }
     },
@@ -986,10 +1003,7 @@
     },
     "nargs_2": {
       "inputs": {
-        "crane": [
-          "rextile",
-          "crane"
-        ],
+        "crane": "crane_7",
         "iets": "iets_2",
         "nixpkgs": [
           "rextile",
@@ -1738,10 +1752,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797742319,
-        "narHash": "sha256-b6S+/v9wCMcCpPxt8NGyciadMlAljQPvS7YaLjOwMrY=",
+        "lastModified": 1797981347,
+        "narHash": "sha256-znjUWycE/RYUyRUN9phFX6T718pNgDWbgJVl+27QlWQ=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3539.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3718.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -1750,7 +1764,7 @@
     },
     "rextile": {
       "inputs": {
-        "crane": "crane_7",
+        "crate2nix": "crate2nix",
         "flake-compat": "flake-compat_8",
         "flake-utils": "flake-utils_2",
         "home-manager": "home-manager_2",
@@ -1761,11 +1775,11 @@
         "zig": "zig_3"
       },
       "locked": {
-        "lastModified": 1797908844,
-        "narHash": "sha256-9RR6sCf8+7LbgIL+tQG+9XtTEbsAjPmf/VD1ENJUz3U=",
+        "lastModified": 1797999124,
+        "narHash": "sha256-otjt1EBdQKcisa/HnbARASItX9SFMx/m0o/oWhWKe9k=",
         "owner": "JRMurr",
         "repo": "rextile",
-        "rev": "dbae96442634e5f61ff11415312c6cffa921e1ad",
+        "rev": "5cc1aceaec26825a4a0ab2910c1fceee8d3798d6",
         "type": "github"
       },
       "original": {

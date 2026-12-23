@@ -102,5 +102,8 @@ in
   programs.dconf.enable = true;
   services.gnome.gnome-keyring.enable = true;
 
+  # fusermount3, for rextile's mount (common/homemanager/rextile.nix)
+  programs.fuse.enable = lib.mkIf myOpts.rextile.enable true;
+
   environment.systemPackages = cliPrograms ++ allGraphicalPrograms;
 }
