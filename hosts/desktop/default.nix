@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
@@ -37,6 +42,8 @@
   myOptions.waypipe.enable = true;
   myOptions.rexRune.enable = true;
   myOptions.rextile.enable = true;
+  home-manager.users.jr.services.rextile.settings.programs."com.superlogical.fs.browser" =
+    ''${lib.getExe pkgs.kitty} --class "$REXTILE_CLASS" rextile pane "$REX_SESSION" "$REX_BLOCK"'';
   myOptions.rex.enable = true;
   myOptions.rex.tailnet.enable = false;
 
