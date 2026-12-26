@@ -66,7 +66,6 @@ let
     myVscode
     # vscode
     # dbeaver
-    deluge
 
     insomnia # rest client
 

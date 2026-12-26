@@ -9,7 +9,8 @@
   environment.systemPackages = with pkgs; [
     flyctl
     docker-compose
-    python3
+    # TODO: back to plain python3 once nixos-unstable can build its docs (nixpkgs#607229)
+    (python3 // { doc = null; })
     rustup
     # nix stuff
     nixfmt
