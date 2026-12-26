@@ -513,6 +513,7 @@ in
           (mkBind "${modifier} + SHIFT + E" (exec "wlogout")) # exit menu
           (mkBind "${modifier} + SHIFT + ESCAPE" (exec menus.power)) # power menu
           (mkBind "${modifier} + F" "hl.dsp.window.fullscreen()") # toggle fullscreen
+          (mkBind "${modifier} + Z" (rexOr "rex.zoom()" ''hl.dsp.window.fullscreen({ mode = "maximized" })'')) # toggle zoom
           (mkBind "${modifier} + SHIFT + SPACE" (rexOr "rex.float()" "hl.dsp.window.float()")) # toggle float
           (mkBind "${modifier} + CTRL + M" (exec "pavucontrol"))
           (mkBind "${modifier} + F2" (exec "firefox"))

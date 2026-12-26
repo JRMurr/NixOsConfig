@@ -9,7 +9,7 @@ let
 in
 {
   # Ghostty is Linux/macOS only here; gate it the same way kitty.nix does.
-  # Configured regardless of myOptions.terminal: rextile uses it either way.
+  # Configured regardless of myOptions.terminal: rextile-term takes its theme and keys.
   config = lib.mkIf (pkgs.stdenv.hostPlatform.isDarwin || gcfg.enable) {
     programs.ghostty = {
       enable = true;
