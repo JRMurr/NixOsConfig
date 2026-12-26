@@ -31,7 +31,6 @@
   myOptions.rexRune.enable = true;
   myOptions.rextile.enable = true;
   myOptions.rex.enable = true;
-  myOptions.rex.tailnet.enable = false;
 
   # fonts.optimizeForVeryHighDPI = true;
   fonts.fontconfig.antialias = true;

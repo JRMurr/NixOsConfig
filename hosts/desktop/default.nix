@@ -45,7 +45,6 @@
   home-manager.users.jr.services.rextile.settings.programs."com.superlogical.fs.browser" =
     ''${lib.getExe pkgs.kitty} --class "$REXTILE_CLASS" rextile pane "$REX_SESSION" "$REX_BLOCK"'';
   myOptions.rex.enable = true;
-  myOptions.rex.tailnet.enable = false;
 
   # Set your time zone.
   time.timeZone = "America/New_York";
