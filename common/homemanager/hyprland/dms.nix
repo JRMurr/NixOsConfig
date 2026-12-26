@@ -71,6 +71,35 @@ let
   wallpaperMonitors = lib.filter (m: m.wallpaper != null) gcfg.monitors;
   wallpaperPaths = map (m: "${wallpaperDir}/${m.wallpaper}") wallpaperMonitors;
 
+  # The hosts' default wallpapers (`monitors.*.wallpaper`).
+  defaultWallpaperUrls = [
+    "https://w.wallhaven.cc/full/85/wallhaven-85yl61.png"
+    "https://w.wallhaven.cc/full/d8/wallhaven-d8p8zg.jpg"
+  ];
+
+  fetchWallpapers = pkgs.writeShellApplication {
+    name = "fetch-wallpapers";
+    runtimeInputs = [ pkgs.curl ];
+    text = ''
+      dir=$1
+      mkdir -p "$dir"
+
+      if [ -n "$(ls -A "$dir")" ]; then
+        exit
+      fi
+
+      # Staged, so a failed download leaves the folder empty for the retry.
+      staging=$(mktemp -d)
+      trap 'rm -rf "$staging"' EXIT
+
+      curl -fsS --fail-early --output-dir "$staging" --remote-name-all ${lib.escapeShellArgs defaultWallpaperUrls}
+      mv "$staging"/* "$dir"
+
+      # DMS doesn't notice that a missing wallpaper has appeared.
+      systemctl --user try-restart dms.service
+    '';
+  };
+
   powerMenu = {
     id = "powerMenuButton";
   };
@@ -295,6 +324,21 @@ in
     screenRecorderPlugin
   ]
   ++ lib.optional rextile rextilePlugin;
+
+  systemd.user.services.fetch-wallpapers = {
+    Unit = {
+      Description = "Fetch the default wallpapers if there are none";
+      After = [ "dms.service" ];
+    };
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${lib.getExe fetchWallpapers} ${wallpaperDir}";
+      # The network may not be up yet at login.
+      Restart = "on-failure";
+      RestartSec = 30;
+    };
+    Install.WantedBy = [ "hyprland-session.target" ];
+  };
 
   home.packages = [
     pkgs.gpu-screen-recorder # the screenRecorder plugin runs it from PATH
