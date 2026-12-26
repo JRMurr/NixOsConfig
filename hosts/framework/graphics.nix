@@ -19,6 +19,7 @@
         resolution = "2256x1504";
         rate = "60.00";
         workspace = 1;
+        wallpaper = "wallhaven-85yl61.png";
       }
     ];
   };

@@ -130,9 +130,9 @@ let
 
       wallpaper = mkOption {
         type = types.nullOr types.str;
-        description = "Monitor's default wallpaper";
+        description = "Monitor's default wallpaper, relative to ~/Pictures/Wallpapers";
         default = null;
-        example = "$HOME/Wallpapers/pic.png";
+        example = "pic.png";
       };
     };
   };

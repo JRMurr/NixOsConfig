@@ -28,7 +28,7 @@
         workspace = 1;
         crtc = 0; # xrandr --verbose to get
         scale = "1.5";
-        wallpaper = "$HOME/Wallpapers/wallhaven-85yl61_3840x2160";
+        wallpaper = "wallhaven-85yl61.png";
       }
       {
         # 4k portrait on left
@@ -45,7 +45,7 @@
         workspace = 2;
         crtc = 1;
         scale = "1.5";
-        wallpaper = "$HOME/Wallpapers/wallhaven-d8p8zg_2160x3840";
+        wallpaper = "wallhaven-d8p8zg.jpg";
         # dpi = 150;
         # scale = {
         #   x = 1;

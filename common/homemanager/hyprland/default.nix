@@ -120,19 +120,6 @@ let
     }
   ) monitors;
 
-  setDefaultWallpaperExec = builtins.concatMap (
-    monitor:
-    if monitor.wallpaper == null then
-      [ ]
-    else
-      [
-        "hyprctl hyprpaper reload ${monitor.name}, ${monitor.wallpaper}"
-      ]
-  ) monitors;
-
-  wallpaperDir = "$HOME/Wallpapers/";
-
-  # https://wiki.hypr.land/Hypr-Ecosystem/hyprpaper/#using-this-keyword-to-randomize-your-wallpaper
   # Pastes a monospaced pleading emoji into the focused window. Unicode emoji,
   # not Zulip `:shortcodes:`, since a code block doesn't render shortcodes.
   # Pasted rather than typed: wtype keystrokes truncate codepoints above
@@ -163,8 +150,9 @@ let
     '';
   };
 
-  randomWallpaper = pkgs.writeShellApplication {
-    name = "random-wallpaper";
+  # DMS picks at random from the wallpapers that fit the monitor.
+  nextWallpaper = pkgs.writeShellApplication {
+    name = "next-wallpaper";
 
     runtimeInputs = [
       pkgs.jq
@@ -172,19 +160,9 @@ let
     ];
 
     text = ''
-      WALLPAPER_DIR="${wallpaperDir}"
-      # Get the name of the focused monitor with hyprctl
       FOCUSED_MONITOR=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')
 
-      # NOTE: below is broken, list loaded does not seem to know what monitor has each wallpaper loaded
-      # Get a random wallpaper that is not the current one
-      # CURRENT_WALL=$(hyprctl hyprpaper listloaded)
-      # WALLPAPER=$(find "$WALLPAPER_DIR" -type f ! -name "$(basename "$CURRENT_WALL")" | shuf -n 1)
-
-      WALLPAPER=$(find "$WALLPAPER_DIR" -type f | shuf -n 1)
-
-      # Apply the selected wallpaper
-      hyprctl hyprpaper reload "$FOCUSED_MONITOR","$WALLPAPER"
+      dms ipc call wallpaper nextFor "$FOCUSED_MONITOR"
     '';
   };
 
@@ -359,8 +337,7 @@ let
   ]
   # Notifications follow the focused monitor (see notifyFollowFocus above). DMS
   # has a setting for that.
-  ++ lib.optional config.services.wayle.enable "${lib.getExe notifyFollowFocus}"
-  ++ setDefaultWallpaperExec;
+  ++ lib.optional config.services.wayle.enable "${lib.getExe notifyFollowFocus}";
 
 in
 
@@ -381,37 +358,12 @@ in
     catppuccin.hyprland.enable = true;
 
     home.packages = with pkgs; [
-      wlogout
       nwg-look
     ];
 
     gtk.cursorTheme = {
       # package = pkgs.comixcursors.Opaque_Black;
       name = "Adwaita";
-    };
-
-    # wallpaper service
-    services.hyprpaper = {
-      enable = true;
-      settings = {
-        ipc = "on";
-        splash = false;
-      };
-    };
-
-    # TODO: upstream this, hyprpaper start after hyprland
-    # make configurable like hypridle
-    #
-    # After/PartOf alone were insufficient: the unit's Install.WantedBy is still
-    # `graphical-session.target`, which is reached during login BEFORE Hyprland
-    # exports WAYLAND_DISPLAY, so hyprpaper was pulled early, failed its
-    # ConditionEnvironment=WAYLAND_DISPLAY check, and was skipped for good. Moving
-    # WantedBy to hyprland-session.target (reached after the env import) fixes it —
-    # same reasoning as wayle.nix.
-    systemd.user.services.hyprpaper = {
-      Unit.After = lib.mkForce [ "hyprland-session.target" ];
-      Unit.PartOf = lib.mkForce [ "hyprland-session.target" ];
-      Install.WantedBy = lib.mkForce [ "hyprland-session.target" ];
     };
 
     # wayle's home-manager module wires its own systemd unit, but bound to
@@ -510,7 +462,7 @@ in
           (mkBind "${modifier} + SHIFT + Q" (rexOr "rex.close()" "hl.dsp.window.close()")) # kill
           (mkBind "${modifier} + SHIFT + C" (exec "hyprctl reload")) # reload config
           (mkBind "${modifier} + SHIFT + R" (exec "hyprctl reload")) # i3 "restart"
-          (mkBind "${modifier} + SHIFT + E" (exec "wlogout")) # exit menu
+          (mkBind "${modifier} + SHIFT + E" (exec menus.power)) # exit menu
           (mkBind "${modifier} + SHIFT + ESCAPE" (exec menus.power)) # power menu
           (mkBind "${modifier} + F" "hl.dsp.window.fullscreen()") # toggle fullscreen
           (mkBind "${modifier} + Z" (rexOr "rex.zoom()" ''hl.dsp.window.fullscreen({ mode = "maximized" })'')) # toggle zoom
@@ -518,7 +470,7 @@ in
           (mkBind "${modifier} + CTRL + M" (exec "pavucontrol"))
           (mkBind "${modifier} + F2" (exec "firefox"))
           (mkBind "${modifier} + CTRL + L" (exec "loginctl lock-session"))
-          (mkBind "${modifier} + SHIFT + w" (exec "${lib.getExe randomWallpaper}"))
+          (mkBind "${modifier} + SHIFT + w" (exec "${lib.getExe nextWallpaper}"))
           # On release, so held mod keys don't mix with the typed text.
           (mkBindF "${modifier} + SHIFT + P" (exec "${lib.getExe pleadingMacro}") { release = true; })
         ]

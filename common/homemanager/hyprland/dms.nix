@@ -1,7 +1,8 @@
 # DankMaterialShell (being renamed dux-shell), on trial in place of wayle.nix.
 #
 # To switch back, import ./wayle.nix instead of this file in ./default.nix. Never
-# import both: they compete for org.freedesktop.Notifications.
+# import both: they compete for org.freedesktop.Notifications. DMS also draws the
+# wallpaper, so wayle would need hyprpaper back.
 #
 # The generated files are read-only, so changes made in DMS's settings UI last
 # only until it restarts. Setting names and defaults, at the pinned version:
@@ -65,6 +66,10 @@ let
 
   # A bare string matches a connector name or an EDID model.
   mainScreens = map (m: m.name) barMonitors.right ++ mainBarModels;
+
+  wallpaperDir = "${config.home.homeDirectory}/Pictures/Wallpapers";
+  wallpaperMonitors = lib.filter (m: m.wallpaper != null) gcfg.monitors;
+  wallpaperPaths = map (m: "${wallpaperDir}/${m.wallpaper}") wallpaperMonitors;
 
   powerMenu = {
     id = "powerMenuButton";
@@ -247,9 +252,6 @@ in
       fadeToLockEnabled = false;
       fadeToDpmsEnabled = false;
       customPowerActionLock = "loginctl lock-session";
-
-      # No screens: hyprpaper draws the wallpaper.
-      screenPreferences.wallpaper = [ ];
     };
 
     session = {
@@ -257,6 +259,24 @@ in
       weatherLocation = "Washington, DC";
       weatherCoordinates = "38.91,-77.04";
       pinnedPlayerIdentity = "Aeri"; # ytm-rs
+
+      # Undeclared monitors get the first wallpaper.
+      wallpaperPath = if wallpaperPaths == [ ] then "" else lib.head wallpaperPaths;
+      perMonitorWallpaper = true;
+      monitorWallpapers = lib.listToAttrs (
+        lib.zipListsWith (m: path: lib.nameValuePair m.name path) wallpaperMonitors wallpaperPaths
+      );
+      monitorCyclingSettings = lib.genAttrs (map (m: m.name) gcfg.monitors) (_: {
+        random = true; # for the next-wallpaper bind; no timed cycling
+      });
+
+      wallpaperFolders = [
+        {
+          path = wallpaperDir;
+          recursive = true;
+        }
+      ];
+      wallpaperHideMismatched = true; # portrait images on portrait monitors
     };
 
     # On by default, and it saves everything copied to disk.
@@ -268,8 +288,10 @@ in
   # icon theme setting would also rewrite GTK's and Qt's.
   systemd.user.services.dms.Service.Environment = [ "QS_ICON_THEME=Adwaita" ];
 
-  # A running DMS doesn't notice a new or updated plugin.
+  # A running DMS doesn't pick up new settings or plugins.
   systemd.user.services.dms.Unit.X-Restart-Triggers = [
+    config.xdg.configFile."dms/settings.json".source
+    config.xdg.stateFile."dms/session.json".source
     screenRecorderPlugin
   ]
   ++ lib.optional rextile rextilePlugin;
