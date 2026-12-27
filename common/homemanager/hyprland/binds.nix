@@ -153,6 +153,11 @@ lib.optionalAttrs rextile {
       "CTRL + L" = exec "loginctl lock-session";
       "SHIFT + w" = exec (lib.getExe nextWallpaper);
     }
+    ++ lib.optionals config.programs.dank-material-shell.enable (
+      superBinds { } {
+        "Tab" = exec "dms ipc call hypr toggleOverview"; # workspace overview
+      }
+    )
     # On release, so held mod keys don't mix with the typed text.
     ++ superBinds { release = true; } {
       "SHIFT + P" = exec (lib.getExe pleadingMacro);
