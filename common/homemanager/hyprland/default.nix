@@ -401,10 +401,26 @@ in
             };
           };
 
+          # Styled as a second row of the DMS bar (./dms.nix).
           group.groupbar = {
             gradients = true;
-            "col.active" = mkLuaInline "colors.base";
-            "col.inactive" = mkLuaInline "colors.crust";
+            height = 24;
+            indicator_height = 0;
+
+            # Gaps and rounded corners show the wallpaper. Between tabs that is the
+            # separator: Hyprland can't draw one.
+            gaps_in = 3;
+            gaps_out = 0;
+            gradient_rounding = 0;
+
+            font_family = "Google Sans Flex"; # DMS's default; installed by common/fonts.nix
+            font_size = 12;
+            text_padding = 12;
+
+            "col.active" = mkLuaInline "colors.surface0";
+            "col.inactive" = mkLuaInline "colors.base";
+            text_color = mkLuaInline "colors.accent";
+            text_color_inactive = mkLuaInline "colors.subtext0";
           };
 
           animations.enabled = true;
