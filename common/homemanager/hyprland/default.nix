@@ -9,54 +9,8 @@ let
 
   inherit (lib.generators) mkLuaInline;
 
-  # Original i3 config used Mod4; Hyprland calls that "SUPER"
-  modifier = "SUPER";
-
   gcfg = osConfig.myOptions.graphics;
   monitors = gcfg.monitors;
-
-  # ==============================================================================
-  # Lua dispatcher / bind helpers
-  # ==============================================================================
-  #
-  # Since Hyprland 0.55 the config is Lua: each bind is an `hl.bind(keys,
-  # dispatcher, opts?)` call rather than a `bind = mod, key, dispatcher, args`
-  # string. home-manager's lua renderer turns a `settings.bind` list entry of the
-  # form `{ _args = [ keys dispatcher opts ]; }` into exactly that call, running
-  # each arg through its Lua generator. A `mkLuaInline` value is emitted verbatim
-  # (so it becomes a real `hl.dsp.*()` call, not a quoted string); plain strings
-  # are quoted; attrsets become Lua tables.
-  #
-  # mkBind/mkBindF wrap the dispatcher in mkLuaInline for us so call sites read
-  # like the wiki examples.
-
-  mkBind = keys: dispatcher: { _args = [ keys (mkLuaInline dispatcher) ]; };
-  mkBindF = keys: dispatcher: flags: { _args = [ keys (mkLuaInline dispatcher) flags ]; };
-
-  # Common dispatchers as small builders to avoid hand-escaping quotes.
-  exec = cmd: ''hl.dsp.exec_cmd("${cmd}")'';
-  focusDir = d: ''hl.dsp.focus({ direction = "${d}" })'';
-  moveDir = d: ''hl.dsp.window.move({ direction = "${d}", group_aware = true })'';
-  # rextile: in a Rex tab (each Rex block a window), a bind acts on Rex instead.
-  # `rex` is a Lua local loading rextile's share/rextile/binds.lua.
-  rextile = osConfig.myOptions.rextile.enable;
-  rexOr = rexAction: other: if rextile then "rex.either(${rexAction}, ${other})" else other;
-
-  # rofi.nix is off while DMS is on.
-  menus =
-    if config.programs.dank-material-shell.enable then
-      {
-        launcher = "dms ipc call launcher toggle";
-        power = "dms ipc call powermenu toggle";
-      }
-    else
-      {
-        launcher = "rofi -show run";
-        power = "rofi -show p -modi p:rofi-power-menu";
-      };
-
-  focusWs = n: "hl.dsp.focus({ workspace = ${toString n} })";
-  moveToWs = n: "hl.dsp.window.move({ workspace = ${toString n} })";
 
   # ==============================================================================
   # Monitor configuration -> hl.monitor(spec)
@@ -120,52 +74,6 @@ let
     }
   ) monitors;
 
-  # Pastes a monospaced pleading emoji into the focused window. Unicode emoji,
-  # not Zulip `:shortcodes:`, since a code block doesn't render shortcodes.
-  # Pasted rather than typed: wtype keystrokes truncate codepoints above
-  # U+FFFF (🥺 arrives as 梁).
-  # The sleep gives the user time to let go of the bind's modifiers: keys
-  # sent while Super is held trigger other Hyprland binds.
-  # TODO: restore the previous clipboard contents.
-  pleadingMacro = pkgs.writeShellApplication {
-    name = "pleading-macro";
-
-    runtimeInputs = [
-      pkgs.wtype
-      pkgs.wl-clipboard
-    ];
-
-    text = ''
-      MODIFIER_RELEASE_SECONDS=0.4
-
-      wl-copy <<'EOF'
-      ```
-       🥺
-      👉👈
-      ```
-      EOF
-
-      sleep "$MODIFIER_RELEASE_SECONDS"
-      wtype -M ctrl -k v -m ctrl
-    '';
-  };
-
-  # DMS picks at random from the wallpapers that fit the monitor.
-  nextWallpaper = pkgs.writeShellApplication {
-    name = "next-wallpaper";
-
-    runtimeInputs = [
-      pkgs.jq
-      config.wayland.windowManager.hyprland.finalPackage
-    ];
-
-    text = ''
-      FOCUSED_MONITOR=$(hyprctl monitors -j | jq -r '.[] | select(.focused) | .name')
-
-      dms ipc call wallpaper nextFor "$FOCUSED_MONITOR"
-    '';
-  };
-
   # ==============================================================================
   # Terminal selection (myOptions.terminal: "kitty" | "ghostty")
   # ==============================================================================
@@ -196,7 +104,7 @@ let
   };
   term = terminals.${osConfig.myOptions.terminal};
 
-  # Scratchpads: a special workspace each, toggled by `key`, holding one
+  # Scratchpads: a special workspace each, toggled by Super + `key`, holding one
   # floating `class` window that `spawn` opens on first use. The terminal one
   # is named independently of which terminal fills it. Rex Rune's app_id is
   # hardcoded upstream (src/app/mod.rs), so it is the class as-is.
@@ -205,14 +113,14 @@ let
       workspace = "term-ws";
       class = term.scratchClass;
       spawn = term.scratchSpawn;
-      key = "${modifier} + n";
+      key = "n";
     }
   ]
   ++ lib.optional osConfig.myOptions.rexRune.enable {
     workspace = "rune-ws";
     class = "dev.shuv.rex-rune";
     spawn = "rex-rune";
-    key = "${modifier} + space";
+    key = "space";
   };
 
   # https://www.reddit.com/r/hyprland/comments/14pzqi6/is_it_possible_to_limit_only_one_window_client_on/lgh8b2u/
@@ -380,8 +288,15 @@ in
     wayland.windowManager.hyprland.configType = "lua";
 
     wayland.windowManager.hyprland.settings = lib.mkMerge [
-      (lib.mkIf rextile {
-        rex._var = mkLuaInline ''dofile("${config.services.rextile.package}/share/rextile/binds.lua")'';
+      (import ./binds.nix {
+        inherit
+          pkgs
+          lib
+          config
+          osConfig
+          term
+          scratchpads
+          ;
       })
 
       # Monitors + workspace->monitor pins
@@ -431,118 +346,6 @@ in
           ];
           opacity = "0.95";
         }) scratchpads;
-      }
-
-      #####################
-      ####### BINDS #######
-      #####################
-      {
-        bind = [
-          (mkBind "${modifier} + P" "hl.dsp.window.pseudo()") # dwindle pseudo-tile
-
-          # Move focus with mainMod + arrows
-          (mkBind "${modifier} + left" (focusDir "l"))
-          (mkBind "${modifier} + right" (focusDir "r"))
-          (mkBind "${modifier} + up" (focusDir "u"))
-          (mkBind "${modifier} + down" (focusDir "d"))
-
-          # tabbed groups https://wiki.hypr.land/Configuring/Dispatchers/#grouped-tabbed-windows
-          (mkBind "${modifier} + w" "hl.dsp.group.toggle()")
-          (mkBind "${modifier} + SHIFT + left" (rexOr ''rex.move("l")'' (moveDir "l")))
-          (mkBind "${modifier} + SHIFT + right" (rexOr ''rex.move("r")'' (moveDir "r")))
-          (mkBind "${modifier} + SHIFT + up" (rexOr ''rex.move("u")'' (moveDir "u")))
-          (mkBind "${modifier} + SHIFT + down" (rexOr ''rex.move("d")'' (moveDir "d")))
-
-        ]
-        # scratchpad workspaces
-        ++ map (sp: mkBind sp.key ''hl.dsp.workspace.toggle_special("${sp.workspace}")'') scratchpads
-        ++ [
-          (mkBind "${modifier} + RETURN" (rexOr ''rex.split("right")'' (exec term.launch))) # terminal
-          (mkBind "${modifier} + D" (exec menus.launcher)) # launcher
-          (mkBind "${modifier} + SHIFT + Q" (rexOr "rex.close()" "hl.dsp.window.close()")) # kill
-          (mkBind "${modifier} + SHIFT + C" (exec "hyprctl reload")) # reload config
-          (mkBind "${modifier} + SHIFT + R" (exec "hyprctl reload")) # i3 "restart"
-          (mkBind "${modifier} + SHIFT + E" (exec menus.power)) # exit menu
-          (mkBind "${modifier} + SHIFT + ESCAPE" (exec menus.power)) # power menu
-          (mkBind "${modifier} + F" "hl.dsp.window.fullscreen()") # toggle fullscreen
-          (mkBind "${modifier} + Z" (rexOr "rex.zoom()" ''hl.dsp.window.fullscreen({ mode = "maximized" })'')) # toggle zoom
-          (mkBind "${modifier} + SHIFT + SPACE" (rexOr "rex.float()" "hl.dsp.window.float()")) # toggle float
-          (mkBind "${modifier} + CTRL + M" (exec "pavucontrol"))
-          (mkBind "${modifier} + F2" (exec "firefox"))
-          (mkBind "${modifier} + CTRL + L" (exec "loginctl lock-session"))
-          (mkBind "${modifier} + SHIFT + w" (exec "${lib.getExe nextWallpaper}"))
-          # On release, so held mod keys don't mix with the typed text.
-          (mkBindF "${modifier} + SHIFT + P" (exec "${lib.getExe pleadingMacro}") { release = true; })
-        ]
-        # Workspaces 1-10 (key "0" -> workspace 10)
-        ++ (map (
-          k: mkBind "${modifier} + ${k}" (focusWs (if k == "0" then 10 else lib.toInt k))
-        ) (lib.genList (i: toString (lib.mod (i + 1) 10)) 10))
-        # Move focused window to workspace (i3: $mod+Shift+[1-0])
-        ++ (map (
-          k: mkBind "${modifier} + SHIFT + ${k}" (moveToWs (if k == "0" then 10 else lib.toInt k))
-        ) (lib.genList (i: toString (lib.mod (i + 1) 10)) 10))
-        # Mouse: drag to move / resize (was bindm)
-        ++ [
-          (mkBindF "${modifier} + mouse:272" "hl.dsp.window.drag()" { mouse = true; })
-          (mkBindF "${modifier} + mouse:273" "hl.dsp.window.resize()" { mouse = true; })
-        ]
-        # rextile: a shell below, the launcher's Rex mode, tab toggle and session list, and
-        # dragging Rex's split borders (in a Rex tab, Hyprland's resize only resizes floating
-        # panes). drag_end also tells Rex where a floating pane was left.
-        ++ lib.optionals rextile [
-          (mkBind "${modifier} + SHIFT + RETURN" ''rex.either(rex.split("down"), ${exec term.launch})'')
-          (mkBind "${modifier} + R" (exec "dms ipc call spotlight openQuery 'rx '"))
-          # The list, to pick from, when the last tab is gone.
-          (mkBind "${modifier} + grave" (exec "rextile toggle || dms ipc call widget toggle rextile"))
-          (mkBind "${modifier} + B" (exec "dms ipc call widget toggle rextile"))
-          # A pane moved off its tab goes back to it; the pane closed last comes back.
-          (mkBind "${modifier} + SHIFT + B" "rex.back()")
-          (mkBind "${modifier} + SHIFT + Z" "rex.undo_close()")
-          # Only a floating pane minimizes; restore brings back the last one.
-          (mkBind "${modifier} + M" "rex.minimize()")
-          (mkBind "${modifier} + SHIFT + M" "rex.restore()")
-          (mkBind "${modifier} + mouse:273" "rex.drag_start")
-          (mkBindF "${modifier} + mouse:273" "rex.drag_end" { release = true; })
-          (mkBindF "${modifier} + mouse:272" "rex.drag_end" { release = true; })
-        ]
-        # Volume / mic / brightness (was bindel: repeat + works while locked)
-        ++ (map (b: mkBindF b.keys (exec b.cmd) { repeating = true; locked = true; }) [
-          {
-            keys = "XF86AudioRaiseVolume";
-            cmd = "wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+";
-          }
-          {
-            keys = "XF86AudioLowerVolume";
-            cmd = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
-          }
-          {
-            keys = "XF86AudioMute";
-            cmd = "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
-          }
-          {
-            keys = "XF86AudioMicMute";
-            cmd = "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle";
-          }
-          {
-            keys = "XF86MonBrightnessUp";
-            cmd = "brightnessctl -e4 -n2 set 5%+";
-          }
-          {
-            keys = "XF86MonBrightnessDown";
-            cmd = "brightnessctl -e4 -n2 set 5%-";
-          }
-        ])
-        # Screenshot + media (was bindl: works while locked)
-        ++ [
-          (mkBindF "${modifier} + SHIFT + s" (exec "${lib.getExe pkgs.hyprshot} -m region") {
-            locked = true;
-          })
-          (mkBindF "XF86AudioNext" (exec "playerctl next") { locked = true; })
-          (mkBindF "XF86AudioPause" (exec "playerctl play-pause") { locked = true; })
-          (mkBindF "XF86AudioPlay" (exec "playerctl play-pause") { locked = true; })
-          (mkBindF "XF86AudioPrev" (exec "playerctl previous") { locked = true; })
-        ];
       }
 
       #####################

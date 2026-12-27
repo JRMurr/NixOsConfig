@@ -1,5 +1,5 @@
 # rextile: each Rex block a rextile-term window, tiled by Hyprland, one special
-# workspace per Rex tab. Its binds live in ./hyprland. The module itself comes
+# workspace per Rex tab. Its binds live in ./hyprland/binds.nix. The module itself comes
 # in through home-manager.sharedModules (flake.nix).
 { osConfig, ... }:
 {
