@@ -190,6 +190,8 @@ lib.optionalAttrs rextile {
         # A pane moved off its tab goes back to it; the pane closed last comes back.
         "SHIFT + B" = "rex.back()";
         "SHIFT + Z" = "rex.undo_close()";
+        # Another program's window: pick a tab to put it in, or take it out of one.
+        "T" = exec "dms ipc call spotlight openQuery 'rx send '";
         # Only a floating pane minimizes; restore brings back the last one.
         "M" = "rex.minimize()";
         "SHIFT + M" = "rex.restore()";
