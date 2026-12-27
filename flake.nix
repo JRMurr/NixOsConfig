@@ -364,6 +364,8 @@
 
           lific-backup = pkgs.testers.runNixOSTest ./tests/lific-backup.nix;
 
+          sudo = pkgs.testers.runNixOSTest ./tests/sudo.nix;
+
           # Guards the standalone path: common/homemanager/cli.nix has to evaluate
           # with `osConfig = null`. The string context is discarded so this only
           # instantiates the aarch64 derivation, never builds it.

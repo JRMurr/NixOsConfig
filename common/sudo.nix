@@ -4,6 +4,27 @@
   lib,
   ...
 }:
+let
+  # nh elevates with `sudo env VAR=... nh __privileged <request>`. A sudo rule for
+  # `env` would allow every command, so drop that part and allow only nh's.
+  nhSudo = pkgs.writeShellApplication {
+    name = "nh-sudo";
+    text = ''
+      command=("$@")
+
+      while [[ "''${1:-}" == env || "''${1:-}" == *=* ]]; do
+        shift
+      done
+
+      if [[ "''${2:-}" == __privileged ]]; then
+        exec /run/wrappers/bin/sudo "$@"
+      fi
+
+      # Anything else, such as `nh clean`, still asks for a password.
+      exec /run/wrappers/bin/sudo "''${command[@]}"
+    '';
+  };
+in
 {
   # Manage system units without a password (systemctl, systemctl-tui) and without
   # sudo, so an editor or pager they open runs as jr, not root.
@@ -23,6 +44,9 @@
     '';
   };
 
+  environment.systemPackages = [ nhSudo ];
+  environment.sessionVariables.NH_ELEVATION_STRATEGY = "/run/current-system/sw/bin/nh-sudo";
+
   security.sudo = {
     enable = true;
 
@@ -37,6 +61,10 @@
           {
             # sudoers sad on symlink?
             command = "/run/current-system/sw/bin/nixos-rebuild";
+            options = [ "NOPASSWD" ];
+          }
+          {
+            command = "${lib.getExe config.programs.nh.package} __privileged *";
             options = [ "NOPASSWD" ];
           }
         ];
