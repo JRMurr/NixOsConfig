@@ -113,7 +113,7 @@ let
 
   clock = {
     id = "clock";
-    clockCompactMode = true; # time only
+    clockDateOrder = "dateFirst";
   };
 
   mkBar =
@@ -257,6 +257,7 @@ in
       syncModeWithPortal = false;
 
       clockFormat = "12h";
+      clockDateFormat = "dddd, MMMM d, yyyy";
       padHours12Hour = true;
       useFahrenheit = true;
 
