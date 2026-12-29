@@ -124,8 +124,16 @@ let
       # 34px and flush with the screen edge, as wayle's bar at scale 0.75.
       innerPadding = -2;
       spacing = 0;
-      squareCorners = true;
       hoverPopouts = true;
+
+      # No bar background: each widget is a rounded pill over the wallpaper.
+      followInterfaceStyle = false; # or `transparency` is ignored
+      transparency = 0;
+      widgetStyle = "pills";
+      widgetPadding = 7;
+      maximizeWidgetIcons = true;
+      maximizeWidgetText = true;
+
       centerWidgets = [ media ];
     }
     // bar;
@@ -239,6 +247,7 @@ in
       configVersion = 42; # lets a newer DMS migrate these
 
       barConfigs = [ mainBar ] ++ lib.optional (simpleScreens != [ ]) simpleBar;
+      barElevationEnabled = false; # the transparent bar would still cast a shadow
       density = "compact";
 
       currentThemeName = "custom";
