@@ -37,9 +37,6 @@ in
   home.sessionVariables = {
     VISUAL = "vim";
     EDITOR = if isGraphical then "code" else "vim";
-  }
-  // lib.optionalAttrs isGraphical {
-    BROWSER = "firefox";
   };
 
   programs.fish = {
