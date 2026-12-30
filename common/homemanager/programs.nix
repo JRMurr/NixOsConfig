@@ -26,12 +26,17 @@ let
     nil
   ];
 
+  # TODO: use Phoenix on the Frame too once Discord ships arm64 on stable;
+  # so far there is only an old development build.
+  hasPhoenix = pkgs.stdenv.hostPlatform.isx86_64;
+
   graphical = pkgs.lib.optionals gcfg.enable [
     pkgs.pear-desktop # youtube music
     pkgs.obs-studio
     pkgs.mpv
     # ghostty
   ]
+  ++ lib.optional (gcfg.enable && hasPhoenix) pkgs.discord-phoenix
   # Flake only ships Linux packages. Tests rebuild the release binary single-threaded; skip them.
   # nixpkgs' cargoSetupHook forces system SQLite over rusqlite's bundled copy,
   # and upstream's buildInputs lack it.
@@ -82,8 +87,7 @@ in
       ]);
 
   programs = {
-    # Discord ships no aarch64 build; Vesktop runs on every host, the Frame too.
-    vesktop.enable = gcfg.enable;
+    vesktop.enable = gcfg.enable && !hasPhoenix;
 
     zoxide = {
       enable = true;
