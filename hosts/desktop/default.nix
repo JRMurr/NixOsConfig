@@ -13,6 +13,7 @@
     ./networking.nix
     ./mic.nix
     ./gaming.nix
+    ./brawl-online.nix
     ./udisk.nix
     ./programs.nix
   ];
