@@ -1775,16 +1775,16 @@
         "zig": "zig_3"
       },
       "locked": {
-        "lastModified": 1798600395,
-        "narHash": "sha256-Xou7FuJvIkg2TcIEHBFNHaDuzOsax9T9dljLa1Bv5cc=",
+        "lastModified": 1798605016,
+        "narHash": "sha256-/OQOW7mIspesP3Rbd9gyK22HAbAlF3DvT58vFWknEtI=",
         "owner": "JRMurr",
         "repo": "rextile",
-        "rev": "c3a7091d4501a778ce1bac092cdff4b468aa7dc9",
+        "rev": "3c82ff826e23260617ede82e9ded1c06e91f0ed3",
         "type": "github"
       },
       "original": {
         "owner": "JRMurr",
-        "ref": "plugin-gaps",
+        "ref": "gaps/9-block-drops",
         "repo": "rextile",
         "type": "github"
       }
