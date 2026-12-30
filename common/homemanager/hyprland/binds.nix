@@ -141,7 +141,7 @@ lib.optionalAttrs rextile {
       "RETURN" = rexOr ''rex.split("right")'' (exec term.launch); # terminal
       "D" = exec menus.launcher; # launcher
       "SHIFT + Q" = rexOr "rex.close()" "hl.dsp.window.close()"; # kill
-      "SHIFT + C" = exec "hyprctl reload"; # reload config
+      "SHIFT + C" = rexOr "rex.copy_mode()" (exec "hyprctl reload"); # select and copy by keyboard, or reload config
       "SHIFT + R" = exec "hyprctl reload"; # i3 "restart"
       "SHIFT + E" = exec menus.power; # exit menu
       "SHIFT + ESCAPE" = exec menus.power; # power menu
@@ -200,6 +200,8 @@ lib.optionalAttrs rextile {
         # Only a floating pane minimizes; restore brings back the last one.
         "M" = "rex.minimize()";
         "SHIFT + M" = "rex.restore()";
+        # Leader: the next keys do what Rex's config binds them to with rex.bind.
+        "A" = "rex.rex_key()";
         "mouse:273" = "rex.drag_start";
       }
       ++ superBinds { release = true; } {
