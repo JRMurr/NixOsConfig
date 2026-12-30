@@ -325,14 +325,24 @@ in
   home.packages = [
     pkgs.gpu-screen-recorder # the screenRecorder plugin runs it from PATH
 
-    # Only the app. Its portal backend would take over every app's file dialogs, and
-    # its D-Bus service would take "show in folder" from Thunar.
+    # Without its portal backend, which would take over every app's file dialogs.
+    # Its FileManager1 service stays: it takes "show in folder" from Thunar.
     (pkgs.symlinkJoin {
       name = "dux-files-app";
       paths = [ pkgs.dux-files ];
-      postBuild = "rm -r $out/share/xdg-desktop-portal $out/share/dbus-1";
+      postBuild = "rm -r $out/share/xdg-desktop-portal $out/share/dbus-1/services/*portal*";
     })
   ];
+
+  # Desktop-specific, since apps write to mimeapps.list themselves.
+  xdg.configFile."hyprland-mimeapps.list".source =
+    (pkgs.formats.ini { }).generate "hyprland-mimeapps.list"
+      {
+        "Default Applications" = {
+          "inode/directory" = "dev.duxlabs.files.desktop";
+          "x-scheme-handler/trash" = "dev.duxlabs.files.desktop";
+        };
+      };
 
   # Without dynamic theming DMS publishes no colors, and dfiles falls back to a
   # light preset. Read-only, so settings changed in its UI don't persist.
