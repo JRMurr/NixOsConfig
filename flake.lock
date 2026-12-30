@@ -1775,11 +1775,11 @@
         "zig": "zig_3"
       },
       "locked": {
-        "lastModified": 1798597578,
-        "narHash": "sha256-IPXC1S3o+ItfgxUgWoo2k7sLvcdcSpyYjnNpl0wQGn4=",
+        "lastModified": 1798600395,
+        "narHash": "sha256-Xou7FuJvIkg2TcIEHBFNHaDuzOsax9T9dljLa1Bv5cc=",
         "owner": "JRMurr",
         "repo": "rextile",
-        "rev": "d354ee41abd83d398fc237baf06e5ef24e7420d8",
+        "rev": "c3a7091d4501a778ce1bac092cdff4b468aa7dc9",
         "type": "github"
       },
       "original": {
