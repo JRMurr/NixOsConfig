@@ -1,7 +1,10 @@
 # rextile: each Rex block a rextile-term window, tiled by Hyprland, one special
 # workspace per Rex tab. Its binds live in ./hyprland/binds.nix. The module itself comes
 # in through home-manager.sharedModules (flake.nix).
-{ osConfig, ... }:
+{ lib, osConfig, ... }:
+let
+  rex = osConfig.services.rex;
+in
 {
   services.rextile = {
     enable = osConfig.myOptions.rextile.enable;
@@ -11,6 +14,14 @@
       font = "FiraCode Nerd Font";
       fontSize = 17;
     };
-    settings.server = "unix://${osConfig.services.rex.socketPath}";
+    settings.server = "unix://${rex.socketPath}";
+  };
+
+  xdg.configFile."rex/init.lua" = lib.mkIf osConfig.myOptions.rextile.enable {
+    source = ./rex-init.lua;
+    # Rex doesn't watch it. A server that is down reads it as it starts.
+    onChange = ''
+      ${rex.package}/bin/rex -S unix://${rex.socketPath} --autostart=false config reload || true
+    '';
   };
 }
