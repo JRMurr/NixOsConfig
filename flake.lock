@@ -42,6 +42,18 @@
         "type": "github"
       }
     },
+    "bombadil_2": {
+      "flake": false,
+      "locked": {
+        "narHash": "sha256-uLaf6fu/xKmZ9IcMoF43fTpZVHjSywu7KUpzrW1S3eA=",
+        "type": "file",
+        "url": "https://github.com/antithesishq/bombadil/releases/download/v0.9.0/bombadil-x86_64-linux"
+      },
+      "original": {
+        "type": "file",
+        "url": "https://github.com/antithesishq/bombadil/releases/download/v0.9.0/bombadil-x86_64-linux"
+      }
+    },
     "bun2nix": {
       "inputs": {
         "flake-parts": [
@@ -1781,6 +1793,7 @@
     },
     "rextile": {
       "inputs": {
+        "bombadil": "bombadil_2",
         "crate2nix": "crate2nix",
         "flake-compat": "flake-compat_8",
         "flake-utils": "flake-utils_2",
@@ -1792,11 +1805,11 @@
         "zig": "zig_3"
       },
       "locked": {
-        "lastModified": 1798607079,
-        "narHash": "sha256-IcnN1syVNImjCiRJRwO0B1QzeH7lSgzQuKs/qklcwnc=",
+        "lastModified": 1798666820,
+        "narHash": "sha256-MoxzP72axKDKFAFWrgn/o2LJwVNsC15tYuEHKEHNJcQ=",
         "owner": "JRMurr",
         "repo": "rextile",
-        "rev": "80af88dc25ea56cc4f3c8808d29fe32312232500",
+        "rev": "b571406ed40920630c7bfdc004399cfb647a6cc1",
         "type": "github"
       },
       "original": {
