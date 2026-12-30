@@ -28,6 +28,11 @@ in
   # Prebuilt, unfree; the rex flake allows it in its own nixpkgs instance.
   inherit (inputs.rex.packages.${final.stdenv.hostPlatform.system}) rex;
 
+  # Newer recipe, our libraries.
+  discord-phoenix =
+    final.callPackage "${inputs.nixpkgs-discord}/pkgs/by-name/di/discord-phoenix/package.nix"
+      { };
+
   # 0.30 adds the Rex wrapper to the bundled agent skill.
   # TODO: drop once nixpkgs reaches 0.30.
   tuicr = prev.tuicr.overrideAttrs (finalAttrs: old: {

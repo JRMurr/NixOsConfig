@@ -1209,6 +1209,23 @@
         "type": "github"
       }
     },
+    "nixpkgs-discord": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798605621,
+        "narHash": "sha256-D4QE96yooOCPbYtw0XmASWdPQ6pk7xcjKL9bpS9FNXU=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "a24b1d5992eedca91d139cb40878a278120ec3af",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "master",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "nixpkgs-intel-darwin": {
       "locked": {
         "lastModified": 1789485310,
@@ -1812,6 +1829,7 @@
         "nixd": "nixd",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_12",
+        "nixpkgs-discord": "nixpkgs-discord",
         "noctalia": "noctalia",
         "nurl": "nurl",
         "rex": "rex",

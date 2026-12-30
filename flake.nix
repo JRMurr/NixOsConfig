@@ -3,6 +3,12 @@
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    # Source-only, for discord-phoenix (pkgs/overlay.nix). Its builds expire after about
+    # two weeks, too soon for nixos-unstable: `nix flake update nixpkgs-discord`.
+    nixpkgs-discord = {
+      url = "github:NixOS/nixpkgs/master";
+      flake = false;
+    };
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
