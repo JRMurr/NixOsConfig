@@ -334,6 +334,15 @@ in
     })
   ];
 
+  # A switch swaps the profile's symlink, which DMS doesn't notice, so its launcher
+  # keeps the old apps. A change in a real directory it watches makes it rescan.
+  home.activation.rescanApps = lib.hm.dag.entryAfter [ "installPackages" "linkGeneration" ] ''
+    appsDir="${config.xdg.dataHome}/applications"
+    run mkdir -p "$appsDir"
+    run touch "$appsDir/.rescan"
+    run rm -f "$appsDir/.rescan"
+  '';
+
   # Desktop-specific, since apps write to mimeapps.list themselves.
   xdg.configFile."hyprland-mimeapps.list".source =
     (pkgs.formats.ini { }).generate "hyprland-mimeapps.list"
