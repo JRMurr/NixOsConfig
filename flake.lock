@@ -961,11 +961,11 @@
         "systems": "systems_3"
       },
       "locked": {
-        "lastModified": 1798679952,
-        "narHash": "sha256-O2VZZE6rLhCEV3zq4XE05rw4VYOo8jJ1pwSi5+u1oTw=",
+        "lastModified": 1798691392,
+        "narHash": "sha256-3ueAGHeXMYvGpSsn4FEyvNnmBIQ8h8LFyRbHHMFJm4Y=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "18820985cc933b74206f92dd6ab37dd4a9e8102d",
+        "rev": "c1f488920b96c6f9fcf7724b9de005b778762009",
         "type": "github"
       },
       "original": {
@@ -1224,11 +1224,11 @@
     "nixpkgs-discord": {
       "flake": false,
       "locked": {
-        "lastModified": 1798687142,
-        "narHash": "sha256-QK3xqhCE4aVPZXJVc227M4W60uGgmm1QYIPgDxaa5eg=",
+        "lastModified": 1798692059,
+        "narHash": "sha256-2TPsZ6vqIE6Z35yyVRa6WwnHPirphKmivQg8FyUy24o=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "464775086fab6fd64629a95aa4ddd1a8fb708637",
+        "rev": "f09e43326ed89221e28405970a75f72ae994edb9",
         "type": "github"
       },
       "original": {
@@ -1760,11 +1760,11 @@
         "zig": "zig_2"
       },
       "locked": {
-        "lastModified": 1798540665,
-        "narHash": "sha256-kvTLA1ZhHRccTMVRFnH/clWKanjLe+pJjHLP/jDf/SM=",
+        "lastModified": 1798690539,
+        "narHash": "sha256-fiMXkrv44fmCM1h7rdjie4JQ/NalFWHFXXCVbpFYQQk=",
         "owner": "shuv1337",
         "repo": "rex-rune",
-        "rev": "58853998b0117fc80ff7176eb0aa31d9ec0112b7",
+        "rev": "6f0916876cc5a420f4bfb0b7d5227b1e70f50306",
         "type": "github"
       },
       "original": {
